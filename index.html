@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Himachal &amp; Ladakh Trek &amp; Road Trip Planner  | Triund, Hampta, Spiti, Manali–Leh Costs</title>
+<meta name="description" content="Free Himalayan trek and road trip budget calculator for Himachal & Ladakh. Check trek distance, elevation gain, fuel split, and weather gear checklists.">
+<meta name="description" content="Free Himachal and Ladakh planner with visual trek cards: Triund, Kheerganga, Hampta Pass and Pin Bhaba costs, Spiti and Manali–Leh fuel split, best months, elevation and difficulty, AMS alerts and packing checklist.">
+<meta name="keywords" content="Himachal trek planner , Triund trek cost, Hampta Pass trek cost, Kheerganga trek budget, Pin Bhaba Pass difficulty, Spiti Valley road trip cost, Manali Leh budget per person, best months Himachal trekking">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Himachal &amp; Ladakh Trek &amp; Road Trip Planner ">
+<meta property="og:description" content="Visual trek cards, budget splitter, best months, elevation bars, AMS alerts and WhatsApp cost sharing.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80">
+<meta name="theme-color" content="#14342f">
+<!-- Optional after publishing: <link rel="canonical" href="https://your-domain.example/himachal-ladakh-planner/"> -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Which are the best weekend treks in Himachal Pradesh?",
+  "acceptedAnswer":{"@type":"Answer","text":"Triund, Prashar Lake, Bijli Mahadev, Kheerganga, Kareri Lake, Hatu Peak and Churdhar fit a 2 to 3 day weekend from Delhi, Chandigarh, Shimla or Manali."}},
+ {"@type":"Question","name":"What is the best month for high-altitude treks in Himachal and Ladakh?",
+  "acceptedAnswer":{"@type":"Answer","text":"June and September to early October are generally best for passes above 3,500 metres such as Hampta, Pin Bhaba and Sar Pass."}}]}
+</script>
+<style>
+:root{
+  --ink:#182320;--muted:#5d6d67;--bg:#f3efe4;--card:#fffdf6;--pine:#14342f;--pine2:#1f5a4d;
+  --accent:#df7326;--accent2:#b4531a;--line:#ded2b8;--good:#1d7a4f;
+  --warn:#fff2cf;--warnline:#e2b44c;--danger:#fde7de;--dangerline:#d96a4a;
+  --radius:18px;--shadow:0 10px 28px rgba(20,52,47,.13)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:74px}
+@media(min-width:900px){body{padding-bottom:0}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+a{color:var(--pine2)}
+img{max-width:100%}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:
+  linear-gradient(155deg,rgba(12,36,33,.92),rgba(23,74,64,.82) 58%,rgba(44,114,96,.78)),
+  linear-gradient(135deg,#0c2421,#2c7260)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.hero-inner{max-width:1120px;margin:0 auto;padding:42px 20px 118px;position:relative;z-index:2}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;font-weight:800;color:#f2c48d;margin:0 0 10px}
+h1{font-size:clamp(1.9rem,5.6vw,3.15rem);line-height:1.12;margin:0 0 14px;max-width:17ch}
+.lead{max-width:64ch;color:#e7f0e9;margin:0 0 20px;font-size:1.04rem}
+.hero-nav{display:flex;flex-wrap:wrap;gap:9px}
+.hero-nav a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.1);padding:11px 16px;border-radius:999px;font-size:.92rem;min-height:44px}
+.mountains{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:108px;z-index:1}
+
+main{max-width:1120px;margin:-62px auto 0;padding:0 16px 54px;position:relative;z-index:3}
+.grid{display:grid;gap:20px}
+@media(min-width:900px){
+  .grid-planner{grid-template-columns:1.05fr .95fr;align-items:start}
+  .grid-two{grid-template-columns:1fr 1fr;align-items:start}
+  .sticky{position:sticky;top:18px}
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 6px;font-size:1.32rem;color:var(--pine)}
+.sub{color:var(--muted);margin:0 0 16px;font-size:.94rem}
+
+/* Visual cards */
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filter-btn{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--pine);
+  font-weight:750;padding:11px 18px;border-radius:999px;cursor:pointer;min-height:46px;font-size:.94rem}
+.filter-btn[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:4px 2px 16px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+@media(min-width:900px){.cards{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}}
+.trip-card{flex:0 0 82%;scroll-snap-align:start;background:#fff;border:2px solid var(--line);
+  border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;padding:0;
+  font:inherit;color:inherit;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+@media(min-width:560px){.trip-card{flex-basis:46%}}
+@media(min-width:900px){.trip-card{flex:none}}
+.trip-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.trip-card.active{border-color:var(--accent);box-shadow:0 12px 30px rgba(223,115,38,.28)}
+.card-banner{position:relative;height:158px;overflow:hidden}
+.grad-low{background:linear-gradient(140deg,#2c7260,#7fb069 55%,#f2c48d)}
+.grad-mid{background:linear-gradient(140deg,#174a40,#2a7f8f 55%,#e9dcc3)}
+.grad-high{background:linear-gradient(140deg,#14342f,#3d5a80 55%,#d96a4a)}
+.grad-snow{background:linear-gradient(140deg,#1d3557,#6d9dc5 55%,#f4f1e8)}
+.card-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.card-banner::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 42%,rgba(10,30,27,.72))}
+.card-tag{position:absolute;z-index:2;top:12px;left:12px;background:rgba(255,253,246,.94);
+  color:var(--pine);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px}
+.card-title{position:absolute;z-index:2;left:14px;right:14px;bottom:10px;color:#fff;
+  font-weight:800;font-size:1.13rem;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.card-body{padding:14px 16px 16px}
+.card-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;font-size:.88rem}
+.card-meta b{color:var(--pine)}
+.card-meta span{color:var(--muted)}
+.best-months{margin-top:11px;background:#f2f6ef;border:1px solid #d3e0cb;border-radius:10px;
+  padding:8px 11px;font-size:.88rem}
+.card-price{margin-top:11px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card-price b{color:var(--accent2);font-size:1.02rem}
+.card-price span{font-size:.8rem;color:var(--muted);text-align:right}
+.mini-bar{height:8px;background:#ece4cf;border-radius:999px;overflow:hidden;margin-top:12px}
+.mini-bar i{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--good),#e2b44c,var(--dangerline))}
+
+/* Form */
+label{display:block;font-weight:650;font-size:.92rem;margin:15px 0 6px;color:var(--pine)}
+select,input[type=number],input[type=date]{width:100%;padding:13px 14px;font-size:1rem;min-height:52px;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hint{font-size:.83rem;color:var(--muted);margin-top:6px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#ece4cf;
+  padding:6px;border-radius:14px;margin-bottom:8px}
+.tab-btn{border:none;cursor:pointer;background:transparent;color:var(--pine);min-height:58px;
+  font-weight:750;font-size:.94rem;padding:12px 8px;border-radius:10px;line-height:1.3;
+  transition:background .2s ease,color .2s ease}
+.tab-btn[aria-selected="true"]{background:var(--pine);color:#fff;box-shadow:var(--shadow)}
+.panel[hidden]{display:none}
+.panel{animation:panelIn .32s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}.trip-card{transition:none}}
+
+/* Calculator banner + elevation bars */
+.calc-banner{position:relative;height:190px;border-radius:14px;overflow:hidden;margin-bottom:18px}
+.calc-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.calc-banner::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,30,27,.08),rgba(10,30,27,.78))}
+.calc-banner-text{position:absolute;z-index:2;left:16px;right:16px;bottom:13px;color:#fff}
+.calc-banner-text b{display:block;font-size:1.35rem;line-height:1.2;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.calc-banner-text span{font-size:.92rem;color:#ffe8cf;font-weight:700}
+.meters{background:#f7f1de;border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-top:16px}
+.meter{margin:12px 0}
+.meter:first-child{margin-top:0}.meter:last-child{margin-bottom:0}
+.meter-head{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;margin-bottom:6px}
+.meter-head b{color:var(--pine)}
+.meter-head span{color:var(--muted);text-align:right}
+.meter-track{position:relative;height:14px;background:#e8e0ca;border-radius:999px;overflow:visible}
+.meter-fill{height:100%;border-radius:999px;transition:width .45s ease}
+.fill-elev{background:linear-gradient(90deg,#7fb069,#2a7f8f,#3d5a80)}
+.fill-diff{background:linear-gradient(90deg,var(--good),#e2b44c,var(--dangerline))}
+.ams-marker{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--dangerline);border-radius:3px}
+.ams-marker::after{content:"AMS 3,500 m";position:absolute;top:-19px;right:-8px;white-space:nowrap;
+  font-size:.68rem;font-weight:800;color:var(--dangerline)}
+.meter-scale{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);margin-top:5px}
+.meters .explain{font-size:.86rem;color:var(--muted);margin:12px 0 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:#edf3ea;border:1px solid #cbdcc5;color:var(--pine);
+  border-radius:999px;padding:6px 12px;font-size:.84rem;font-weight:650}
+.chip.good{background:#e2f2e4;border-color:#a9d3ae}
+.chip.caution{background:var(--warn);border-color:var(--warnline)}
+.chip.bad{background:var(--danger);border-color:var(--dangerline)}
+.note{background:#f7f1de;border:1px dashed var(--line);border-radius:12px;
+  padding:12px 14px;font-size:.92rem;margin-top:14px}
+.alert{border-radius:14px;padding:14px 16px;margin-top:15px;font-size:.93rem}
+.alert strong{display:block;margin-bottom:4px}
+.alert-warn{background:var(--warn);border:1px solid var(--warnline)}
+.alert-danger{background:var(--danger);border:1px solid var(--dangerline)}
+.alert[hidden]{display:none}
+
+.total-box{background:linear-gradient(150deg,var(--pine),var(--pine2));color:#fff;
+  border-radius:14px;padding:18px;text-align:center}
+.total-box .label{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#cfe3d8}
+.total-box .amount{font-size:clamp(2rem,6vw,2.65rem);font-weight:800;line-height:1.15}
+.total-box .per{color:#ffe1c2;font-weight:750;font-size:1.04rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#f7f1de;border:1px solid var(--line);border-radius:12px;padding:11px;text-align:center}
+.stat b{display:block;color:var(--pine);font-size:1rem}
+.stat span{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.breakdown{list-style:none;margin:16px 0 0;padding:0}
+.breakdown li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #eee3c9}
+.breakdown li:last-child{border-bottom:none}
+.breakdown .what{font-weight:650}
+.breakdown .detail{display:block;font-weight:400;font-size:.84rem;color:var(--muted)}
+.breakdown .amt{font-weight:750;white-space:nowrap;color:var(--pine)}
+.itinerary{background:#f2f6ef;border:1px solid #d3e0cb;border-radius:14px;padding:14px 16px;margin-top:16px}
+.itinerary h3{margin:0 0 8px;font-size:1rem;color:var(--pine)}
+.itinerary ol{margin:0;padding-left:20px;font-size:.92rem}
+.itinerary li{margin:5px 0}
+.assumptions{font-size:.84rem;color:var(--muted);background:#f7f1de;border-radius:12px;padding:12px 14px;margin-top:14px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;
+  text-decoration:none;font-weight:750;font-size:.97rem;padding:14px 18px;border-radius:12px;
+  width:100%;min-height:54px}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:#fff;margin-top:18px}
+.btn-primary:hover{background:var(--accent2)}
+.btn-wa{background:#1faa55;color:#fff;margin-top:10px}
+.btn-ghost{background:#fff;color:var(--pine);border:1.5px solid var(--line);margin-top:10px}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-small{width:auto;padding:10px 16px;font-size:.9rem;min-height:46px}
+.btn-affiliate{background:var(--pine);color:#fff;margin-top:12px;padding:12px 14px;font-size:.92rem;min-height:50px}
+.btn-affiliate:hover{background:var(--pine2)}
+.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,253,246,.97);
+  border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(20,52,47,.14);
+  display:flex;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.mobile-bar .price{flex:1;min-width:0}
+.mobile-bar .price b{display:block;color:var(--pine);font-size:1.05rem;white-space:nowrap}
+.mobile-bar .price span{font-size:.76rem;color:var(--muted)}
+.mobile-bar button{flex:1.2;border:none;background:#1faa55;color:#fff;font-weight:800;
+  border-radius:12px;min-height:52px;font-size:.95rem;cursor:pointer}
+@media(min-width:900px){.mobile-bar{display:none}}
+
+.progress-wrap{background:#e8e0ca;border-radius:999px;height:12px;overflow:hidden;margin:8px 0 4px}
+.progress-bar{background:linear-gradient(90deg,var(--pine2),var(--good));height:100%;width:0;transition:width .3s}
+.progress-text{font-size:.88rem;color:var(--muted);font-weight:650}
+.check-group h3{margin:19px 0 7px;font-size:1rem;color:var(--pine)}
+.check-item{display:flex;gap:11px;align-items:flex-start;padding:11px 10px;border-radius:10px;
+  cursor:pointer;margin:0;font-weight:400;color:var(--ink);min-height:48px}
+.check-item:hover{background:#f7f1de}
+.check-item input{width:22px;height:22px;margin-top:2px;accent-color:var(--pine2);flex:none;cursor:pointer}
+.check-item.done span{color:var(--muted);text-decoration:line-through}
+.gear-grid{display:grid;gap:14px}
+@media(min-width:640px){.gear-grid{grid-template-columns:1fr 1fr}}
+.gear{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.gear h3{margin:0 0 6px;font-size:1.01rem;color:var(--pine)}
+.gear p{margin:0;font-size:.9rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.71rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent2);background:#fdeee1;padding:3px 9px;border-radius:999px;margin-bottom:9px}
+.disclosure{font-size:.8rem;color:var(--muted);margin-top:14px}
+.guide h2{font-size:1.55rem;color:var(--pine);margin:34px 0 10px}
+.guide h3{margin:24px 0 8px;color:var(--pine)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid #eee3c9;vertical-align:top}
+th{background:var(--pine);color:#fff}
+tr:last-child td{border-bottom:none}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+summary{font-weight:750;cursor:pointer;color:var(--pine);min-height:32px}
+details p{margin:10px 0 2px}
+footer{max-width:1120px;margin:0 auto;padding:0 20px 44px;color:var(--muted);font-size:.86rem}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,80px);z-index:50;background:var(--pine);
+  color:#fff;padding:13px 20px;border-radius:999px;font-weight:650;box-shadow:var(--shadow);
+  opacity:0;transition:all .3s;max-width:92vw;text-align:center}
+@media(min-width:900px){.toast{bottom:24px}}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media print{.hero-nav,.btn,.tabs,.toast,.mobile-bar,.filters{display:none!important}
+  main{margin-top:0}.card{box-shadow:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1800&q=80"
+       alt="" aria-hidden="true" onerror="this.style.display='none'">
+  <div class="hero-inner">
+    <p class="eyebrow">Himachal &amp; Ladakh ·  Planning Tool</p>
+    <h1>Trek &amp; Road Trip Planner</h1>
+    <p class="lead">Tap a trek or circuit card, pick a start date, and get days, altitude,
+      difficulty, best months, a day-wise outline and exact cost per person — ready to
+      share with your group on WhatsApp.</p>
+    <nav class="hero-nav" aria-label="Page sections">
+      <a href="#explore">Explore Trips</a><a href="#planner">Calculator</a>
+      <a href="#checklist">Gear Checklist</a><a href="#calendar">Season Calendar</a><a href="#faq">FAQ</a>
+    </nav>
+  </div>
+  <svg class="mountains" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,120 L180,45 L320,95 L520,20 L700,85 L880,30 L1060,90 L1240,40 L1440,95 L1440,120 Z" fill="#f3efe4" opacity=".55"/>
+    <path d="M0,120 L240,70 L430,110 L650,45 L860,105 L1080,55 L1290,105 L1440,70 L1440,120 Z" fill="#f3efe4"/>
+  </svg>
+</header>
+
+<main>
+<!-- ===== VISUAL CARDS ===== -->
+<section class="card" id="explore" aria-label="Explore treks and road trips">
+  <h2>Explore treks &amp; road trips</h2>
+  <p class="sub">Swipe on mobile, tap any card to load it into the calculator.
+    Photos are illustrative Himalayan landscapes from Unsplash.</p>
+  <div class="filters" role="group" aria-label="Filter trips">
+    <button class="filter-btn" data-filter="all" aria-pressed="true" type="button">All trips</button>
+    <button class="filter-btn" data-filter="short" aria-pressed="false" type="button">Short treks</button>
+    <button class="filter-btn" data-filter="big" aria-pressed="false" type="button">Big treks</button>
+    <button class="filter-btn" data-filter="road" aria-pressed="false" type="button">Road trips</button>
+  </div>
+  <div class="cards" id="tripCards"></div>
+</section>
+
+<section class="grid grid-planner" id="planner" aria-label="Trek and road trip planner">
+  <div class="card">
+    <div class="calc-banner grad-high" id="calcBanner">
+      <img id="calcBannerImg" src="" alt="Illustrative Himalayan mountain landscape"
+           onerror="this.style.display='none'">
+      <div class="calc-banner-text">
+        <b id="calcBannerTitle">Hampta Pass Trek</b>
+        <span id="calcBannerSub">Best months: Jun, Sep–early Oct</span>
+      </div>
+    </div>
+
+    <h2>1. Plan your trip</h2>
+    <p class="sub">Pick a start date and the season sets itself. Date and season apply to both tabs.</p>
+
+    <div class="row2">
+      <div><label for="startDate">Start date (optional)</label>
+        <input type="date" id="startDate"></div>
+      <div><label for="season">Travel season</label>
+        <select id="season">
+          <option value="spring">Spring / Summer (Mar – Jun)</option>
+          <option value="monsoon">Monsoon (Jul – Aug)</option>
+          <option value="autumn" selected>Autumn (Sep – Nov)</option>
+          <option value="winter">Winter Snow (Dec – Feb)</option>
+        </select></div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Planner mode" style="margin-top:18px">
+      <button class="tab-btn" id="tabTrek" role="tab" aria-selected="true" aria-controls="panelTrek" type="button">🥾 Treks Planner<br><small>Short &amp; big treks</small></button>
+      <button class="tab-btn" id="tabRoad" role="tab" aria-selected="false" aria-controls="panelRoad" type="button">🚗 Road Trip Splitter<br><small>Fuel &amp; budget</small></button>
+    </div>
+
+    <div class="panel" id="panelTrek" role="tabpanel" aria-labelledby="tabTrek">
+      <label for="trek">Select trek</label>
+      <select id="trek">
+        <optgroup label="Short / Weekend Treks">
+          <option value="triund">Triund (Dharamshala)</option>
+          <option value="prashar">Prashar Lake (Mandi)</option>
+          <option value="bijli">Bijli Mahadev (Kullu)</option>
+          <option value="kheerganga">Kheerganga (Kasol / Parvati Valley)</option>
+          <option value="kareri">Kareri Lake (Dharamshala)</option>
+          <option value="hatu">Hatu Peak (Narkanda, Shimla)</option>
+          <option value="churdhar">Churdhar Peak (Sirmaur)</option>
+        </optgroup>
+        <optgroup label="Big / Multi-Day Treks">
+          <option value="hampta" selected>Hampta Pass (Manali → Lahaul)</option>
+          <option value="bhrigu">Bhrigu Lake (Manali)</option>
+          <option value="sar">Sar Pass (Kasol)</option>
+          <option value="beas">Beas Kund (Manali)</option>
+          <option value="pinbhaba">Pin Bhaba Pass (Kinnaur → Spiti)</option>
+          <option value="chandrakhani">Chandrakhani Pass (Naggar, Kullu)</option>
+        </optgroup>
+      </select>
+      <div class="row2">
+        <div><label for="hub">Starting hub</label>
+          <select id="hub">
+            <option value="Delhi" selected>Delhi</option>
+            <option value="Chandigarh">Chandigarh</option>
+            <option value="Shimla">Shimla</option>
+            <option value="Manali">Manali</option>
+          </select></div>
+        <div><label for="trekGroup">Group size</label>
+          <input type="number" id="trekGroup" min="1" max="30" value="4" inputmode="numeric"></div>
+      </div>
+      <div class="row2">
+        <div><label for="trekStyle">Travel style</label>
+          <select id="trekStyle">
+            <option value="guided" selected>Guided Trek Package</option>
+            <option value="diy">DIY / Local Bus</option>
+          </select></div>
+        <div><label for="fitness">Your fitness / experience</label>
+          <select id="fitness">
+            <option value="beginner">Beginner (first trek)</option>
+            <option value="regular" selected>Regular (few treks done)</option>
+            <option value="experienced">Experienced (high altitude done)</option>
+          </select></div>
+      </div>
+      <p class="hint">Guided includes guide, camping, trek meals and permits from the base town.
+        DIY assumes your own gear and experience.</p>
+    </div>
+
+    <div class="panel" id="panelRoad" role="tabpanel" aria-labelledby="tabRoad" hidden>
+      <label for="circuit">Select circuit</label>
+      <select id="circuit">
+        <option value="spiti" selected>Spiti Valley Circuit (Shimla – Kaza – Manali)</option>
+        <option value="leh">Manali – Leh Highway (+ Nubra / Pangong)</option>
+        <option value="kinnaur">Shimla – Kinnaur – Chitkul</option>
+        <option value="jibhi">Jibhi – Tirthan – Jalori Pass</option>
+      </select>
+      <div class="row2">
+        <div><label for="vehicle">Vehicle type</label>
+          <select id="vehicle">
+            <option value="hatch">Hatchback / Sedan (~14 km/L)</option>
+            <option value="suv" selected>SUV 4x4 (~10 km/L)</option>
+            <option value="bike">Rental Bike (~28 km/L + rent)</option>
+            <option value="bus">HRTC Bus / Shared Cab</option>
+          </select></div>
+        <div><label for="stayStyle">Stay &amp; food style</label>
+          <select id="stayStyle">
+            <option value="budget" selected>Budget (homestays, dhabas)</option>
+            <option value="comfort">Comfort (good hotels, cafés)</option>
+            <option value="premium">Premium (resorts)</option>
+          </select></div>
+      </div>
+      <div class="row2">
+        <div><label for="riders">Number of riders</label>
+          <input type="number" id="riders" min="1" max="30" value="4" inputmode="numeric"></div>
+        <div><label for="roadDays">Trip days</label>
+          <input type="number" id="roadDays" min="1" max="30" value="8" inputmode="numeric"></div>
+      </div>
+      <label for="fuelPrice">Fuel price (₹ per litre)</label>
+      <input type="number" id="fuelPrice" min="50" max="200" value="106" inputmode="numeric">
+      <p class="hint">Edit this to the pump rate on your route for an exact fuel split.</p>
+    </div>
+
+    <div class="chips" id="factChips"></div>
+    <div class="note" id="routeNote"></div>
+    <div class="alert alert-danger" id="amsAlert" role="alert" hidden>
+      <strong>⚠ AMS &amp; safety alert — this route crosses 3,500 m</strong>
+      <span id="amsText"></span>
+    </div>
+    <div class="alert alert-warn" id="seasonAlert" role="alert" hidden>
+      <strong id="seasonTitle">Season note</strong>
+      <span id="seasonText"></span>
+    </div>
+  </div>
+
+  <div class="card sticky" aria-live="polite">
+    <h2>2. Your plan &amp; cost split</h2>
+    <p class="sub" id="summaryLine">—</p>
+    <div class="total-box">
+      <div class="label">Total estimated cost (whole group)</div>
+      <div class="amount" id="totalAmt">₹0</div>
+      <div class="per" id="perPersonAmt">₹0 per person</div>
+    </div>
+    <div class="stats" id="statGrid"></div>
+
+    <div class="meters" aria-label="Elevation and difficulty">
+      <div class="meter">
+        <div class="meter-head"><b>🏔 Elevation</b><span id="elevLabel">—</span></div>
+        <div class="meter-track">
+          <div class="meter-fill fill-elev" id="elevFill" style="width:0%"></div>
+          <div class="ams-marker" style="left:63.6%"></div>
+        </div>
+        <div class="meter-scale"><span>0 m</span><span>Sea level → high Himalaya</span><span>5,500 m</span></div>
+      </div>
+      <div class="meter">
+        <div class="meter-head"><b>🥾 Difficulty</b><span id="diffLabel">—</span></div>
+        <div class="meter-track">
+          <div class="meter-fill fill-diff" id="diffFill" style="width:0%"></div>
+        </div>
+        <div class="meter-scale"><span>Easy</span><span>Moderate</span><span>Hard</span></div>
+      </div>
+      <p class="explain" id="meterExplain"></p>
+    </div>
+
+    <ul class="breakdown" id="breakdown"></ul>
+    <div class="itinerary">
+      <h3>🗓 Day-wise outline</h3>
+      <ol id="itineraryList"></ol>
+      <p class="hint" style="margin:8px 0 0">Outline only — confirm exact camps, halts and road status locally.</p>
+    </div>
+    <div class="assumptions" id="assumptions"></div>
+
+    <button class="btn btn-primary copy-plan" type="button">📋 Copy Full Plan for WhatsApp</button>
+    <button class="btn btn-wa" id="waBtn" type="button">Open in WhatsApp</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="linkBtn" type="button">🔗 Copy plan link</button>
+      <button class="btn btn-ghost" id="downloadBtn" type="button">⬇ Download plan (.txt)</button>
+    </div>
+    <button class="btn btn-ghost" id="printBtn" type="button">Print / Save as PDF</button>
+  </div>
+</section>
+
+<section class="grid grid-two" id="checklist" aria-label="Packing checklist and recommended gear">
+  <div class="card">
+    <h2>3. Smart gear checklist</h2>
+    <p class="sub" id="checklistSub">Generated for your trek/trip and season.</p>
+    <div class="progress-wrap" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-text" id="progressText">0% packed</div>
+    <div id="checklistBox"></div>
+    <button class="btn btn-ghost btn-small" id="resetCheckBtn" type="button" style="margin-top:18px">Reset checklist</button>
+  </div>
+
+  <div class="card">
+    <h2>Recommended gear</h2>
+    <p class="sub">High-demand essentials for Himalayan trails and passes — buy once, use every season.</p>
+    <div class="gear-grid">
+      <article class="gear"><span class="tag">Footwear</span><h3>Waterproof trekking shoes</h3>
+        <p>Ankle support, real grip and dry feet on Triund, Kheerganga and Hampta. Break them in first.</p>
+        <a class="btn btn-affiliate" href="[AFFILIATE_LINK_TREKKING_SHOES]" target="_blank" rel="sponsored nofollow noopener">Check price →</a></article>
+      <article class="gear"><span class="tag">Insulation</span><h3>Down / synthetic jacket</h3>
+        <p>Sub-zero camp nights above 3,500 m, even in June. Synthetic fill keeps working if wet.</p>
+        <a class="btn btn-affiliate" href="[AFFILIATE_LINK_DOWN_JACKET]" target="_blank" rel="sponsored nofollow noopener">Check price →</a></article>
+      <article class="gear"><span class="tag">UV protection</span><h3>UV400 sunglasses</h3>
+        <p>Wraparound, polarised if possible. Snow glare can cause snow-blindness at high passes.</p>
+        <a class="btn btn-affiliate" href="[AFFILIATE_LINK_UV_SUNGLASSES]" target="_blank" rel="sponsored nofollow noopener">Check price →</a></article>
+      <article class="gear"><span class="tag">Trail support</span><h3>Trekking poles</h3>
+        <p>Saves knees on descents and balance on stream crossings. Cheapest performance upgrade.</p>
+        <a class="btn btn-affiliate" href="[AFFILIATE_LINK_TREKKING_POLES]" target="_blank" rel="sponsored nofollow noopener">Check price →</a></article>
+      <article class="gear"><span class="tag">Winter safety</span><h3>Microspikes for snow</h3>
+        <p>Essential grip for winter Triund, Prashar and spring snow patches. Light to always carry.</p>
+        <a class="btn btn-affiliate" href="[AFFILIATE_LINK_MICROSPIKES]" target="_blank" rel="sponsored nofollow noopener">Check price →</a></article>
+      <article class="gear"><span class="tag">Power</span><h3>20,000 mAh power bank</h3>
+        <p>No charging on most treks and patchy power in Spiti–Ladakh homestays. Pair with a headlamp.</p>
+        <a class="btn btn-affiliate" href="[AFFILIATE_LINK_POWER_BANK]" target="_blank" rel="sponsored nofollow noopener">Check price →</a></article>
+    </div>
+    <p class="disclosure">Affiliate disclosure: links above are placeholders. Replace them with your
+      affiliate links and keep this disclosure visible — you may earn a commission at no extra
+      cost to the traveller.</p>
+  </div>
+</section>
+
+<section class="guide" id="calendar" aria-label="Seasonal trekking calendar and guide">
+  <h2>Seasonal Trekking Calendar: Best Months in Himachal &amp; Ladakh</h2>
+  <p>The biggest factor in a Himalayan trip is not budget — it is season. Short treks below
+    3,000 m work most of the year, while passes above 3,500 m have a short, precious window.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Season</th><th>Best for</th><th>Avoid / caution</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Spring / Summer</strong> Mar–Jun</td>
+          <td>Triund, Prashar, Kheerganga, Kareri, Hatu, Bhrigu, Beas Kund; Spiti &amp; Leh roads open progressively</td>
+          <td>Very high passes in early spring snow; May–June crowds</td></tr>
+      <tr><td><strong>Monsoon</strong> Jul–Aug</td>
+          <td>Ladakh (rain-shadow), Spiti interior, green Tirthan stays</td>
+          <td>Hampta / Pin Bhaba in heavy rain, landslide-prone roads</td></tr>
+      <tr><td><strong>Autumn</strong> Sep–Nov</td>
+          <td>Almost everything: Hampta, Pin Bhaba, Sar Pass, full Spiti &amp; Leh circuits</td>
+          <td>Late-November cold at altitude</td></tr>
+      <tr><td><strong>Winter Snow</strong> Dec–Feb</td>
+          <td>Snow Triund, Prashar, Bijli Mahadev, Hatu, Jibhi–Jalori</td>
+          <td>Manali–Leh, Kunzum, Hampta &amp; Pin Bhaba — closed / expedition only</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Delhi &amp; Chandigarh bus fares ( estimates, one way)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Route</th><th>Approx. fare</th><th>Good for</th></tr></thead>
+    <tbody>
+      <tr><td>Delhi → Manali</td><td>₹1,300–₹1,800</td><td>Hampta, Bhrigu, Beas Kund, Leh</td></tr>
+      <tr><td>Delhi → Dharamshala</td><td>₹1,100–₹1,600</td><td>Triund, Kareri Lake</td></tr>
+      <tr><td>Delhi → Shimla</td><td>₹800–₹1,300</td><td>Hatu Peak, Kinnaur–Spiti start</td></tr>
+      <tr><td>Delhi → Kasol</td><td>₹1,200–₹1,700</td><td>Kheerganga, Sar Pass</td></tr>
+      <tr><td>Chandigarh → Manali</td><td>₹700–₹1,100</td><td>Manali treks, Jibhi–Tirthan</td></tr>
+      <tr><td>Manali → Leh (seasonal)</td><td>₹1,500–₹2,500</td><td>Ladakh without a vehicle, Jun–Sep</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="triund">Triund Trek cost, days and best time</h3>
+  <p>Triund (2,875 m) above McLeod Ganj is Himachal's favourite first trek: about 9 km of
+    well-marked trail and a night under Dhauladhar stars. From Delhi it fits a 3-day weekend;
+    best months are March–June and September–December, with snow treks in winter.</p>
+  <h3 id="hampta">Hampta Pass Trek cost, difficulty and itinerary</h3>
+  <p>Hampta Pass (4,270 m) crosses from green Kullu to stark Lahaul in 5 trekking days, usually
+    ending with Chandratal. Moderate-to-hard due to altitude and river crossings; from Delhi
+    plan 7 days and roughly ₹12,000–₹18,000 per person guided. June and September are best.</p>
+  <h3 id="spiti">Spiti Valley road trip cost per person</h3>
+  <p>The Shimla–Kinnaur–Kaza–Manali circuit is about 920 km over 8 ideal days, crossing Kunzum
+    Pass at 4,590 m. Four people sharing an SUV typically spend ₹16,000–₹28,000 per person.
+    The full circuit works roughly June–September.</p>
+  <h3 id="manali-leh">Manali–Leh highway budget and permits</h3>
+  <p>Manali to Leh with Nubra and Pangong is about 1,150 km and 8 ideal days, crossing
+    Khardung La at 5,359 m. Keep an acclimatisation day in Leh, carry cash beyond it, and
+    verify current Inner Line Permit and environment fees before departure.</p>
+
+  <h2 id="faq">Frequently asked questions</h2>
+  <details><summary>Which Himachal treks fit a weekend from Delhi?</summary>
+    <p>Triund, Prashar Lake, Bijli Mahadev, Kheerganga and Hatu Peak work as Friday-night-bus
+      weekends. Kareri Lake and Churdhar need a long weekend.</p></details>
+  <details><summary>DIY or guided package for Hampta and Pin Bhaba?</summary>
+    <p>For high passes, a guided package with an experienced local team is strongly recommended
+      unless you have altitude experience, camping gear and route knowledge.</p></details>
+  <details><summary>How do I avoid altitude sickness (AMS)?</summary>
+    <p>Ascend gradually, rest after big altitude gains, hydrate, avoid alcohol early on, and
+      descend immediately with medical help if symptoms worsen. Discuss preventive medication
+      with your own doctor; portable oxygen is an emergency aid, not a cure.</p></details>
+  <details><summary>Is network and UPI available on treks and in Spiti–Ladakh?</summary>
+    <p>In towns like Manali, Kasol, Kaza and Leh, mostly yes. On trails and in remote valleys,
+      assume no network and carry cash for at least two days, plus offline maps.</p></details>
+  <details><summary>What should I pack differently for winter snow treks?</summary>
+    <p>Thermal base layers, insulated jacket, waterproof insulated boots, microspikes, warm
+      gloves and cap, and a flask. The checklist rebuilds itself for Winter Snow.</p></details>
+</section>
+</main>
+
+<footer>
+  <p>Photos: illustrative Himalayan landscapes via Unsplash (images.unsplash.com). If an image
+    fails to load, an alpine gradient is shown instead.</p>
+  <p><strong>Disclaimer:</strong> All costs are  planning estimates in INR and vary with season,
+    operator, fuel prices and availability. Permit rules, road openings and fees change — verify
+    with official Ladakh / Himachal sources and local operators before departure. Take medical
+    advice for high-altitude travel. This tool does not book anything or guarantee prices or safety.</p>
+</footer>
+
+<div class="mobile-bar" aria-label="Quick share">
+  <div class="price"><b id="mobilePrice">₹0 / person</b><span id="mobilePlanName">Hampta Pass Trek</span></div>
+  <button class="copy-plan" type="button">📋 Copy for WhatsApp</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var inr=function(n){return "₹"+Math.round(n).toLocaleString("en-IN")};
+var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+var BUFFER=0.08;
+var SEASON_LABEL={spring:"Spring / Summer (Mar–Jun)",monsoon:"Monsoon (Jul–Aug)",
+  autumn:"Autumn (Sep–Nov)",winter:"Winter Snow (Dec–Feb)"};
+var SEASON_MULT={spring:1,monsoon:0.9,autumn:1.1,winter:1.05};
+var STAY_MULT={budget:1,comfort:1.7,premium:2.7};
+function img(id,w){return "https://images.unsplash.com/photo-"+id+
+  "?auto=format&fit=crop&w="+(w||1200)+"&q=80"}
+function gradClass(alt){
+  if(alt>=4500)return "grad-snow"; if(alt>=3500)return "grad-high";
+  if(alt>=2900)return "grad-mid"; return "grad-low";
+}
+
+var GATEWAYS={
+  dharamshala:{label:"Dharamshala / McLeod Ganj",Delhi:475,Chandigarh:240,Shimla:235,Manali:240},
+  mandi:{label:"Mandi",Delhi:430,Chandigarh:200,Shimla:150,Manali:110},
+  kullu:{label:"Kullu",Delhi:500,Chandigarh:270,Shimla:220,Manali:40},
+  kasol:{label:"Kasol",Delhi:520,Chandigarh:290,Shimla:240,Manali:75},
+  narkanda:{label:"Narkanda",Delhi:410,Chandigarh:180,Shimla:65,Manali:190},
+  chaupal:{label:"Chaupal / Nohradhar",Delhi:380,Chandigarh:190,Shimla:100,Manali:260},
+  manali:{label:"Manali",Delhi:540,Chandigarh:310,Shimla:250,Manali:0},
+  naggar:{label:"Naggar, Kullu",Delhi:515,Chandigarh:285,Shimla:235,Manali:25},
+  kafnu:{label:"Kafnu, Kinnaur",Delhi:560,Chandigarh:330,Shimla:210,Manali:330}
+};
+
+/* score 1 easy … 4 hard. img = verified Unsplash photo id (illustrative landscape) */
+var TREKS={
+  triund:{name:"Triund Trek",type:"Short / Weekend",cat:"short",days:2,alt:2875,diff:"Easy–Moderate",score:2,dist:"≈9 km",
+    gateway:"dharamshala",permit:200,diy:1300,pkg:3500,best:"Mar–Jun, Sep–Dec",
+    img:"1506905925346-21bda4d32df4",highlights:"Dhauladhar views, sunset ridge camp",
+    note:"The classic Dhauladhar balcony trek. Camp only in permitted zones and carry all waste back."},
+  prashar:{name:"Prashar Lake Trek",type:"Short / Weekend",cat:"short",days:2,alt:2730,diff:"Easy",score:1,dist:"≈8 km",
+    gateway:"mandi",permit:200,diy:1200,pkg:4500,best:"Year-round, snow in winter",
+    img:"1501785888041-af3ef285b470",highlights:"Pagoda temple, floating-island lake",
+    note:"A pagoda temple beside a floating-island lake. Magical under winter snow."},
+  bijli:{name:"Bijli Mahadev Trek",type:"Short / Weekend",cat:"short",days:1,alt:2460,diff:"Easy",score:1,dist:"≈6 km",
+    gateway:"kullu",permit:100,diy:1100,pkg:2500,best:"Mar–Jun, Sep–Nov",
+    img:"1470071459604-3b5ec3a7fe05",highlights:"Shiva temple summit above Kullu",
+    note:"Short, steep climb above Kullu — avoid the summit in thunderstorms."},
+  kheerganga:{name:"Kheerganga Trek",type:"Short / Weekend",cat:"short",days:2,alt:2960,diff:"Moderate",score:2,dist:"≈24 km return",
+    gateway:"kasol",permit:200,diy:1400,pkg:4500,best:"Mar–Jun, Sep–Nov",
+    img:"1441974231531-c6227db76b6e",highlights:"Parvati Valley forest, hot springs",
+    note:"Forest trail to natural hot springs. Camping rules at the top change — check locally."},
+  kareri:{name:"Kareri Lake Trek",type:"Short / Weekend",cat:"short",days:3,alt:2934,diff:"Moderate",score:2,dist:"≈26 km return",
+    gateway:"dharamshala",permit:200,diy:1300,pkg:6500,best:"Apr–Jun, Sep–Nov",
+    img:"1493246507139-91e8fad9978e",highlights:"Glacial lake below Minkiani Pass",
+    note:"A glacial lake below Minkiani Pass, quieter than Triund and ideal as a first multi-day trek."},
+  hatu:{name:"Hatu Peak",type:"Short / Weekend",cat:"short",days:1,alt:3400,diff:"Easy–Moderate",score:2,dist:"≈7 km / drive + hike",
+    gateway:"narkanda",permit:100,diy:1200,pkg:3000,best:"Mar–Jun, Sep–Dec",
+    img:"1454496522488-7a8e488e8606",highlights:"Temple summit, Himalayan panorama",
+    note:"Drive most of the way from Narkanda, then walk to a temple summit."},
+  churdhar:{name:"Churdhar Peak Trek",type:"Short / Weekend",cat:"short",days:3,alt:3647,diff:"Moderate–Hard",score:3,dist:"≈36 km return",
+    gateway:"chaupal",permit:200,diy:1300,pkg:6500,best:"Apr–Jun, Sep–Nov",
+    img:"1464822759023-fed622ff2c3b",highlights:"Shirgul Maharaj temple summit",
+    note:"Highest peak of the outer Himalayas in Sirmaur. Long forest climb — start early."},
+  hampta:{name:"Hampta Pass Trek",type:"Big / Multi-Day",cat:"big",days:5,alt:4270,diff:"Moderate–Hard",score:3,dist:"≈26 km",
+    gateway:"manali",permit:500,diy:1700,pkg:14500,best:"Jun, Sep–early Oct",
+    img:"1544735716-392fe2489ffa",highlights:"Kullu-to-Lahaul crossover, Chandratal",
+    note:"Dramatic crossover from green Kullu to stark Lahaul. River crossings demand a guide."},
+  bhrigu:{name:"Bhrigu Lake Trek",type:"Big / Multi-Day",cat:"big",days:4,alt:4300,diff:"Moderate",score:2,dist:"≈25 km",
+    gateway:"manali",permit:500,diy:1600,pkg:12500,best:"Jun, Sep–Oct",
+    img:"1483728642387-6c3bdd6c93e5",highlights:"Alpine meadows, sacred high lake",
+    note:"High alpine meadows above Manali. Big altitude gain — acclimatise."},
+  sar:{name:"Sar Pass Trek",type:"Big / Multi-Day",cat:"big",days:5,alt:4200,diff:"Moderate",score:2,dist:"≈48 km",
+    gateway:"kasol",permit:500,diy:1600,pkg:13500,best:"May–Jun, Sep–Oct",
+    img:"1447752875215-b2761acb3c5d",highlights:"Forests, meadows, snow pass",
+    note:"Parvati Valley's beloved snow-pass trek with a famous snow slide in season."},
+  beas:{name:"Beas Kund Trek",type:"Big / Multi-Day",cat:"big",days:4,alt:3700,diff:"Moderate",score:2,dist:"≈16 km",
+    gateway:"manali",permit:500,diy:1600,pkg:11500,best:"May–Jun, Sep–Oct",
+    img:"1504893524553-b855bce32c67",highlights:"Glacial source of the Beas",
+    note:"Short distance, serious altitude — perfect first high trek."},
+  pinbhaba:{name:"Pin Bhaba Pass Trek",type:"Big / Multi-Day",cat:"big",days:6,alt:4865,diff:"Hard",score:4,dist:"≈51 km",
+    gateway:"kafnu",permit:800,diy:1800,pkg:22000,best:"Jun, Sep",
+    img:"1519681393784-d17933ba",highlights:"Bhaba Valley to Pin Valley crossover",
+    note:"Expedition-grade crossover to Spiti. Experienced team only."},
+  chandrakhani:{name:"Chandrakhani Pass Trek",type:"Big / Multi-Day",cat:"big",days:3,alt:3660,diff:"Moderate",score:2,dist:"≈22 km",
+    gateway:"naggar",permit:300,diy:1500,pkg:8500,best:"Apr–Jun, Sep–Nov",
+    img:"1469474968028-56623f02e42e",highlights:"Old Kullu–Malana trade route",
+    note:"Meadows and Pir Panjal views on the old trade route. A gentle first pass trek."}
+};
+
+var CIRCUITS={
+  spiti:{name:"Spiti Valley Circuit",cat:"road",distance:920,alt:4590,high:"Kunzum Pass (4,590 m)",
+    ideal:8,diff:"Moderate–Hard",score:3,permitPP:500,vehiclePermit:400,busFarePP:3400,
+    stayFoodPP:1600,best:"Jun–Sep full circuit",fromPP:21000,img:"1626621341517-bbf3d9990a23",
+    stops:["Shimla","Sarahan / Sangla","Kalpa","Nako / Tabo","Kaza","Key, Hikkim & Langza","Chandratal via Kunzum Pass","Manali"],
+    note:"Shimla–Kinnaur–Kaza–Manali loop. Full circuit needs Kunzum Pass open; homestays give best value."},
+  leh:{name:"Manali – Leh Highway",cat:"road",distance:1150,alt:5359,high:"Khardung La (5,359 m)",
+    ideal:8,diff:"Hard (altitude)",score:4,permitPP:700,vehiclePermit:500,busFarePP:4200,
+    stayFoodPP:1900,best:"Jun–Sep",fromPP:26000,img:"1573398643956-2b9e6ade3456",
+    stops:["Manali","Jispa / Sarchu","Leh — acclimatise","Leh monasteries","Nubra / Hunder via Khardung La","Pangong Tso","Leh","Return to Manali / fly out"],
+    note:"Includes Nubra and Pangong. Keep an acclimatisation day in Leh and carry cash beyond it."},
+  kinnaur:{name:"Shimla – Kinnaur – Chitkul",cat:"road",distance:700,alt:3450,high:"Chitkul (3,450 m)",
+    ideal:6,diff:"Moderate",score:2,permitPP:400,vehiclePermit:300,busFarePP:2600,
+    stayFoodPP:1500,best:"Apr–Jun, Sep–Nov",fromPP:15000,img:"1458668383970-8ddd3927deed",
+    stops:["Shimla","Sarahan","Sangla","Chitkul","Kalpa","Return to Shimla"],
+    note:"Sangla Valley, Kalpa's Kinnaur Kailash views and India's last village on the old Tibet road."},
+  jibhi:{name:"Jibhi – Tirthan – Jalori Pass",cat:"road",distance:380,alt:3120,high:"Jalori Pass (3,120 m)",
+    ideal:5,diff:"Easy–Moderate",score:1,permitPP:250,vehiclePermit:200,busFarePP:1600,
+    stayFoodPP:1450,best:"Mar–Jun, Sep–Nov",fromPP:10000,img:"1433086966358-54859d0ed716",
+    stops:["Aut / Banjar","Jibhi","Jalori Pass & Serolsar Lake","Tirthan Valley / GHNP trail","Return"],
+    note:"Riverside homestays, GHNP trails and the Jalori–Serolsar Lake walk. The gentle escape."}
+};
+
+var VEHICLES={
+  hatch:{label:"Hatchback / Sedan",mileage:14,seats:5,rent:0},
+  suv:{label:"SUV 4x4",mileage:10,seats:6,rent:0},
+  bike:{label:"Rental Bike",mileage:28,seats:2,rent:1600},
+  bus:{label:"HRTC Bus / Shared Cab",mileage:0,seats:0,rent:0}
+};
+
+var mode="trek",last=null,checked={},cardFilter="all";
+try{checked=JSON.parse(localStorage.getItem("hl2-checked")||"{}")}catch(e){checked={}}
+function saveChecked(){try{localStorage.setItem("hl2-checked",JSON.stringify(checked))}catch(e){}}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3200)}
+
+/* ---------- Visual cards ---------- */
+function cardHTML(key,item,isRoad){
+  var days=isRoad?item.ideal+" days":item.days+" trek days";
+  var price=isRoad?item.fromPP:item.pkg;
+  var priceNote=isRoad?"approx. per person, group of 4":"guided package from base town";
+  return "<button class='trip-card' type='button' data-mode='"+(isRoad?"road":"trek")+
+    "' data-key='"+key+"' data-cat='"+item.cat+"' aria-label='Plan "+item.name+"'>"+
+    "<span class='card-banner "+gradClass(item.alt)+"'>"+
+    "<img src='"+img(item.img,900)+"' alt='Illustrative Himalayan landscape for "+item.name+
+    "' loading='lazy' decoding='async' onerror=\"this.style.display='none'\">"+
+    "<span class='card-tag'>"+(isRoad?"Road trip":item.type)+"</span>"+
+    "<span class='card-title'>"+item.name+"</span></span>"+
+    "<span class='card-body' style='display:block'>"+
+    "<span class='card-meta'>"+
+    "<span>🗓 <b>"+days+"</b></span><span>🏔 <b>"+item.alt.toLocaleString("en-IN")+" m</b></span>"+
+    "<span>🥾 <b>"+item.diff+"</b></span><span>📏 <b>"+(isRoad?item.distance+" km":item.dist)+"</b></span>"+
+    "</span>"+
+    "<span class='best-months' style='display:block'>🌤 <b>Best months:</b> "+item.best+"</span>"+
+    "<span class='mini-bar' aria-hidden='true'><i style='width:"+(item.score/4*100)+"%'></i></span>"+
+    "<span class='card-price'><b>from "+inr(price)+"</b><span>"+priceNote+"</span></span>"+
+    "</span></button>";
+}
+function renderCards(){
+  var html="";
+  Object.keys(TREKS).forEach(function(k){
+    if(cardFilter==="all"||cardFilter===TREKS[k].cat)html+=cardHTML(k,TREKS[k],false);
+  });
+  Object.keys(CIRCUITS).forEach(function(k){
+    if(cardFilter==="all"||cardFilter==="road")html+=cardHTML(k,CIRCUITS[k],true);
+  });
+  $("tripCards").innerHTML=html;
+  document.querySelectorAll(".trip-card").forEach(function(card){
+    card.addEventListener("click",function(){
+      if(card.dataset.mode==="trek"){$("trek").value=card.dataset.key;setMode("trek")}
+      else{$("circuit").value=card.dataset.key;
+           $("roadDays").value=CIRCUITS[card.dataset.key].ideal;setMode("road")}
+      document.getElementById("planner").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+  syncActiveCard();
+}
+function syncActiveCard(){
+  var key=mode==="trek"?$("trek").value:$("circuit").value;
+  document.querySelectorAll(".trip-card").forEach(function(card){
+    card.classList.toggle("active",card.dataset.mode===mode&&card.dataset.key===key);
+  });
+}
+document.querySelectorAll(".filter-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    cardFilter=btn.dataset.filter;
+    document.querySelectorAll(".filter-btn").forEach(function(b){
+      b.setAttribute("aria-pressed",b===btn)});
+    renderCards();
+  });
+});
+
+/* ---------- Dates ---------- */
+function parseDate(v){if(!v)return null;var p=v.split("-");
+  return new Date(+p[0],+p[1]-1,+p[2])}
+function fmtDate(d){return d.toLocaleDateString("en-IN",
+  {day:"numeric",month:"short",year:"numeric"})}
+function seasonFromMonth(m){
+  if(m>=3&&m<=6)return "spring"; if(m===7||m===8)return "monsoon";
+  if(m>=9&&m<=11)return "autumn"; return "winter";
+}
+function dateInfo(totalDays){
+  var start=parseDate($("startDate").value);
+  if(!start)return null;
+  var end=new Date(start);end.setDate(end.getDate()+totalDays-1);
+  return {label:fmtDate(start)+" → "+fmtDate(end),shortEnd:fmtDate(end)};
+}
+
+/* ---------- Checklist ---------- */
+function buildChecklist(ctx){
+  var groups=[{title:"Essentials for every Himalayan trip",items:[
+    "Government ID + permits (printed and on phone)",
+    "Cash in small notes — UPI/network is patchy in the mountains",
+    "20,000 mAh power bank, cables and headlamp",
+    "Sunscreen SPF 50, lip balm, moisturiser",
+    "1 litre+ water bottle and ORS / electrolytes",
+    "Personal medicines and small first-aid kit",
+    "Daypack, dry bags / ziplocks for electronics",
+    "Offline maps downloaded; a bag to carry waste back"]}];
+  if(ctx.season==="spring")groups.push({title:"Spring / summer layers",items:[
+    "Breathable trekking clothes (avoid heavy cotton at altitude)",
+    "Fleece mid-layer and insulated jacket for cold nights",
+    "Packable rain shell — mountain weather changes fast",
+    "Sun cap and insect repellent for lower valleys"]});
+  if(ctx.season==="monsoon")groups.push({title:"Monsoon protection",items:[
+    "Waterproof jacket and rain pants","Quick-dry clothes only; extra socks x3",
+    "Waterproof shoe covers / spare camp footwear",
+    "Dry bags for phone, camera and documents",
+    "Daily road and weather check; buffer day in the plan"]});
+  if(ctx.season==="autumn")groups.push({title:"Autumn layers",items:[
+    "Thermal base layers for sub-zero nights at altitude",
+    "Insulated down / synthetic jacket and fleece",
+    "Woollen cap, gloves and warm socks x3",
+    "Lip balm and moisturiser — autumn air is very dry"]});
+  if(ctx.season==="winter")groups.push({title:"Winter snow kit",items:[
+    "Thermal base layers — top and bottom",
+    "Insulated down / synthetic jacket, fleece mid-layer",
+    "Waterproof insulated boots and microspikes",
+    "Woollen cap, balaclava, insulated gloves, warm socks x3",
+    "Hand warmers and a hot-water flask"]});
+  if(ctx.alt>3500)groups.push({title:"High-altitude kit (above 3,500 m)",items:[
+    "UV400 wraparound sunglasses",
+    "Warm layer in your daypack, even in summer",
+    "Portable oxygen — emergency backup only, not an AMS cure",
+    "Know AMS symptoms; acclimatisation day planned",
+    "No alcohol for the first 48 hours at altitude"]});
+  if(ctx.mode==="trek")groups.push({title:"Trekking kit",items:[
+    "Waterproof trekking shoes, broken in before the trek",
+    "Trekking poles and a 40–50 L backpack with rain cover",
+    "Camp slippers / sandals for evenings",
+    "Blister care, knee support if you use one",
+    ctx.style==="diy"?"Own tent, sleeping bag (-5°C or lower) and stove checked"
+                    :"Confirm with operator: tent, sleeping bag rating, meals, guide ratio"]});
+  if(ctx.mode==="road"&&ctx.vehicle==="bike")groups.push({title:"Bike touring kit",items:[
+    "ISI/DOT helmet for rider and pillion","Riding jacket, gloves and knee guards",
+    "Puncture kit, mini inflator and chain lube","Bungee cords and waterproof luggage"]});
+  if(ctx.mode==="road"&&(ctx.vehicle==="hatch"||ctx.vehicle==="suv"))
+    groups.push({title:"Self-drive car kit",items:[
+    "RC, insurance, PUC and driving licence (originals + copies)",
+    "Spare tyre, jack, jumper cables and tow rope",
+    "Oil, coolant, brakes and tyres checked in the plains",
+    "Fuel plan noted — pumps are sparse in Spiti and Ladakh"]});
+  if(ctx.mode==="road"&&ctx.vehicle==="bus")groups.push({title:"Bus / shared cab kit",items:[
+    "Daypack — valuables stay with you, not in the hold",
+    "Neck pillow, snacks and water for long hill journeys",
+    "Motion-sickness remedy if you need one",
+    "Buffer time — hill buses run on mountain time"]});
+  return groups;
+}
+function renderChecklist(ctx){
+  var groups=buildChecklist(ctx),box=$("checklistBox");
+  box.innerHTML="";var total=0,done=0;
+  groups.forEach(function(g){
+    var wrap=document.createElement("div");wrap.className="check-group";
+    var h=document.createElement("h3");h.textContent=g.title;wrap.appendChild(h);
+    g.items.forEach(function(item){
+      total++;var isDone=!!checked[item];if(isDone)done++;
+      var label=document.createElement("label");
+      label.className="check-item"+(isDone?" done":"");
+      var cb=document.createElement("input");cb.type="checkbox";cb.checked=isDone;
+      cb.setAttribute("aria-label",item);
+      cb.addEventListener("change",function(){
+        if(cb.checked)checked[item]=true;else delete checked[item];
+        saveChecked();calculate();
+      });
+      var span=document.createElement("span");span.textContent=item;
+      label.appendChild(cb);label.appendChild(span);wrap.appendChild(label);
+    });
+    box.appendChild(wrap);
+  });
+  var pct=total?Math.round(done/total*100):0;
+  $("progressBar").style.width=pct+"%";
+  $("progressText").textContent=pct+"% packed ("+done+" of "+total+" items)";
+  $("checklistSub").textContent="Generated for "+ctx.name+" in "+
+    SEASON_LABEL[ctx.season].toLowerCase()+". Tick items off — progress saves on this device.";
+  return groups;
+}
+
+/* ---------- Warnings & fitness ---------- */
+function renderWarnings(ctx){
+  var ams=$("amsAlert");
+  if(ctx.alt>3500){
+    ams.hidden=false;
+    $("amsText").textContent="Highest point "+ctx.alt.toLocaleString("en-IN")+
+      " m. Ascend gradually, acclimatise, hydrate, avoid alcohol early on, and descend "+
+      "immediately with medical help if headache, vomiting or breathlessness at rest worsens. "+
+      "Discuss preventive medication with your doctor before the trip.";
+  }else ams.hidden=true;
+  var box=$("seasonAlert"),msg,head;
+  if(ctx.season==="winter"&&ctx.alt>=3600){
+    head="⛔ Winter: high route likely closed";
+    msg="Passes and trails above roughly 3,600 m are normally closed or expedition-grade in "+
+        "winter snow. Do not attempt without current official status and an expert local team.";
+  }else if(ctx.season==="winter"){
+    head="❄ Winter snow conditions";
+    msg="Expect snow on trails and icy road patches. Microspikes, insulated boots and early "+
+        "starts are essential; keep a buffer day for snowfall.";
+  }else if(ctx.season==="monsoon"&&ctx.mode==="trek"){
+    head="🌧 Monsoon trekking risk";
+    msg="Slippery trails, leeches in forest sections and swollen stream crossings. High passes "+
+        "are risky in heavy rain — take a local guide and be ready to turn back.";
+  }else if(ctx.season==="monsoon"){
+    head="🌧 Monsoon road risk";
+    msg="Landslides and road blocks are common on Himachal approach roads. Avoid night driving, "+
+        "keep a buffer day and check BRO / district updates daily.";
+  }else if(ctx.season==="autumn"){
+    head="🍂 Autumn: best window";
+    msg="Clearest skies of the year and stable trails — but nights at altitude are already "+
+        "sub-zero. Book popular stays and operators early.";
+  }else{
+    head="☀ Spring / summer";
+    msg="Snow patches linger on high trails into June and May–June is peak crowd season. "+
+        "Book key nights early and start trekking/driving days at dawn.";
+  }
+  box.hidden=false;$("seasonTitle").textContent=head;$("seasonText").textContent=msg;
+}
+function fitnessVerdict(t,fitness){
+  if(fitness==="beginner"){
+    if(t.score<=2&&t.alt<3500)return{cls:"good",text:"✅ Suitable for beginners with basic fitness"};
+    if(t.score===4||t.alt>4500)return{cls:"bad",text:"⛔ Not recommended for a first trek — build up first"};
+    return{cls:"caution",text:"⚠ Challenging for beginners — train 4+ weeks, go guided"};
+  }
+  if(fitness==="regular"){
+    if(t.score===4)return{cls:"caution",text:"⚠ Hard trek — prior high-altitude experience advised"};
+    return{cls:"good",text:"✅ Suitable for regular trekkers"};
+  }
+  return{cls:"good",text:"✅ Suitable for experienced trekkers — still respect altitude"};
+}
+function meterExplain(alt,score){
+  var elev=alt>4500?"Extreme altitude — acclimatisation is non-negotiable.":
+    alt>3500?"High altitude — AMS risk is real; ascend slowly.":
+    alt>2900?"Moderate altitude — most people feel mild breathlessness on climbs.":
+    "Comfortable altitude for most beginners.";
+  var diff=score>=4?"Difficulty is hard: long days, steep sections and serious altitude.":
+    score===3?"Difficulty is moderate-to-hard: good fitness and steady pacing needed.":
+    score===2?"Difficulty is moderate: achievable with basic fitness and preparation.":
+    "Difficulty is easy: a gentle introduction to the Himalayas.";
+  return elev+" "+diff;
+}
+
+/* ---------- Itineraries ---------- */
+function trekItinerary(t,hub,gw,travelDays){
+  var days=[];
+  if(travelDays>=1)days.push("Travel "+hub+" → "+gw.label+
+    ", rest and gear check"+(t.alt>3500?" (start acclimatising)":""));
+  for(var i=1;i<=t.days;i++){
+    if(t.days===1)days.push(t.name+": early start, summit/top point, descend by evening");
+    else if(i===1)days.push("Trek Day 1: trailhead to first camp — gradual ascent, "+t.highlights);
+    else if(i===t.days)days.push("Trek Day "+i+": descend to base, hot meal, "+
+      (travelDays>=2?"rest":"return journey begins"));
+    else if(i===t.days-1&&t.score>=3)days.push("Trek Day "+i+
+      ": summit / pass crossing day — earliest start, highest point "+
+      t.alt.toLocaleString("en-IN")+" m");
+    else days.push("Trek Day "+i+": camp to camp, steady pace and hydration");
+  }
+  if(travelDays>=2)days.push("Return "+gw.label+" → "+hub);
+  return days;
+}
+function roadItinerary(c,days){
+  var stops=c.stops,seq=[];
+  if(days<=stops.length){
+    for(var i=0;i<days;i++){
+      var idx=days===1?0:Math.round(i*(stops.length-1)/(days-1));
+      seq.push(stops[idx]);
+    }
+  }else{
+    seq=stops.slice();
+    while(seq.length<days)seq.splice(seq.length-1,0,"Explore / rest day at "+seq[seq.length-2]);
+  }
+  return seq.map(function(s,i){
+    return i===0?s+" — start early, fuel and supplies topped up":
+      s+(i===seq.length-1?" — trip ends":"");
+  });
+}
+
+/* ---------- Render ---------- */
+function renderResult(o){
+  $("summaryLine").textContent=o.summary;
+  $("totalAmt").textContent=inr(o.total);
+  $("perPersonAmt").textContent=inr(o.perPerson)+" per person · "+o.people+
+    (o.people>1?" people":" person");
+  $("mobilePrice").textContent=inr(o.perPerson)+" / person";
+  $("mobilePlanName").textContent=o.ctx.name;
+  $("statGrid").innerHTML=o.stats.map(function(s){
+    return "<div class='stat'><b>"+s[0]+"</b><span>"+s[1]+"</span></div>"}).join("");
+  /* Banner: only reload image when selection changes */
+  var banner=$("calcBanner"),bimg=$("calcBannerImg");
+  banner.className="calc-banner "+gradClass(o.ctx.alt);
+  if(bimg.dataset.key!==o.ctx.mode+":"+o.ctx.key){
+    bimg.dataset.key=o.ctx.mode+":"+o.ctx.key;
+    bimg.style.display="block";
+    bimg.src=img(o.ctx.img,1600);
+  }
+  $("calcBannerTitle").textContent=o.ctx.name;
+  $("calcBannerSub").textContent="🌤 Best months: "+o.ctx.best+" · 🏔 "+
+    o.ctx.alt.toLocaleString("en-IN")+" m · "+o.ctx.diff;
+  /* Elevation & difficulty bars */
+  $("elevFill").style.width=clamp(o.ctx.alt/5500*100,2,100)+"%";
+  $("elevLabel").textContent=o.ctx.alt.toLocaleString("en-IN")+" m max";
+  $("diffFill").style.width=(o.ctx.score/4*100)+"%";
+  $("diffLabel").textContent=o.ctx.diff;
+  $("meterExplain").textContent=meterExplain(o.ctx.alt,o.ctx.score);
+
+  $("breakdown").innerHTML=o.rows.map(function(r){
+    return "<li><span><span class='what'>"+r[0]+"</span><span class='detail'>"+r[1]+
+      "</span></span><span class='amt'>"+inr(r[2])+"</span></li>"}).join("");
+  $("itineraryList").innerHTML=o.itinerary.map(function(d){
+    return "<li>"+d+"</li>"}).join("");
+  $("assumptions").textContent=o.assumptions;
+  $("factChips").innerHTML=o.chips.map(function(c){
+    return "<span class='chip "+(c.cls||"")+"'>"+c.text+"</span>"}).join("");
+  $("routeNote").textContent=o.note;
+  renderWarnings(o.ctx);
+  o.groups=renderChecklist(o.ctx);
+  last=o;
+  syncActiveCard();
+  updateHash();
+}
+
+function calcTrek(season){
+  var key=$("trek").value,t=TREKS[key],hub=$("hub").value,style=$("trekStyle").value;
+  var fitness=$("fitness").value;
+  var group=clamp(parseInt($("trekGroup").value,10)||1,1,30);
+  var gw=GATEWAYS[t.gateway],dist=gw[hub];
+  var travelDays=dist<=100?0:(dist<=320?1:2);
+  var totalDays=t.days+travelDays;
+  var hubTravelPP=Math.max(300,Math.round(dist*2*2.1));
+  var rows=[],perPerson=0;
+  if(style==="guided"){
+    var discount=group>=10?0.85:(group>=6?0.9:1);
+    var pkg=t.pkg*SEASON_MULT[season]*discount;
+    perPerson=hubTravelPP+pkg;
+    rows=[["Travel from "+hub,hub+" → "+gw.label+" ("+dist+" km one way, return, bus/shared)",hubTravelPP*group],
+          ["Guided trek package","Guide, camp, trek meals & permits from base town"+
+            (discount<1?" · group discount applied":""),pkg*group]];
+  }else{
+    var stayFood=t.diy*t.days*SEASON_MULT[season];
+    var sharedFixed=(t.type.indexOf("Big")===0?9000:2500)/group;
+    perPerson=hubTravelPP+stayFood+t.permit+sharedFixed;
+    rows=[["Travel from "+hub,hub+" → "+gw.label+" ("+dist+" km one way, return, local bus/shared)",hubTravelPP*group],
+          ["Stay & food (DIY)",inr(t.diy)+"/person/day × "+t.days+" trek days",stayFood*group],
+          ["Permits & entry","Forest/camping planning estimate",t.permit*group],
+          ["Shared local costs","Local taxi / guide / gear rental split "+group+" ways",sharedFixed*group]];
+  }
+  var bufferPP=perPerson*BUFFER;
+  rows.push(["Contingency buffer (8%)","Weather delays, extra night, price swings",bufferPP*group]);
+  perPerson+=bufferPP;
+  var verdict=fitnessVerdict(t,fitness),dates=dateInfo(totalDays);
+
+  renderResult({
+    ctx:{mode:"trek",key:key,name:t.name,alt:t.alt,score:t.score,diff:t.diff,
+         best:t.best,img:t.img,season:season,style:style},
+    summary:t.name+" · from "+hub+" · "+(style==="guided"?"Guided package":"DIY / local bus")+
+      " · "+(dates?dates.label:SEASON_LABEL[season]),
+    total:perPerson*group,perPerson:perPerson,people:group,
+    stats:[[totalDays+" days","Total from "+hub],
+           [dates?dates.shortEnd:t.days+" days",dates?"Return date":"Trek days"],
+           [t.alt.toLocaleString("en-IN")+" m","Max altitude"],[t.diff,"Difficulty"]],
+    rows:rows,itinerary:trekItinerary(t,hub,gw,travelDays),
+    assumptions:"Hub travel estimated at ₹2.1/km return by bus/shared cab. Shopping, personal gear, "+
+      "insurance and travel to "+hub+" are not included. "+verdict.text+".",
+    chips:[{text:"🥾 "+t.type},{text:"📏 Trail "+t.dist},
+           {text:"🌤 Best months: "+t.best},{text:"📍 Base: "+gw.label},
+           {text:verdict.text,cls:verdict.cls}],
+    note:t.note+" Highlights: "+t.highlights+".",
+    shareLines:["*Trek:* "+t.name+" ("+t.type+")","*From:* "+hub+" · Base: "+gw.label,
+      "*Style:* "+(style==="guided"?"Guided package":"DIY / local bus"),
+      "*Days:* "+totalDays+" total ("+t.days+" trek days)"+(dates?" · "+dates.label:""),
+      "*Best months:* "+t.best,
+      "*Max altitude:* "+t.alt.toLocaleString("en-IN")+" m · *Difficulty:* "+t.diff,
+      "*Fitness check:* "+verdict.text]
+  });
+}
+
+function calcRoad(season){
+  var key=$("circuit").value,c=CIRCUITS[key],v=VEHICLES[$("vehicle").value],vKey=$("vehicle").value;
+  var stayStyle=$("stayStyle").value;
+  var riders=clamp(parseInt($("riders").value,10)||1,1,30);
+  var days=clamp(parseInt($("roadDays").value,10)||1,1,30);
+  var fuelPrice=clamp(parseFloat($("fuelPrice").value)||106,50,200);
+  var rows=[],transport=0,fuelCost=0,litres=0,vehicles=0;
+  if(vKey==="bus"){
+    transport=c.busFarePP*riders+350*riders*days;
+    rows.push(["Bus / shared cab fares","Main fare "+inr(c.busFarePP)+
+      "/person + local shared cabs ₹350/person/day",transport]);
+  }else{
+    vehicles=Math.ceil(riders/v.seats);
+    litres=c.distance*vehicles/v.mileage;
+    fuelCost=litres*fuelPrice;
+    var rent=v.rent*days*vehicles;
+    transport=fuelCost+rent;
+    rows.push(["Fuel"+(rent?" + vehicle rent":""),
+      vehicles+" × "+v.label+" · "+c.distance.toLocaleString("en-IN")+" km · "+
+      Math.round(litres)+" L fuel"+(rent?" · rent "+inr(rent):""),transport]);
+  }
+  var stayFood=c.stayFoodPP*STAY_MULT[stayStyle]*SEASON_MULT[season]*riders*days;
+  var permits=c.permitPP*riders+(vKey==="bus"?0:c.vehiclePermit*vehicles);
+  rows.push(["Stay & food ("+stayStyle+")",inr(c.stayFoodPP*STAY_MULT[stayStyle])+
+    "/person/day × "+riders+" riders × "+days+" days",stayFood]);
+  rows.push(["Inner Line Permits & fees","Planning estimate — verify current official fees",permits]);
+  var subtotal=transport+stayFood+permits,buffer=subtotal*BUFFER,total=subtotal+buffer;
+  rows.push(["Contingency buffer (8%)","Road closures, extra night, repairs",buffer]);
+  var dates=dateInfo(days);
+
+  renderResult({
+    ctx:{mode:"road",key:key,name:c.name,alt:c.alt,score:c.score,diff:c.diff,
+         best:c.best,img:c.img,season:season,vehicle:vKey},
+    summary:c.name+" · "+v.label+" · "+days+" days · "+
+      (dates?dates.label:SEASON_LABEL[season]),
+    total:total,perPerson:total/riders,people:riders,
+    stats:[[c.distance.toLocaleString("en-IN")+" km","Circuit distance"],
+           [c.alt.toLocaleString("en-IN")+" m","Max altitude"],
+           [vKey==="bus"?"Included":inr(fuelCost/riders),"Fuel per person"],
+           [dates?dates.shortEnd:c.ideal+" days",dates?"Return date":"Ideal duration"]],
+    rows:rows,itinerary:roadItinerary(c,days),
+    assumptions:"Fuel at "+inr(fuelPrice)+"/L"+(vKey==="bus"?"":", "+v.label+" at "+v.mileage+
+      " km/L in hills")+". Shopping, activities and travel to the circuit start are not included.",
+    chips:[{text:"🛣 "+c.distance.toLocaleString("en-IN")+" km"},{text:"🏔 "+c.high},
+           {text:"🌤 Best months: "+c.best},{text:"🗓 Ideal: "+c.ideal+" days"}],
+    note:c.note,
+    shareLines:["*Circuit:* "+c.name,"*Vehicle:* "+v.label+" · Stay: "+stayStyle,
+      "*Days:* "+days+" (ideal "+c.ideal+")"+(dates?" · "+dates.label:""),
+      "*Best months:* "+c.best,
+      "*Distance:* "+c.distance.toLocaleString("en-IN")+" km",
+      "*Highest point:* "+c.high+" · *Difficulty:* "+c.diff,
+      vKey==="bus"?"*Transport:* bus/shared cab fares included":
+        "*Fuel:* "+Math.round(litres)+" L = "+inr(fuelCost)+" ("+inr(fuelCost/riders)+" per person)"]
+  });
+}
+
+function calculate(){
+  var season=$("season").value;
+  if(mode==="trek")calcTrek(season);else calcRoad(season);
+}
+
+/* ---------- Shareable state ---------- */
+var FIELDS=["season","startDate","trek","hub","trekGroup","trekStyle","fitness",
+            "circuit","vehicle","stayStyle","riders","roadDays","fuelPrice"];
+function updateHash(){
+  try{
+    var p=new URLSearchParams();p.set("mode",mode);
+    FIELDS.forEach(function(id){if($(id).value)p.set(id,$(id).value)});
+    history.replaceState(null,"","#"+p.toString());
+  }catch(e){}
+}
+function loadHash(){
+  try{
+    var p=new URLSearchParams(location.hash.replace(/^#/,""));
+    FIELDS.forEach(function(id){
+      var v=p.get(id);if(!v)return;
+      var el=$(id),old=el.value;el.value=v;
+      if(el.value!==v)el.value=old;
+    });
+    if(p.get("mode")==="road")mode="road";
+  }catch(e){}
+}
+
+/* ---------- Tabs ---------- */
+function setMode(m){
+  mode=m;
+  $("tabTrek").setAttribute("aria-selected",m==="trek");
+  $("tabRoad").setAttribute("aria-selected",m==="road");
+  $("panelTrek").hidden=m!=="trek";
+  $("panelRoad").hidden=m!=="road";
+  calculate();
+}
+$("tabTrek").addEventListener("click",function(){setMode("trek")});
+$("tabRoad").addEventListener("click",function(){setMode("road")});
+
+/* ---------- WhatsApp / sharing ---------- */
+function buildSummary(){
+  if(!last)return "";
+  var lines=["🏔 *Himachal & Ladakh Plan *",""].concat(last.shareLines);
+  lines.push("*Season:* "+SEASON_LABEL[last.ctx.season],
+    "*Group:* "+last.people+(last.people>1?" people":" person"),"",
+    "🗓 *Day-wise outline*");
+  last.itinerary.forEach(function(d,i){lines.push("Day "+(i+1)+": "+d)});
+  lines.push("","💰 *Cost split*");
+  last.rows.forEach(function(r){lines.push("• "+r[0]+": "+inr(r[2]))});
+  lines.push("*Total: "+inr(last.total)+"*","*Per person: "+inr(last.perPerson)+"*","");
+  if(last.ctx.alt>3500)lines.push("⚠ *AMS alert:* crosses 3,500 m — acclimatise, hydrate, "+
+    "no alcohol early on, descend if symptoms worsen.","");
+  var remaining=[];
+  last.groups.forEach(function(g){g.items.forEach(function(i){
+    if(!checked[i])remaining.push(i)})});
+  if(remaining.length){
+    lines.push("🎒 *Still to pack ("+remaining.length+"):*");
+    remaining.slice(0,25).forEach(function(i){lines.push("☐ "+i)});
+    if(remaining.length>25)lines.push("…and "+(remaining.length-25)+" more");
+  }else lines.push("🎒 Packing checklist: all done ✅");
+  lines.push("","Estimates only — confirm permits, roads and weather before leaving.");
+  return lines.join("\n");
+}
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    return navigator.clipboard.writeText(text);
+  return new Promise(function(resolve,reject){
+    var ta=document.createElement("textarea");ta.value=text;
+    ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");resolve()}catch(e){reject(e)}
+    document.body.removeChild(ta);
+  });
+}
+
+/* ---------- Events ---------- */
+["season","trek","hub","trekGroup","trekStyle","fitness","vehicle","stayStyle",
+ "riders","roadDays","fuelPrice"].forEach(function(id){
+  $(id).addEventListener("input",calculate);
+  $(id).addEventListener("change",calculate);
+});
+$("startDate").addEventListener("change",function(){
+  var d=parseDate(this.value);
+  if(d)$("season").value=seasonFromMonth(d.getMonth()+1);
+  calculate();
+});
+$("circuit").addEventListener("change",function(){
+  $("roadDays").value=CIRCUITS[this.value].ideal;calculate();
+});
+document.querySelectorAll(".copy-plan").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    copyText(buildSummary()).then(function(){
+      toast("Full plan copied — paste it into WhatsApp ✅");
+    }).catch(function(){toast("Copy failed here — use “Open in WhatsApp” instead.")});
+  });
+});
+$("waBtn").addEventListener("click",function(){
+  window.open("https://wa.me/?text="+encodeURIComponent(buildSummary()),"_blank","noopener");
+});
+$("linkBtn").addEventListener("click",function(){
+  updateHash();
+  copyText(location.href).then(function(){
+    toast("Plan link copied — anyone opening it sees your exact selections 🔗");
+  }).catch(function(){toast("Could not copy link on this browser.")});
+});
+$("downloadBtn").addEventListener("click",function(){
+  var blob=new Blob([buildSummary().replace(/\*/g,"")],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="himachal-ladakh-plan.txt";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast("Plan downloaded as himachal-ladakh-plan.txt ⬇");
+});
+$("printBtn").addEventListener("click",function(){window.print()});
+$("resetCheckBtn").addEventListener("click",function(){
+  checked={};saveChecked();calculate();toast("Checklist reset.");
+});
+document.querySelectorAll("a[href^='[AFFILIATE']").forEach(function(a){
+  a.addEventListener("click",function(e){e.preventDefault();
+    toast("Replace "+a.getAttribute("href")+" in the code with your affiliate link.")});
+});
+
+/* ---------- Init ---------- */
+loadHash();
+renderCards();
+setMode(mode);
+})();
+</script>
+</body>
+</html>
+
+
+
