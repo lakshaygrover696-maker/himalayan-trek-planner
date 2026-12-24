@@ -254,6 +254,62 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 44px;color:var(--muted);fon
   opacity:0;transition:all .3s;max-width:92vw;text-align:center}
 @media(min-width:900px){.toast{bottom:24px}}
 .toast.show{transform:translate(-50%,0);opacity:1}
+/* ===== Visual upgrade: richer hero, image-forward cards, photo gear cards ===== */
+body{background:linear-gradient(180deg,#f7f2e3,#f3efe4 340px)}
+::selection{background:#f2c48d}
+.hero-img{opacity:.58}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(90deg,rgba(8,28,25,.78),rgba(8,28,25,.38) 55%,rgba(8,28,25,.12)),
+  linear-gradient(180deg,rgba(8,28,25,.25),transparent 40%,rgba(8,28,25,.35))}
+.mountains{z-index:2}
+.hero-inner{z-index:3;padding:54px 20px 128px}
+.eyebrow{color:#f6cf9b;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+h1{text-shadow:0 3px 22px rgba(0,0,0,.55);letter-spacing:-.015em}
+.lead{color:#f2f6ef;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero-nav a{background:rgba(10,30,27,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.hero-nav a:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
+.card{border-radius:20px;box-shadow:0 14px 34px rgba(20,52,47,.14)}
+main .card>h2::before,.guide>h2::before{content:"";display:block;width:46px;height:4px;
+  border-radius:99px;background:linear-gradient(90deg,var(--accent),#f2c48d);margin-bottom:11px}
+.card h2{letter-spacing:-.01em}
+.filter-btn{transition:background .18s ease,color .18s ease,border-color .18s ease}
+.filter-btn:hover{border-color:var(--accent);color:var(--accent2)}
+.filter-btn[aria-pressed="true"]:hover{background:var(--pine);color:#fff}
+.trip-card{border-width:1.5px;border-radius:20px;box-shadow:0 8px 22px rgba(20,52,47,.10)}
+.trip-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(20,52,47,.20)}
+.trip-card:active{transform:scale(.985)}
+.card-banner{height:196px}
+.card-banner img{transition:transform .55s ease}
+.trip-card:hover .card-banner img{transform:scale(1.07)}
+.card-tag{background:rgba(255,253,246,.88);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.card-title{font-size:1.24rem;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.calc-banner{height:222px;border-radius:16px;box-shadow:0 12px 28px rgba(20,52,47,.22)}
+.calc-banner-text b{font-size:1.5rem}
+.total-box{background:linear-gradient(150deg,#0f2c28,var(--pine) 45%,var(--pine2));
+  box-shadow:0 14px 30px rgba(20,52,47,.28)}
+.btn-primary{box-shadow:0 10px 22px rgba(223,115,38,.35)}
+.btn-wa{box-shadow:0 10px 22px rgba(31,170,85,.30)}
+.gear{position:relative;overflow:hidden;color:#fff;border:none;border-radius:16px;min-height:216px;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:18px;
+  background-size:cover;background-position:center;box-shadow:0 12px 28px rgba(20,52,47,.20);
+  transition:transform .18s ease,box-shadow .18s ease}
+.gear:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(20,52,47,.28)}
+.gear h3{color:#fff;font-size:1.14rem;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.gear p{color:rgba(255,255,255,.94);text-shadow:0 1px 8px rgba(0,0,0,.65);margin-bottom:14px}
+.gear .tag{align-self:flex-start;background:rgba(255,253,246,.92)}
+.gear .btn-affiliate{margin-top:auto;background:var(--accent);box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.gear .btn-affiliate:hover{background:var(--accent2)}
+.gear-shoes{background-image:linear-gradient(180deg,rgba(10,30,27,.10),rgba(10,30,27,.84) 80%),url("https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=80"),linear-gradient(140deg,#174a40,#2a7f8f)}
+.gear-jacket{background-image:linear-gradient(180deg,rgba(10,30,27,.10),rgba(10,30,27,.84) 80%),url("https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=800&q=80"),linear-gradient(140deg,#14342f,#3d5a80)}
+.gear-sunglasses{background-image:linear-gradient(180deg,rgba(10,30,27,.10),rgba(10,30,27,.84) 80%),url("https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=80"),linear-gradient(140deg,#2c7260,#7fb069)}
+.gear-poles{background-image:linear-gradient(180deg,rgba(10,30,27,.10),rgba(10,30,27,.84) 80%),url("https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=800&q=80"),linear-gradient(140deg,#174a40,#2a7f8f)}
+.gear-spikes{background-image:linear-gradient(180deg,rgba(10,30,27,.10),rgba(10,30,27,.84) 80%),url("https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=800&q=80"),linear-gradient(140deg,#1d3557,#6d9dc5)}
+.gear-power{background-image:linear-gradient(180deg,rgba(10,30,27,.10),rgba(10,30,27,.84) 80%),url("https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=80"),linear-gradient(140deg,#14342f,#3d5a80)}
+details{transition:border-color .18s ease,box-shadow .18s ease}
+details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10)}
+@media(prefers-reduced-motion:reduce){.card-banner img,.gear,.hero-nav a{transition:none}
+  .trip-card:hover .card-banner img{transform:none}}
 @media print{.hero-nav,.btn,.tabs,.toast,.mobile-bar,.filters{display:none!important}
   main{margin-top:0}.card{box-shadow:none}body{padding-bottom:0}}
 </style>
@@ -261,7 +317,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 44px;color:var(--muted);fon
 <body>
 
 <header class="hero">
-  <img class="hero-img" src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1800&q=80"
+  <img class="hero-img" src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=80"
        alt="" aria-hidden="true" onerror="this.style.display='none'">
   <div class="hero-inner">
     <p class="eyebrow">Himachal &amp; Ladakh ·  Planning Tool</p>
@@ -482,22 +538,22 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 44px;color:var(--muted);fon
     <h2>Recommended gear</h2>
     <p class="sub">High-demand essentials for Himalayan trails and passes — buy once, use every season.</p>
     <div class="gear-grid">
-      <article class="gear"><span class="tag">Footwear</span><h3>Waterproof trekking shoes</h3>
+      <article class="gear gear-shoes"><span class="tag">Footwear</span><h3>Waterproof trekking shoes</h3>
         <p>Ankle support, real grip and dry feet on Triund, Kheerganga and Hampta. Break them in first.</p>
         <a class="btn btn-affiliate" href="[AFFILIATE_LINK_TREKKING_SHOES]" target="_blank" rel="sponsored nofollow noopener">Check price →</a></article>
-      <article class="gear"><span class="tag">Insulation</span><h3>Down / synthetic jacket</h3>
+      <article class="gear gear-jacket"><span class="tag">Insulation</span><h3>Down / synthetic jacket</h3>
         <p>Sub-zero camp nights above 3,500 m, even in June. Synthetic fill keeps working if wet.</p>
         <a class="btn btn-affiliate" href="[AFFILIATE_LINK_DOWN_JACKET]" target="_blank" rel="sponsored nofollow noopener">Check price →</a></article>
-      <article class="gear"><span class="tag">UV protection</span><h3>UV400 sunglasses</h3>
+      <article class="gear gear-sunglasses"><span class="tag">UV protection</span><h3>UV400 sunglasses</h3>
         <p>Wraparound, polarised if possible. Snow glare can cause snow-blindness at high passes.</p>
         <a class="btn btn-affiliate" href="[AFFILIATE_LINK_UV_SUNGLASSES]" target="_blank" rel="sponsored nofollow noopener">Check price →</a></article>
-      <article class="gear"><span class="tag">Trail support</span><h3>Trekking poles</h3>
+      <article class="gear gear-poles"><span class="tag">Trail support</span><h3>Trekking poles</h3>
         <p>Saves knees on descents and balance on stream crossings. Cheapest performance upgrade.</p>
         <a class="btn btn-affiliate" href="[AFFILIATE_LINK_TREKKING_POLES]" target="_blank" rel="sponsored nofollow noopener">Check price →</a></article>
-      <article class="gear"><span class="tag">Winter safety</span><h3>Microspikes for snow</h3>
+      <article class="gear gear-spikes"><span class="tag">Winter safety</span><h3>Microspikes for snow</h3>
         <p>Essential grip for winter Triund, Prashar and spring snow patches. Light to always carry.</p>
         <a class="btn btn-affiliate" href="[AFFILIATE_LINK_MICROSPIKES]" target="_blank" rel="sponsored nofollow noopener">Check price →</a></article>
-      <article class="gear"><span class="tag">Power</span><h3>20,000 mAh power bank</h3>
+      <article class="gear gear-power"><span class="tag">Power</span><h3>20,000 mAh power bank</h3>
         <p>No charging on most treks and patchy power in Spiti–Ladakh homestays. Pair with a headlamp.</p>
         <a class="btn btn-affiliate" href="[AFFILIATE_LINK_POWER_BANK]" target="_blank" rel="sponsored nofollow noopener">Check price →</a></article>
     </div>
@@ -676,7 +732,7 @@ var TREKS={
     note:"Highest peak of the outer Himalayas in Sirmaur. Long forest climb — start early."},
   hampta:{name:"Hampta Pass Trek",type:"Big / Multi-Day",cat:"big",days:5,alt:4270,diff:"Moderate–Hard",score:3,dist:"≈26 km",
     gateway:"manali",permit:500,diy:1700,pkg:14500,best:"Jun, Sep–early Oct",
-    img:"1544735716-392fe2489ffa",highlights:"Kullu-to-Lahaul crossover, Chandratal",
+    img:"1551632811-561732d1e306",highlights:"Kullu-to-Lahaul crossover, Chandratal",
     note:"Dramatic crossover from green Kullu to stark Lahaul. River crossings demand a guide."},
   bhrigu:{name:"Bhrigu Lake Trek",type:"Big / Multi-Day",cat:"big",days:4,alt:4300,diff:"Moderate",score:2,dist:"≈25 km",
     gateway:"manali",permit:500,diy:1600,pkg:12500,best:"Jun, Sep–Oct",
@@ -692,7 +748,7 @@ var TREKS={
     note:"Short distance, serious altitude — perfect first high trek."},
   pinbhaba:{name:"Pin Bhaba Pass Trek",type:"Big / Multi-Day",cat:"big",days:6,alt:4865,diff:"Hard",score:4,dist:"≈51 km",
     gateway:"kafnu",permit:800,diy:1800,pkg:22000,best:"Jun, Sep",
-    img:"1519681393784-d17933ba",highlights:"Bhaba Valley to Pin Valley crossover",
+    img:"1519681393784-d120267933ba",highlights:"Bhaba Valley to Pin Valley crossover",
     note:"Expedition-grade crossover to Spiti. Experienced team only."},
   chandrakhani:{name:"Chandrakhani Pass Trek",type:"Big / Multi-Day",cat:"big",days:3,alt:3660,diff:"Moderate",score:2,dist:"≈22 km",
     gateway:"naggar",permit:300,diy:1500,pkg:8500,best:"Apr–Jun, Sep–Nov",
@@ -745,7 +801,7 @@ function cardHTML(key,item,isRoad){
   return "<button class='trip-card' type='button' data-mode='"+(isRoad?"road":"trek")+
     "' data-key='"+key+"' data-cat='"+item.cat+"' aria-label='Plan "+item.name+"'>"+
     "<span class='card-banner "+gradClass(item.alt)+"'>"+
-    "<img src='"+img(item.img,900)+"' alt='Illustrative Himalayan landscape for "+item.name+
+    "<img src='"+img(item.img,800)+"' alt='Illustrative Himalayan landscape for "+item.name+
     "' loading='lazy' decoding='async' onerror=\"this.style.display='none'\">"+
     "<span class='card-tag'>"+(isRoad?"Road trip":item.type)+"</span>"+
     "<span class='card-title'>"+item.name+"</span></span>"+
