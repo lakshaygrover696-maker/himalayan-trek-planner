@@ -1,7 +1,28 @@
-<h2>Popular trek &amp; road trip cost guides</h2>
-<p>
-<a href="triund-trek-cost.html">Triund trek cost</a> ·
-<a href="hampta-pass-cost.html">Hampta Pass cost</a> ·
-<a href="spiti-valley-budget.html">Spiti Valley budget</a> ·
-<a href="manali-leh-budget.html">Manali–Leh budget</a>
-</p>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://lakshaygrover696-maker.github.io/himalayan-trek-planner/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://lakshaygrover696-maker.github.io/himalayan-trek-planner/triund-trek-cost.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lakshaygrover696-maker.github.io/himalayan-trek-planner/hampta-pass-cost.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lakshaygrover696-maker.github.io/himalayan-trek-planner/spiti-valley-budget.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lakshaygrover696-maker.github.io/himalayan-trek-planner/manali-leh-budget.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>
