@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://lakshaygrover696-maker.github.io/himalayan-trek-planner/sitemap.xml
+Sitemap: https://himalayantrekplanner.in/sitemap.xml
