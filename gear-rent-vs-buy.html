@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trek Gear Rent vs Buy Calculator — Shoes, Jacket, Poles, Backpack, Microspikes | Himachal Trek Planner</title>
+<meta name="description" content="Should you rent or buy trekking gear in India? Compare rental ranges in Manali, Kasol, Kaza and Rishikesh/Dehradun with typical buy prices for shoes, down jacket, poles, 50–60L backpack, microspikes and sleeping bag, and find your break-even point. Planning estimates checked Dec 2026.">
+<link rel="canonical" href="https://himalayantrekplanner.in/gear-rent-vs-buy.html">
+<link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/gear-rent-vs-buy.html">
+<link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/gear-rent-vs-buy.html">
+<link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/gear-rent-vs-buy.html">
+<meta property="og:title" content="Trek Gear: Rent or Buy? Break-Even Calculator">
+<meta property="og:description" content="Rental vs buy totals over 1–5 years for six trek items, with honest per-item advice — rent microspikes, think hard before renting shoes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://himalayantrekplanner.in/gear-rent-vs-buy.html">
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Shivaliks_Himalayas_Aerial_Dehaze_Himachal_Feb20_R16_02827.jpg/1280px-Shivaliks_Himalayas_Aerial_Dehaze_Himachal_Feb20_R16_02827.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I rent or buy gear for my first Himalayan trek?", "acceptedAnswer": {"@type": "Answer", "text": "Rent most of it. For one trek a year, renting a jacket, poles, backpack, microspikes and sleeping bag is far cheaper than buying, and it lets you learn what fits and what you actually use. The exception to think hardest about is shoes: fit and hygiene matter, so if you expect to trek again, buying shoes you have broken in is usually money well spent."}}, {"@type": "Question", "name": "Where is trekking gear cheapest to rent — Manali, Kasol or Rishikesh/Dehradun?", "acceptedAnswer": {"@type": "Answer", "text": "Operator basecamp stores are usually cheapest wherever they exist, with published rates such as about ₹50–₹70 a day for poles or a backpack and ₹100–₹200 a day for shoes. Manali has the widest town-shop choice but higher top-end prices; Kasol is practical for Parvati Valley treks; Rishikesh/Dehradun rentals are mainly operator-led. In Kaza, options are few and we found no reliable published price list in December 2026, so rent before entering Spiti or confirm in advance."}}, {"@type": "Question", "name": "Do rental shops ask for a deposit or ID?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes. Expect a refundable deposit — commonly a few hundred rupees for small items and roughly ₹1,500–₹2,000 for shoes, a backpack or microspikes — and often a government ID. Confirm the deposit, damage charges and return deadline before you take the gear, ideally in a message you can refer back to."}}, {"@type": "Question", "name": "Is it hygienic to rent shoes and a sleeping bag?", "acceptedAnswer": {"@type": "Answer", "text": "It can be, with basic precautions: wear your own thick socks in rented shoes, check the grip and stitching, and use your own sleeping-bag liner inside a rented bag. On most guided treks the operator provides the sleeping bag, so ask about its temperature rating and cleanliness before renting your own. If anything smells damp or looks worn out, ask for a different piece."}}]}
+</script>
+<style>
+:root{--ink:#182320;--muted:#5d6d67;--bg:#f3efe4;--card:#fffdf6;--pine:#14342f;--pine2:#1f5a4d;--accent:#df7326;--accent2:#b4531a;--line:#ded2b8;--radius:18px;--shadow:0 10px 28px rgba(20,52,47,.13)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--pine2)}nav{margin-bottom:14px;font-size:.95rem}
+h1{font-size:1.9rem;line-height:1.25;color:var(--pine);margin:.2em 0 .4em}
+h2{font-size:1.3rem;color:var(--pine);margin:1.6em 0 .5em}
+h3{font-size:1.05rem;margin:1.2em 0 .3em}
+.note{color:var(--muted);font-size:.88rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 16px;margin:20px 0}
+fieldset{border:0;margin:0 0 20px;padding:0}
+legend{font-weight:700;color:var(--pine);font-size:1.02rem;padding:0;margin-bottom:4px}
+.hint{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{flex:1 1 140px}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:600;cursor:pointer}
+.opt input:checked+span{background:var(--pine);border-color:var(--pine);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+select{width:100%;min-height:52px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:600;color:var(--ink)}
+.show-btn{display:block;width:100%;background:var(--accent);color:#fff;font-weight:700;font-size:1.08rem;border:0;border-radius:14px;padding:16px;cursor:pointer}
+.show-btn:hover{background:var(--accent2)}
+.cards{display:grid;grid-template-columns:1fr;gap:16px;margin:16px 0}
+@media(min-width:720px){.cards{grid-template-columns:repeat(3,1fr)}}
+.match{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.match .ph{height:160px;background:linear-gradient(140deg,#174a40,#2a7f8f 55%,#e9dcc3)}
+.match .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.match .body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.match h3{margin:0 0 4px;color:var(--pine);font-size:1.12rem}
+.facts{color:var(--muted);font-size:.9rem;margin:0 0 8px}
+.why{margin:0 0 12px;padding-left:18px;font-size:.94rem}
+.why li{margin-bottom:4px}
+.cost{margin:auto 0 12px}
+.cost b{color:var(--pine);font-size:1.08rem}
+.cost span{display:block;color:var(--muted);font-size:.85rem}
+.btns{display:grid;gap:8px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:13px;border-radius:12px}
+.btn-guide{background:var(--pine);color:#fff}
+.btn-plan{border:1.5px solid var(--pine2);color:var(--pine2)}
+.avoid{background:#fdf3e7;border:1px solid #e8c9a3;border-radius:var(--radius);padding:16px;margin:16px 0}
+.avoid h3{margin-top:0;color:var(--accent2)}
+.wa{display:inline-block;background:#1d7a4f;color:#fff;font-weight:700;text-decoration:none;padding:14px 20px;border-radius:12px;margin:8px 0}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:.95rem}
+footer a{display:inline-block;margin:4px 10px 4px 0}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.amt,th.amt{text-align:right;white-space:nowrap;font-weight:600}
+tr.total td{border-top:2px solid var(--pine);font-weight:800;color:var(--pine);font-size:1.05rem}
+.checks{display:grid;gap:8px}
+@media(min-width:640px){.checks{grid-template-columns:1fr 1fr}}
+.check{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font-weight:600;min-height:52px}
+.check input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--pine2)}
+label.sel{display:block;font-weight:700;color:var(--pine);margin:0 0 6px}
+.headline{font-size:1.05rem}.headline b{color:var(--pine)}
+.compare{background:#eef4ee;border:1px solid #c9d8c9;border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.src{font-size:.9rem;color:var(--muted)}
+</style>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+</head>
+<body>
+<div class="wrap">
+<nav><a href="./" aria-label="Himalayan Trek Planner home"><img src="logo.svg" alt="Himalayan Trek Planner logo" width="40" height="40" style="width:40px;height:40px;border-radius:10px;vertical-align:middle;margin-right:8px"></a><a href="./">← Himachal &amp; Ladakh Trek Planner</a> · <a href="hi/gear-rent-vs-buy.html">हिंदी</a></nav>
+<h1>Trek gear: rent or buy?</h1>
+<p>For a first Himalayan trek, renting most gear is usually the sensible choice: a full set of the six items below typically rents for roughly <b>₹470–₹1,300 per day</b> in total, while buying the same set at budget-to-mid-range Indian prices costs roughly <b>₹13,500–₹34,000</b>. Buying only wins once you trek often enough that the rental bills add up past the purchase price — the break-even point. This page uses planning-estimate ranges checked in <b>December 2026</b> to show where that point sits for your trekking pattern. Prices vary by town, season, gear quality and whether you rent from your trek operator's basecamp store or a town shop, so treat every figure here as a range to budget with, not a quote.</p>
+<h2>Rent vs buy calculator</h2>
+<div class="panel" id="gearCalc">
+<fieldset>
+<legend>Gear items</legend>
+<p class="hint">Tick the items you are deciding about, then set your trek length and how often you trek. Totals use the mid-point of each range; the low–high range is shown alongside.</p>
+<div class="checks">
+<label class="check"><input type="checkbox" id="g_shoes" checked> Trekking shoes <span class="note">(₹100–₹200/day)</span></label>
+<label class="check"><input type="checkbox" id="g_jacket" checked> Down / insulated jacket <span class="note">(₹60–₹150/day)</span></label>
+<label class="check"><input type="checkbox" id="g_poles" checked> Trekking poles (pair) <span class="note">(₹50–₹150/day)</span></label>
+<label class="check"><input type="checkbox" id="g_backpack" checked> Backpack 50–60L <span class="note">(₹60–₹250/day)</span></label>
+<label class="check"><input type="checkbox" id="g_microspikes" checked> Microspikes <span class="note">(₹100–₹250/day)</span></label>
+<label class="check"><input type="checkbox" id="g_sleeping" checked> Sleeping bag <span class="note">(₹100–₹300/day)</span></label>
+</div>
+</fieldset>
+<label class="sel" for="daysSel">Days per trek (rental days)</label>
+<select id="daysSel"><option value="2">2 days</option><option value="3">3 days</option><option value="4" selected>4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option><option value="10">10 days</option></select>
+<label class="sel" for="treksSel" style="margin-top:16px">Treks per year</label>
+<select id="treksSel"><option value="1" selected>1 trek a year</option><option value="2">2 treks a year</option><option value="3">3 treks a year</option><option value="4">4 treks a year</option><option value="6">6 treks a year</option></select>
+<label class="sel" for="yearsSel" style="margin-top:16px">Compare over (years)</label>
+<select id="yearsSel"><option value="1">1 year</option><option value="2">2 years</option><option value="3" selected>3 years</option><option value="5">5 years</option></select>
+<section id="result" aria-live="polite" style="margin-top:20px"></section>
+</div>
+<h2>Typical prices used in the calculator (planning estimates, checked Dec 2026)</h2>
+<p>Rental ranges combine operator basecamp stores (usually the cheapest — for example published per-day rates around ₹51 for poles, ₹55 for a padded jacket, ₹68 for a 55L backpack and ₹128 for shoes at one large operator's rental store) with town shops in Manali and elsewhere, which charge more, especially in peak season and for better-quality gear. Buy ranges are budget-to-mid-range Indian prices (Decathlon/Wildcraft level); premium international brands cost far more and change the maths.</p>
+<table><tbody>
+<tr><th>Item</th><th>Rent per day (estimate)</th><th>Buy in India (estimate)</th><th>Honest verdict</th></tr>
+<tr><td>Trekking shoes</td><td class="amt">₹100–₹200</td><td class="amt">₹3,000–₹7,000</td><td>Buy if you trek regularly — fit and hygiene matter most here; rent only for a one-off trek, and check grip and size carefully.</td></tr>
+<tr><td>Down / insulated jacket</td><td class="amt">₹60–₹150</td><td class="amt">₹3,000–₹7,000</td><td>Rent for your first trek or two; buy once you trek every year — a good jacket also earns its keep in winter at home.</td></tr>
+<tr><td>Trekking poles (pair)</td><td class="amt">₹50–₹150</td><td class="amt">₹1,000–₹3,000</td><td>Cheap to buy and easy to carry; buying pays off within roughly 20 rental days. Renting first tells you if you like using them.</td></tr>
+<tr><td>Backpack 50–60L</td><td class="amt">₹60–₹250</td><td class="amt">₹2,500–₹6,000</td><td>Rent until you know your size and fit; buy if you trek yearly — try it loaded before paying either way.</td></tr>
+<tr><td>Microspikes</td><td class="amt">₹100–₹250</td><td class="amt">₹1,000–₹3,000</td><td>Rent, unless you do winter/snow treks regularly. On many guided snow treks the operator includes them — ask first.</td></tr>
+<tr><td>Sleeping bag</td><td class="amt">₹100–₹300</td><td class="amt">₹3,000–₹8,000</td><td>Rent, or use the operator's — most guided treks include a sleeping bag. Buy only for frequent independent camping, and use a liner when renting.</td></tr>
+</tbody></table>
+<h2>Renting by town: what to expect</h2>
+<table><tbody>
+<tr><th>Town</th><th>What to expect (Dec 2026 check)</th></tr>
+<tr><td><b>Manali</b></td><td>Widest choice in Himachal: rental shops around Mall Road, Old Manali and Vashisht, plus operator stores. Expect the full range above; better jackets, sleeping bags and microspikes sit at the top end. Book ahead in May–June and September–October.</td></tr>
+<tr><td><b>Kasol</b></td><td>Smaller choice than Manali but practical for Parvati Valley treks (Kheerganga, Sar Pass). Operator basecamp rentals are often the cheapest route — published Kasol basecamp rates include shoes around ₹150/day and poles/backpack around ₹50/day, with a refundable deposit.</td></tr>
+<tr><td><b>Kaza (Spiti)</b></td><td>Few rental options and no reliable published price list found in our December 2026 check. Do not plan on renting a full set in Kaza: budget at the top of the ranges above, confirm availability in advance, or rent in Manali before you enter Spiti.</td></tr>
+<tr><td><b>Rishikesh / Dehradun</b></td><td>Mainly operator-led: Uttarakhand operators rent from basecamps and offices in/near Dehradun and Rishikesh (published rates include shoes ₹150–200/day, jacket ₹100/day, poles ₹50/day, backpack ₹100/day). Independent town-shop choice is thinner than Manali.</td></tr>
+</tbody></table>
+<h2>Rental tips that save money and trouble</h2>
+<ul>
+<li><b>Check condition in front of the shopkeeper:</b> shoe sole grip and stitching, jacket zip and loft, pole locks, backpack straps and zips, microspike chains and rubber harness, sleeping-bag zip and smell. Photograph existing damage before you leave.</li>
+<li><b>Expect a deposit and ID:</b> refundable deposits commonly run from a few hundred rupees per small item to ₹1,500–₹2,000 for shoes, backpacks or microspikes, often plus a government ID. Confirm the deposit, damage charges and return time in writing (a WhatsApp message is enough).</li>
+<li><b>Book in season:</b> in peak months and long weekends good sizes disappear first — especially shoes. Reserve a day or two ahead where the shop allows it, and confirm the per-day rate: some shops charge per trek, not per day, which can be cheaper on longer treks.</li>
+<li><b>Hygiene:</b> wear your own socks in rented shoes, use a sleeping-bag liner (cheap, light, and yours), and air a rented jacket before the trek. If a sleeping bag smells damp or the rating is unclear, choose another.</li>
+<li><b>Ask your operator first:</b> on guided treks the tent, sleeping bag and mat — and often microspikes and gaiters on snow treks — are already included. Renting duplicates is the most common wasted spend.</li>
+<li><b>Count rental days honestly:</b> shops usually charge from collection day to return day, including travel days. A 4-day trek can mean 5–6 rental days.</li>
+</ul>
+<h2>Sources and honesty note</h2>
+<p class="src">Ranges checked December 2026 against published operator rental lists and town guides, including <a href="https://new-rentals.indiahikes.com/" target="_blank" rel="noopener nofollow">Indiahikes Crosstrek rentals</a>, <a href="https://himalayandreamtreks.in/rent-a-gear/" target="_blank" rel="noopener nofollow">Himalayan Dream Treks (Dehradun/Uttarakhand basecamps)</a>, <a href="https://blueskyholiday.in/camping-trekking-equipment-rental/" target="_blank" rel="noopener nofollow">BlueSky Holiday (Manali)</a>, <a href="https://troovle.com/2026/10/13/trekking-gear-rental-manali/" target="_blank" rel="noopener nofollow">Troovle's Manali rental guide</a>, <a href="https://travelsetu.com/apps/blog/himachal-gear-rental-locations" target="_blank" rel="noopener nofollow">TravelSetu's Himachal gear-rental guide</a> and Kasol operator rental pages; buy ranges against Indian retail guides such as <a href="https://www.trekkaro.com/article/buy-rent-or-free-trekking-gear-cost" target="_blank" rel="noopener nofollow">Trekkaro</a> and <a href="https://oneintheorangejacket.com/blog/what-to-pack-for-a-trek-india/" target="_blank" rel="noopener nofollow">One in the Orange Jacket</a>. These are planning estimates, not live rates or quotes; confirm price, deposit and availability with the shop or operator before you travel. We have no affiliate arrangement with any rental shop named here.</p>
+<h2>Questions people ask about renting trek gear</h2>
+<h3>Should I rent or buy gear for my first Himalayan trek?</h3>
+<p>Rent most of it. For one trek a year, renting a jacket, poles, backpack, microspikes and sleeping bag is far cheaper than buying, and it lets you learn what fits and what you actually use. The exception to think hardest about is shoes: fit and hygiene matter, so if you expect to trek again, buying shoes you have broken in is usually money well spent.</p>
+<h3>Where is trekking gear cheapest to rent — Manali, Kasol or Rishikesh/Dehradun?</h3>
+<p>Operator basecamp stores are usually cheapest wherever they exist, with published rates such as about ₹50–₹70 a day for poles or a backpack and ₹100–₹200 a day for shoes. Manali has the widest town-shop choice but higher top-end prices; Kasol is practical for Parvati Valley treks; Rishikesh/Dehradun rentals are mainly operator-led. In Kaza, options are few and we found no reliable published price list in December 2026, so rent before entering Spiti or confirm in advance.</p>
+<h3>Do rental shops ask for a deposit or ID?</h3>
+<p>Usually yes. Expect a refundable deposit — commonly a few hundred rupees for small items and roughly ₹1,500–₹2,000 for shoes, a backpack or microspikes — and often a government ID. Confirm the deposit, damage charges and return deadline before you take the gear, ideally in a message you can refer back to.</p>
+<h3>Is it hygienic to rent shoes and a sleeping bag?</h3>
+<p>It can be, with basic precautions: wear your own thick socks in rented shoes, check the grip and stitching, and use your own sleeping-bag liner inside a rented bag. On most guided treks the operator provides the sleeping bag, so ask about its temperature rating and cleanliness before renting your own. If anything smells damp or looks worn out, ask for a different piece.</p>
+<p>Planning the trek itself? Start with <a href="find-your-trek.html">Find Your Trek</a>, compare package prices in <a href="true-cost.html">Operator true cost</a>, and check <a href="fitness-prep.html">Fitness prep</a> before you book.</p>
+
+<footer>
+<p><b>More trek &amp; road trip guides:</b></p>
+<a href="triund-trek-cost.html">Triund trek cost</a>
+<a href="hampta-pass-cost.html">Hampta Pass cost</a>
+<a href="spiti-valley-budget.html">Spiti Valley budget</a>
+<a href="manali-leh-budget.html">Manali–Leh budget</a>
+<a href="./">Full trip planner</a>
+<p class="note">Costs are planning estimates, not live rates. Confirm camps, permits and road status locally before you travel.</p>
+<p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="find-your-trek.html">Find Your Trek</a> · <a href="true-cost.html">Operator true cost</a> · <a href="permits.html">Permits</a> · <a href="road-status.html">Road status</a> · <a href="fitness-prep.html">Fitness prep</a> · <a href="gear-rent-vs-buy.html">Gear rent vs buy</a> · <a href="mailto:himalayantrekplanner@gmail.com">himalayantrekplanner@gmail.com</a> · <a href="https://www.instagram.com/umesh_thakur_._/" target="_blank" rel="noopener">Instagram @umesh_thakur_._</a></p>
+</footer>
+</div>
+
+<script>
+"use strict";
+var GEAR = [{"id": "shoes", "rent": [100, 200], "buy": [3000, 7000]}, {"id": "jacket", "rent": [60, 150], "buy": [3000, 7000]}, {"id": "poles", "rent": [50, 150], "buy": [1000, 3000]}, {"id": "backpack", "rent": [60, 250], "buy": [2500, 6000]}, {"id": "microspikes", "rent": [100, 250], "buy": [1000, 3000]}, {"id": "sleeping", "rent": [100, 300], "buy": [3000, 8000]}];
+var T = {"rentTotal": "Renting total", "buyTotal": "Buying total (one-time)", "perDay": "per day", "daysWord": "rental days", "treksWord": "treks", "over": "over", "year": "year", "years": "years", "summary": "{treks} treks × {days} days over {years} {yearWord} = {totalDays} rental days.", "be": "Break-even: about {beDays} rental days (roughly {beTreks} treks of this length) at mid-range prices.", "rentWins": "Recommendation: rent for now. At this pace renting costs less than buying over the period — and you keep the flexibility to change sizes and gear as you learn what suits you.", "buyWins": "Recommendation: buying pays off. At this pace you pass the break-even point within the period, so owning the selected gear is likely cheaper — buy gradually, starting with the items you use most.", "borderline": "Recommendation: borderline. You are close to break-even, so decide item by item: buy the pieces you use on every trek (shoes, poles, backpack) and keep renting the occasional ones (microspikes, sleeping bag).", "none": "Tick at least one item to see the comparison.", "shoesNote": "Shoes: even when renting is cheaper on paper, fit and hygiene argue for buying if you will trek again — blisters from ill-fitting rental shoes can end a trek.", "microNote": "Microspikes: only needed on snow/ice sections, and often included by guided operators — rent unless winter trekking is a regular habit.", "rangeNote": "Ranges are planning estimates checked Dec 2026; mid-points drive the recommendation. Deposit, cleaning and travel-day rental charges are not included."};
+function inr(n){ return "\u20B9" + Math.round(n).toLocaleString("en-IN"); }
+function rangeText(lo, hi){ return lo === hi ? inr(lo) : inr(lo) + "\u2013" + inr(hi); }
+function clamp(v, lo, hi, dflt){ v = parseInt(v, 10); if (isNaN(v)) return dflt; return Math.min(hi, Math.max(lo, v)); }
+/* selected: array of item ids. Returns rent/buy totals (range + mid), break-even and verdict. */
+function computeGear(selected, days, treksPerYear, years){
+  days = clamp(days, 1, 30, 4); treksPerYear = clamp(treksPerYear, 1, 12, 1); years = clamp(years, 1, 10, 3);
+  var items = GEAR.filter(function(g){ return selected && selected.indexOf(g.id) !== -1; });
+  var rentDayLow = 0, rentDayHigh = 0, buyLow = 0, buyHigh = 0;
+  items.forEach(function(g){ rentDayLow += g.rent[0]; rentDayHigh += g.rent[1]; buyLow += g.buy[0]; buyHigh += g.buy[1]; });
+  var totalTreks = treksPerYear * years, totalDays = days * totalTreks;
+  var rentLow = rentDayLow * totalDays, rentHigh = rentDayHigh * totalDays;
+  var rentMid = (rentLow + rentHigh) / 2, buyMid = (buyLow + buyHigh) / 2;
+  var rentDayMid = (rentDayLow + rentDayHigh) / 2;
+  var beDays = rentDayMid > 0 ? Math.ceil(buyMid / rentDayMid) : 0;
+  var beTreks = days > 0 ? Math.ceil(beDays / days) : 0;
+  var verdict = !items.length ? "none" : (totalDays >= beDays ? "buy" : (totalDays >= 0.6 * beDays ? "borderline" : "rent"));
+  return {items:items, days:days, treksPerYear:treksPerYear, years:years, totalTreks:totalTreks, totalDays:totalDays,
+          rentDayLow:rentDayLow, rentDayHigh:rentDayHigh, rentLow:rentLow, rentHigh:rentHigh, rentMid:rentMid,
+          buyLow:buyLow, buyHigh:buyHigh, buyMid:buyMid, beDays:beDays, beTreks:beTreks, verdict:verdict};
+}
+function fill(s, r){
+  return s.replace("{treks}", r.totalTreks).replace("{days}", r.days).replace("{years}", r.years)
+          .replace("{yearWord}", r.years === 1 ? T.year : T.years).replace("{totalDays}", r.totalDays)
+          .replace("{beDays}", r.beDays).replace("{beTreks}", r.beTreks);
+}
+function render(){
+  var selected = [];
+  GEAR.forEach(function(g){ var el = document.getElementById("g_" + g.id); if (el && el.checked) selected.push(g.id); });
+  var r = computeGear(selected, document.getElementById("daysSel").value,
+                      document.getElementById("treksSel").value, document.getElementById("yearsSel").value);
+  var html = "";
+  if (!r.items.length){ html = "<p>" + T.none + "</p>"; }
+  else {
+    html += "<p class=\"headline\">" + fill(T.summary, r) + "</p>";
+    html += "<table><tbody>";
+    html += "<tr><td>" + T.rentTotal + " (" + rangeText(r.rentDayLow, r.rentDayHigh) + " " + T.perDay +
+            " \u00D7 " + r.totalDays + " " + T.daysWord + ')</td><td class="amt">' + rangeText(r.rentLow, r.rentHigh) + "</td></tr>";
+    html += "<tr><td>" + T.buyTotal + '</td><td class="amt">' + rangeText(r.buyLow, r.buyHigh) + "</td></tr>";
+    html += "</tbody></table>";
+    html += "<p>" + fill(T.be, r) + "</p>";
+    html += '<div class="compare"><p style="margin:0">' +
+            (r.verdict === "buy" ? T.buyWins : (r.verdict === "borderline" ? T.borderline : T.rentWins)) + "</p></div>";
+    if (selected.indexOf("shoes") !== -1) html += "<p>" + T.shoesNote + "</p>";
+    if (selected.indexOf("microspikes") !== -1) html += "<p>" + T.microNote + "</p>";
+    html += '<p class="note">' + T.rangeNote + "</p>";
+  }
+  document.getElementById("result").innerHTML = html;
+  return r;
+}
+if (typeof document !== "undefined" && document.getElementById("gearCalc")){
+  document.getElementById("gearCalc").addEventListener("change", render);
+  render();
+}
+if (typeof module !== "undefined" && module.exports){
+  module.exports = {GEAR:GEAR, computeGear:computeGear};
+}
+</script>
+</body>
+</html>
