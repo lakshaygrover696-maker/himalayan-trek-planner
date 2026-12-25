@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Himalayan Trek Planner logo">
+  <title>Himalayan Trek Planner</title>
+  <defs>
+    <clipPath id="rounded">
+      <rect width="512" height="512" rx="112"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#rounded)">
+    <!-- cream background -->
+    <rect width="512" height="512" fill="#f3efe4"/>
+    <!-- sun -->
+    <circle cx="340" cy="116" r="34" fill="#df7326"/>
+    <!-- mountain silhouette -->
+    <path fill="#14342f" d="M24 446 L148 282 L174 322 L256 90 L330 250 L358 228 L488 446 Z"/>
+    <!-- lighter right face -->
+    <path fill="#1f5a4d" d="M256 90 L330 250 L358 228 L488 446 L252 446 L246 300 Z"/>
+    <!-- snow cap -->
+    <path fill="#ffffff" d="M256 90 L296 172 L282 158 L268 194 L254 164 L238 198 L226 162 L218 178 Z"/>
+    <!-- switchback trail -->
+    <path fill="none" stroke="#df7326" stroke-width="16" stroke-linecap="round"
+      d="M138 448 C200 418 296 406 338 390 C362 381 350 364 300 357
+         C242 349 170 341 159 325 C150 311 192 301 250 293
+         C308 285 338 273 331 257 C324 241 264 237 239 225
+         C219 215 233 201 262 193 C280 188 288 180 284 170"/>
+  </g>
+</svg>
