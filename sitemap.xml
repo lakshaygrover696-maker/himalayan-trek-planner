@@ -325,4 +325,20 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/fitness-prep.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/fitness-prep.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/fitness-prep.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/fitness-prep.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/hi/fitness-prep.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/fitness-prep.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/fitness-prep.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/fitness-prep.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
