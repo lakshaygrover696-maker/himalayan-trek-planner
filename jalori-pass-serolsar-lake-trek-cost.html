@@ -89,6 +89,57 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p>Easy to moderate. The forest trail is mostly gentle, with one dip you have to climb back out of on the return; the altitude of about 3,100 m is the main load. It suits first-timers and families — carry water and a light jacket, as it is noticeably colder at the lake than in Jibhi.</p>
 <h2>How to reach</h2>
 <p>Take an overnight bus from <b>Delhi to Aut</b>, then a taxi of about 30 km to <b>Jibhi</b>. Jalori Pass is 12 km above Jibhi via Shoja; shared and private taxis run up from Jibhi, and the trek starts right at the pass.</p>
+<h2>Route &amp; Trail Map</h2>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:16px 0;z-index:0;background:#e8e2d0}
+.rtm-pin{display:block;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rtm-list{margin:10px 0;padding-left:20px}
+.rtm-btn{display:block;text-align:center;background:var(--pine);color:#fff;font-weight:700;text-decoration:none;padding:16px;border-radius:14px;margin:22px 0;font-size:1.05rem}
+.rtm-note{font-size:.9rem;color:var(--muted)}
+.rtm-fallback{padding:20px;text-align:center;color:var(--muted)}
+</style>
+<p>The drive runs from Jibhi up via Shoja to Jalori Pass, then the forest trail heads east to Serolsar Lake. The orange line is the hiking route mapped on OpenStreetMap (route &ldquo;Serolsar Lake&rdquo;, about 4.8 km).</p>
+<div id="rtm-map-jalori" class="rtm-map" role="img" aria-label="Map showing the hub, trailhead, key points and destination for this trek"></div>
+<ul class="rtm-list">
+<li><b>Jibhi</b> — Starting hub (31.59228, 77.35262)</li>
+<li><b>Shoja</b> — On the drive up (31.56448, 77.37124)</li>
+<li><b>Jalori Pass</b> — Trailhead (31.53725, 77.37176)</li>
+<li><b>Serolsar Lake</b> — Destination (31.53749, 77.41668)</li>
+</ul>
+<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&origin=31.59228,77.35262&destination=31.53725,77.37176" target="_blank" rel="noopener">Open driving directions in Google Maps &rarr;</a>
+<p class="rtm-note">Trail line: OpenStreetMap hiking route &ldquo;Serolsar Lake&rdquo; (relation 11336051), simplified for the web. Always confirm road and snow conditions locally. Map data &copy; OpenStreetMap contributors.</p>
+<script>
+(function(){
+var el=document.getElementById('rtm-map-jalori');
+if(!el)return;
+var pts=[[31.59228, 77.35262, "Jibhi", "Starting hub", "#14342f"], [31.56448, 77.37124, "Shoja", "On the drive up", "#1f5a4d"], [31.53725, 77.37176, "Jalori Pass", "Trailhead", "#1f5a4d"], [31.53749, 77.41668, "Serolsar Lake", "Destination", "#df7326"]];
+var trail=[[[31.53721,77.37281],[31.53712,77.37274],[31.53646,77.37395],[31.53592,77.37405],[31.53523,77.37486],[31.53455,77.3763],[31.53456,77.37677],[31.53549,77.37841],[31.53598,77.37967],[31.53586,77.38123],[31.53614,77.38277],[31.53599,77.38577],[31.53562,77.38634],[31.53571,77.38648],[31.53598,77.38635],[31.53646,77.38643],[31.53749,77.38756],[31.53784,77.38767],[31.53825,77.38844],[31.53913,77.3895],[31.53935,77.39013],[31.53974,77.39044],[31.5403,77.39349],[31.5404,77.3951],[31.53979,77.39757],[31.53965,77.39883],[31.53963,77.40081],[31.53988,77.40166],[31.53939,77.40456],[31.53888,77.40583],[31.53868,77.40797],[31.53683,77.41076],[31.53683,77.41186],[31.53713,77.41294],[31.53753,77.41375],[31.53792,77.41403],[31.53811,77.41469],[31.53789,77.41685]]];
+function pin(c){return L.divIcon({className:'rtm-pinwrap',html:'<span class="rtm-pin" style="background:'+c+'"></span>',iconSize:[18,18],iconAnchor:[9,16],popupAnchor:[0,-16]});}
+function init(){
+try{
+if(!window.L)throw new Error('Leaflet unavailable');
+var map=L.map(el,{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'\u00a9 OpenStreetMap contributors'}).addTo(map);
+var bounds=[];
+pts.forEach(function(p){L.marker([p[0],p[1]],{icon:pin(p[4])}).addTo(map).bindPopup('<b>'+p[2]+'</b><br>'+p[3]);bounds.push([p[0],p[1]]);});
+trail.forEach(function(line){L.polyline(line,{color:'#df7326',weight:4,opacity:0.9}).addTo(map);line.forEach(function(c){bounds.push(c);});});
+map.fitBounds(bounds,{padding:[24,24]});
+}catch(e){
+el.innerHTML='<p class="rtm-fallback">Map could not load \u2014 use the marker list below.</p>';
+}
+}
+var loaded=false;
+function load(){
+if(loaded)return;loaded=true;
+var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=init;s.onerror=init;document.head.appendChild(s);
+}
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:'200px'});
+io.observe(el);
+}else{load();}
+})();
+</script>
 <h2>Frequently asked questions</h2>
 <h3>How much does the Serolsar Lake trek cost?</h3>
 <p>A Delhi weekend trip for the Serolsar Lake trek typically costs ₹4,500–₹7,500 per person, including return bus travel to Aut/Jibhi, two nights in Jibhi, the shared taxi to Jalori Pass and food. As a day trip from Jibhi, it costs roughly ₹800–₹1,500 per person.</p>

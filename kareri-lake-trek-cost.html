@@ -88,6 +88,33 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p>Moderate. Longer than Triund with river crossings and a steeper final section, but no technical climbing. At 2,934 m altitude sickness is uncommon. Carry trekking poles for the boulder sections and a rain layer in every season.</p>
 <h2>How to reach</h2>
 <p>Overnight buses run Delhi → Dharamshala/McLeod Ganj (approx. ₹1,100–₹1,600 one way). From Dharamshala, shared taxis go to Kareri village, the trailhead. The nearest airport is Kangra (Gaggal), about 25 km away.</p>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:14px 0;z-index:0;background:#e8e2d0}
+.rtm-pin-wrap{background:none;border:none}
+.rtm-pin{display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rtm-list{margin:10px 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+.rtm-btn{display:block;text-align:center;background:var(--pine);color:#fff;font-weight:700;text-decoration:none;padding:16px;border-radius:14px;margin:22px 0;font-size:1.05rem}
+</style>
+<h2>Route &amp; Trail Map</h2>
+<p class="note">Dharamshala to Kareri Lake via the Kareri village trailhead, with McLeod Ganj nearby. The orange line is the upper trail mapped on OpenStreetMap — the first section from Kareri village isn't fully mapped yet, so use it for orientation only and follow your guide and the local trail. Tap a pin for the stop name.</p>
+<div id="rtm-map-kareri-lake" class="rtm-map" role="img" aria-label="Map of the Kareri Lake trek from Dharamshala and McLeod Ganj via Kareri village to Kareri Lake, with the OpenStreetMap upper trail line"></div>
+<ul class="rtm-list">
+<li>Dharamshala — Start (hub)</li>
+<li>McLeod Ganj — Nearby town</li>
+<li>Kareri village — Trailhead</li>
+<li>Kareri Lake — Destination</li>
+</ul>
+<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=32.21430,76.31967&amp;destination=32.28022,76.28021" target="_blank" rel="noopener">Open driving directions in Google Maps →</a>
+<script>
+(function(){
+var el=document.getElementById('rtm-map-kareri-lake');if(!el)return;
+var pts=[["Dharamshala","Start (hub)",32.2143,76.31967,"#14342f"],["McLeod Ganj","Nearby town",32.23527,76.32624,"#1f5a4d"],["Kareri village","Trailhead",32.28022,76.28021,"#1f5a4d"],["Kareri Lake","Destination",32.32565,76.27389,"#df7326"]];
+var trail=[[[32.28777,76.26581],[32.28802,76.26592],[32.28824,76.26591],[32.28838,76.2661],[32.2886,76.26615],[32.28886,76.26638],[32.28908,76.26638],[32.28912,76.26666],[32.28935,76.26665],[32.2897,76.26689],[32.28991,76.26675],[32.29004,76.2669],[32.29049,76.26707],[32.29058,76.2672],[32.29109,76.26705],[32.29113,76.26689],[32.29162,76.26685],[32.29194,76.26669],[32.29252,76.26667],[32.29282,76.26658],[32.29299,76.26662],[32.29312,76.26677],[32.2935,76.26667],[32.29368,76.26676],[32.29456,76.26648],[32.2948,76.26622],[32.29529,76.26637],[32.29572,76.26625],[32.29613,76.26649],[32.2965,76.26709],[32.29671,76.26698],[32.29682,76.26717],[32.29667,76.26726],[32.29653,76.26744],[32.29661,76.26752],[32.29646,76.26763],[32.2965,76.26783],[32.29659,76.26783],[32.29659,76.2682],[32.2962,76.26849],[32.29624,76.26899],[32.29634,76.26921],[32.29685,76.26959],[32.29706,76.2699],[32.29731,76.27055],[32.29725,76.27067],[32.29731,76.27109],[32.29751,76.27135],[32.29761,76.27179],[32.29749,76.27199],[32.29752,76.27249],[32.2976,76.27258],[32.2975,76.27291],[32.29754,76.2732],[32.29745,76.27378],[32.29769,76.27437],[32.29798,76.27443]],[[32.29798,76.27443],[32.29815,76.2743],[32.29913,76.27396],[32.29932,76.27392],[32.29948,76.27402],[32.29961,76.27393],[32.30063,76.27449],[32.301,76.2751],[32.30148,76.27548],[32.30182,76.27564],[32.30223,76.27501]],[[32.30236,76.27506],[32.3028,76.27519],[32.30374,76.27458],[32.30413,76.27398],[32.30444,76.27375],[32.30467,76.27314],[32.30486,76.27289],[32.30503,76.27213],[32.30514,76.27199],[32.30525,76.27199],[32.30549,76.27156],[32.30559,76.27164],[32.30603,76.27119],[32.30603,76.2707],[32.30609,76.27072],[32.30622,76.27128],[32.30624,76.27085],[32.30652,76.27054],[32.3068,76.27041],[32.30692,76.27022],[32.30709,76.27016],[32.3075,76.26979],[32.30798,76.26908],[32.30829,76.26913],[32.30852,76.26894],[32.30886,76.26836],[32.30918,76.26834],[32.30945,76.26818],[32.30986,76.2682],[32.31032,76.26851],[32.31083,76.26866],[32.31118,76.26903],[32.31137,76.26901],[32.31138,76.26925],[32.31165,76.26942],[32.31176,76.26939],[32.31305,76.26971],[32.3146,76.27139],[32.3148,76.27142],[32.31518,76.27174],[32.3164,76.27157],[32.31662,76.27162],[32.31742,76.27135],[32.31797,76.27136],[32.31848,76.27105],[32.31868,76.2711],[32.31897,76.27102],[32.31922,76.27115],[32.3198,76.271],[32.32,76.2711],[32.32036,76.27109],[32.32085,76.27079],[32.32137,76.2708],[32.32174,76.27067],[32.32194,76.27078],[32.32268,76.27091],[32.32305,76.27116],[32.32337,76.27127],[32.32366,76.27177],[32.32403,76.27206],[32.3241,76.27231],[32.32474,76.27323],[32.32503,76.27331]]];
+function init(){try{if(!window.L)return;var map=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);var bounds=[];pts.forEach(function(p){var icon=L.divIcon({className:'rtm-pin-wrap',html:'<span class="rtm-pin" style="background:'+p[4]+'"></span>',iconSize:[22,22],iconAnchor:[11,20],popupAnchor:[0,-18]});L.marker([p[2],p[3]],{icon:icon}).addTo(map).bindPopup('<b>'+p[0]+'</b><br>'+p[1]);bounds.push([p[2],p[3]]);});if(trail){trail.forEach(function(seg){L.polyline(seg,{color:'#df7326',weight:4,opacity:.9}).addTo(map);seg.forEach(function(c){bounds.push(c);});});}map.fitBounds(bounds,{padding:[30,30]});}catch(e){}}
+function load(){try{var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=init;document.body.appendChild(s);}catch(e){}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:'200px'});io.observe(el);}else{load();}
+})();
+</script>
 <h2>Frequently asked questions</h2>
 <h3>How much does the Kareri Lake trek cost from Delhi?</h3>
 <p>A Kareri Lake trip from Delhi typically costs ₹5,500–₹10,000 per person including bus, local transport, camping and food. Guided packages from Dharamshala start around ₹6,500.</p>

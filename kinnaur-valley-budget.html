@@ -92,6 +92,35 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p><b>April–June</b> for orchard blossom and pleasant days; <b>September–November</b> for harvest colours and the clearest Kailash views. <b>Winter</b> brings snow and possible closures beyond Sangla. <b>Monsoon</b> carries landslide risk on the Sutlej gorge road — keep buffer days.</p>
 <h2>Altitude and practicalities</h2>
 <p>Chitkul sleeps at 3,450 m, so take the climb gradually via Sarahan and Sangla, hydrate, and avoid alcohol the first night at altitude. Carry cash beyond Sangla; ATMs and UPI are unreliable. Fuel up at Reckong Peo.</p>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:14px 0;z-index:0;background:#e8e2d0}
+.rtm-pin-wrap{background:none;border:none}
+.rtm-pin{display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rtm-list{margin:10px 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+.rtm-btn{display:block;text-align:center;background:var(--pine);color:#fff;font-weight:700;text-decoration:none;padding:16px;border-radius:14px;margin:22px 0;font-size:1.05rem}
+</style>
+<h2>Route &amp; Trail Map</h2>
+<p class="note">Main stops on the Shimla–Kinnaur circuit, in route order. Tap a pin for the stop name.</p>
+<div id="rtm-map-kinnaur" class="rtm-map" role="img" aria-label="Map of the Kinnaur Valley circuit stops from Shimla to Kalpa"></div>
+<ul class="rtm-list">
+<li>Shimla — Start</li>
+<li>Narkanda — Stop</li>
+<li>Sarahan — Stop</li>
+<li>Sangla — Stop</li>
+<li>Chitkul — Stop</li>
+<li>Kalpa — Finish</li>
+</ul>
+<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=31.10404,77.17079&amp;destination=31.53316,78.24983" target="_blank" rel="noopener">Open driving directions in Google Maps →</a>
+<script>
+(function(){
+var el=document.getElementById('rtm-map-kinnaur');if(!el)return;
+var pts=[["Shimla","Start",31.10404,77.17079,"#14342f"],["Narkanda","Stop",31.25475,77.46127,"#1f5a4d"],["Sarahan","Stop",31.50934,77.79301,"#1f5a4d"],["Sangla","Stop",31.42588,78.26373,"#1f5a4d"],["Chitkul","Stop",31.35179,78.43591,"#1f5a4d"],["Kalpa","Finish",31.53316,78.24983,"#df7326"]];
+var trail=null;
+function init(){try{if(!window.L)return;var map=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);var bounds=[];pts.forEach(function(p){var icon=L.divIcon({className:'rtm-pin-wrap',html:'<span class="rtm-pin" style="background:'+p[4]+'"></span>',iconSize:[22,22],iconAnchor:[11,20],popupAnchor:[0,-18]});L.marker([p[2],p[3]],{icon:icon}).addTo(map).bindPopup('<b>'+p[0]+'</b><br>'+p[1]);bounds.push([p[2],p[3]]);});if(trail){trail.forEach(function(seg){L.polyline(seg,{color:'#df7326',weight:4,opacity:.9}).addTo(map);seg.forEach(function(c){bounds.push(c);});});}map.fitBounds(bounds,{padding:[30,30]});}catch(e){}}
+function load(){try{var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=init;document.body.appendChild(s);}catch(e){}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:'200px'});io.observe(el);}else{load();}
+})();
+</script>
 <h2>Frequently asked questions</h2>
 <h3>How much does a Kinnaur Valley road trip cost per person?</h3>
 <p>Four people sharing a car on the 6-day Shimla–Sarahan–Sangla–Chitkul–Kalpa circuit typically spend ₹12,000–₹20,000 per person including fuel, stay and food. HRTC buses make it cheaper but slower.</p>

@@ -99,6 +99,37 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p>Indian citizens need an <b>Inner Line Permit</b> for Nubra, Pangong and other protected areas, plus environment and wildlife protection fees. Apply online or through a Leh agent; carry printed copies and photo ID. Verify current fees and rules before departure, as they are revised periodically.</p>
 <h2>Altitude safety</h2>
 <p>You will cross five passes above 4,800 m. Ascend gradually, keep the Leh rest day, hydrate, avoid alcohol early on, and descend immediately if symptoms worsen. Discuss preventive medication with your own doctor; portable oxygen is an emergency aid, not a cure.</p>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:14px 0;z-index:0;background:#e8e2d0}
+.rtm-pin-wrap{background:none;border:none}
+.rtm-pin{display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rtm-list{margin:10px 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+.rtm-btn{display:block;text-align:center;background:var(--pine);color:#fff;font-weight:700;text-decoration:none;padding:16px;border-radius:14px;margin:22px 0;font-size:1.05rem}
+</style>
+<h2>Route &amp; Trail Map</h2>
+<p class="note">Main stops on the Manali–Leh highway, in route order. Tap a pin for the stop name.</p>
+<div id="rtm-map-manali-leh" class="rtm-map" role="img" aria-label="Map of the Manali to Leh highway stops"></div>
+<ul class="rtm-list">
+<li>Manali — Start</li>
+<li>Atal Tunnel (Rohtang route) — Stop</li>
+<li>Keylong — Stop</li>
+<li>Jispa — Stop</li>
+<li>Sarchu — Stop</li>
+<li>Pang — Stop</li>
+<li>Tanglang La — Stop</li>
+<li>Leh — Finish</li>
+</ul>
+<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=32.24546,77.18729&amp;destination=34.16420,77.58481" target="_blank" rel="noopener">Open driving directions in Google Maps →</a>
+<script>
+(function(){
+var el=document.getElementById('rtm-map-manali-leh');if(!el)return;
+var pts=[["Manali","Start",32.24546,77.18729,"#14342f"],["Atal Tunnel (Rohtang route)","Stop",32.40186,77.14847,"#1f5a4d"],["Keylong","Stop",32.57179,77.02815,"#1f5a4d"],["Jispa","Stop",32.63537,77.17678,"#1f5a4d"],["Sarchu","Stop",32.88921,77.53438,"#1f5a4d"],["Pang","Stop",33.12921,77.78434,"#1f5a4d"],["Tanglang La","Stop",33.50783,77.76992,"#1f5a4d"],["Leh","Finish",34.16420,77.58481,"#df7326"]];
+var trail=null;
+function init(){try{if(!window.L)return;var map=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);var bounds=[];pts.forEach(function(p){var icon=L.divIcon({className:'rtm-pin-wrap',html:'<span class="rtm-pin" style="background:'+p[4]+'"></span>',iconSize:[22,22],iconAnchor:[11,20],popupAnchor:[0,-18]});L.marker([p[2],p[3]],{icon:icon}).addTo(map).bindPopup('<b>'+p[0]+'</b><br>'+p[1]);bounds.push([p[2],p[3]]);});if(trail){trail.forEach(function(seg){L.polyline(seg,{color:'#df7326',weight:4,opacity:.9}).addTo(map);seg.forEach(function(c){bounds.push(c);});});}map.fitBounds(bounds,{padding:[30,30]});}catch(e){}}
+function load(){try{var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=init;document.body.appendChild(s);}catch(e){}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:'200px'});io.observe(el);}else{load();}
+})();
+</script>
 <h2>Frequently asked questions</h2>
 <h3>How much does the Manali to Leh road trip cost?</h3>
 <p>An 8-day Manali–Leh trip with Nubra and Pangong typically costs ₹22,000–₹38,000 per person for four people sharing an SUV, including fuel, stay, food and permits. Hiring a taxi with driver costs more.</p>

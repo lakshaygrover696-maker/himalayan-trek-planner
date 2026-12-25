@@ -89,6 +89,33 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p>Moderate. The distance (about 12 km each way) matters more than steepness; the final climb to the meadow is the hardest part. At 2,960 m altitude sickness is uncommon. Camping rules at the top change — check the current situation locally before you go, and carry all waste back.</p>
 <h2>How to reach</h2>
 <p>Overnight buses run Delhi → Kasol (approx. ₹1,200–₹1,700 one way). From Kasol, shared taxis and local buses go to Barshaini, the trailhead. The same valley continues to Tosh and Kalga if you want to extend the trip.</p>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:14px 0;z-index:0;background:#e8e2d0}
+.rtm-pin-wrap{background:none;border:none}
+.rtm-pin{display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rtm-list{margin:10px 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+.rtm-btn{display:block;text-align:center;background:var(--pine);color:#fff;font-weight:700;text-decoration:none;padding:16px;border-radius:14px;margin:22px 0;font-size:1.05rem}
+</style>
+<h2>Route &amp; Trail Map</h2>
+<p class="note">Kasol to Kheerganga via Manikaran and the Barshaini trailhead. The orange line is the trekking path from OpenStreetMap — for orientation only, follow your guide and the local trail. Tap a pin for the stop name.</p>
+<div id="rtm-map-kheerganga" class="rtm-map" role="img" aria-label="Map of the Kheerganga trek from Kasol via Manikaran and Barshaini to Kheerganga, with the OpenStreetMap trail line"></div>
+<ul class="rtm-list">
+<li>Kasol — Start (hub)</li>
+<li>Manikaran — Last town en route</li>
+<li>Barshaini — Trailhead</li>
+<li>Kheerganga — Destination — meadow and hot springs</li>
+</ul>
+<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=32.01043,77.31660&amp;destination=32.00100,77.44024" target="_blank" rel="noopener">Open driving directions in Google Maps →</a>
+<script>
+(function(){
+var el=document.getElementById('rtm-map-kheerganga');if(!el)return;
+var pts=[["Kasol","Start (hub)",32.01043,77.3166,"#14342f"],["Manikaran","Last town en route",32.02732,77.34641,"#1f5a4d"],["Barshaini","Trailhead",32.001,77.44024,"#1f5a4d"],["Kheerganga","Destination — meadow and hot springs",31.99347,77.51023,"#df7326"]];
+var trail=[[[31.9984,77.49251],[31.99736,77.49376],[31.99746,77.49419],[31.99715,77.49457],[31.9972,77.49499],[31.9971,77.49516],[31.99732,77.49609],[31.99685,77.49727],[31.99661,77.49744],[31.99642,77.49829],[31.99662,77.49921],[31.99653,77.49955],[31.99714,77.50147],[31.99699,77.5017],[31.99713,77.5021],[31.99695,77.50212],[31.99715,77.50266],[31.99706,77.50292],[31.99678,77.50309],[31.9969,77.50335],[31.99687,77.50385],[31.99721,77.50454],[31.99707,77.50537],[31.9973,77.50602],[31.99704,77.50653],[31.99714,77.50716],[31.99696,77.50782],[31.99676,77.508],[31.99672,77.50829],[31.99645,77.5085],[31.99638,77.5089],[31.99647,77.50893],[31.99594,77.50989],[31.9955,77.51014],[31.99538,77.51041],[31.99546,77.51054],[31.99515,77.51102],[31.99504,77.51093],[31.99485,77.51101]],[[32.00087,77.48599],[32.00064,77.48602],[32.00051,77.48643],[32.00028,77.48615],[32.00017,77.48623],[32.00005,77.48721],[31.99975,77.48751],[31.99943,77.48817],[31.99929,77.48932],[31.99902,77.49027],[31.99902,77.49161],[31.99857,77.49198],[31.9984,77.49251]],[[32.00096,77.48595],[32.00087,77.48599]],[[32.00194,77.48497],[32.00135,77.48525],[32.00096,77.48595]],[[32.00199,77.48484],[32.00194,77.48497]],[[32.00294,77.45417],[32.00318,77.45436],[32.00236,77.45487],[32.00196,77.45601],[32.00169,77.45623],[32.00201,77.45658],[32.00224,77.45712],[32.00195,77.45825],[32.0024,77.45834],[32.00277,77.45863],[32.00247,77.45926],[32.00297,77.46052],[32.00289,77.46092],[32.00333,77.46127],[32.00316,77.46175],[32.00336,77.46289],[32.0035,77.46321],[32.00373,77.46328],[32.00374,77.4641],[32.00393,77.46502],[32.00393,77.46633],[32.0043,77.46782],[32.00424,77.4688],[32.00442,77.4694],[32.00415,77.47146],[32.0047,77.47184],[32.00477,77.47271],[32.00464,77.47351],[32.00531,77.47472],[32.00461,77.47685],[32.00482,77.47686],[32.00489,77.47747],[32.00494,77.47863],[32.00483,77.47897],[32.00418,77.48033],[32.00366,77.48075],[32.00294,77.48289],[32.00235,77.48397],[32.00225,77.48471],[32.00199,77.48484]],[[32.00429,77.45252],[32.00412,77.45261],[32.00402,77.45294],[32.00403,77.45339],[32.00294,77.45417]],[[32.00419,77.45229],[32.00429,77.45252]],[[32.00419,77.45229],[32.0045,77.45195],[32.00402,77.45157]],[[32.00223,77.45145],[32.00287,77.45135],[32.00402,77.45157]],[[32.0004,77.44575],[32.00014,77.44703],[31.99973,77.44824],[31.99946,77.44856],[31.9991,77.44979],[31.99937,77.45031],[31.99956,77.45036],[31.99988,77.45014],[32.00029,77.45007],[32.00083,77.45027],[32.00156,77.45121],[32.00223,77.45145]],[[32.00095,77.44003],[32.00063,77.44136],[32.00073,77.44325],[32.00036,77.44473],[32.0004,77.44575]]];
+function init(){try{if(!window.L)return;var map=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);var bounds=[];pts.forEach(function(p){var icon=L.divIcon({className:'rtm-pin-wrap',html:'<span class="rtm-pin" style="background:'+p[4]+'"></span>',iconSize:[22,22],iconAnchor:[11,20],popupAnchor:[0,-18]});L.marker([p[2],p[3]],{icon:icon}).addTo(map).bindPopup('<b>'+p[0]+'</b><br>'+p[1]);bounds.push([p[2],p[3]]);});if(trail){trail.forEach(function(seg){L.polyline(seg,{color:'#df7326',weight:4,opacity:.9}).addTo(map);seg.forEach(function(c){bounds.push(c);});});}map.fitBounds(bounds,{padding:[30,30]});}catch(e){}}
+function load(){try{var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=init;document.body.appendChild(s);}catch(e){}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:'200px'});io.observe(el);}else{load();}
+})();
+</script>
 <h2>Frequently asked questions</h2>
 <h3>How much does the Kheerganga trek cost from Delhi?</h3>
 <p>A Kheerganga weekend from Delhi typically costs ₹5,000–₹8,500 per person including bus, local transport, stay and food. DIY from Kasol can be done for ₹2,500–₹4,000.</p>

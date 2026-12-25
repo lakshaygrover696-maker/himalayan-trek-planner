@@ -89,6 +89,58 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p>Moderate. The lake is above 3,500 m, so altitude sickness is possible even though the distance is short: spend a night in Manali first, ascend gradually, hydrate, and descend if symptoms worsen. Boulder sections near the lake need care, especially when wet.</p>
 <h2>How to reach</h2>
 <p>Overnight buses run Delhi → Manali (approx. ₹1,300–₹1,800 one way). The trek starts at Solang Valley, about 13 km from Manali; most operators include pickup.</p>
+<h2>Route &amp; Trail Map</h2>
+<p>Manali via Solang Valley to Dhundi by road, then the mapped trail to Beas Kund.</p>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:14px 0;background:#e8e2d0;z-index:0}
+.rtm-pin{width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rtm-list{margin:10px 0;padding-left:20px}
+.rtm-dir{background:var(--pine)}
+</style>
+<div class="rtm-map" id="rtm-map-beaskund" role="img" aria-label="Interactive map of the route, trailhead and destination"></div>
+<ul class="rtm-list">
+<li><b>Manali</b> — Starting hub</li>
+<li><b>Dhundi</b> — Trailhead (Solang side)</li>
+<li><b>Beas Kund</b> — Destination</li>
+<li><b>Solang Valley</b> — On the drive to Dhundi</li>
+</ul>
+<p class="note">Trail line: OpenStreetMap hiking route “Beas Kund” (relation 18901847), simplified for the web. Map data © OpenStreetMap contributors. Always confirm the current trail, camps and road status locally before you trek.</p>
+<a class="cta rtm-dir" href="https://www.google.com/maps/dir/?api=1&amp;origin=32.24546,77.18729&amp;destination=32.35553,77.12653" target="_blank" rel="noopener">Open driving directions in Google Maps →</a>
+<script>
+(function(){
+var markers=[{"n":"Manali","r":"Starting hub","lat":32.24546,"lng":77.18729,"c":"#14342f"},{"n":"Dhundi","r":"Trailhead (Solang side)","lat":32.35553,"lng":77.12653,"c":"#1f5a4d"},{"n":"Beas Kund","r":"Destination","lat":32.36654,"lng":77.08556,"c":"#df7326"},{"n":"Solang Valley","r":"On the drive to Dhundi","lat":32.3161,"lng":77.15656,"c":"#1f5a4d"}];
+var trail=[[32.35284,77.11759],[32.35277,77.11729],[32.35294,77.11536],[32.3537,77.11475],[32.35394,77.11318],[32.35426,77.11215],[32.35421,77.11108],[32.35395,77.10996],[32.35358,77.10966],[32.35324,77.10868],[32.35234,77.10756],[32.35111,77.10525],[32.35097,77.10475],[32.35107,77.10446],[32.3504,77.10305],[32.35007,77.10149],[32.34917,77.09937],[32.34973,77.0973],[32.35029,77.09754],[32.35024,77.09716],[32.35056,77.09716],[32.35051,77.09668],[32.35068,77.0967],[32.35065,77.09635],[32.35047,77.09612],[32.35072,77.09534],[32.35088,77.09548],[32.35132,77.09501],[32.35146,77.09395],[32.35154,77.09284],[32.35099,77.09078],[32.35072,77.09036],[32.35072,77.08878],[32.35055,77.08782],[32.35114,77.08744],[32.35116,77.08729],[32.35186,77.08659],[32.35406,77.08627],[32.35459,77.08604],[32.35569,77.08501],[32.35587,77.08449],[32.35631,77.08438],[32.3567,77.08411],[32.35729,77.08427],[32.35764,77.08395],[32.35809,77.08376],[32.35867,77.08295],[32.35939,77.08325],[32.35977,77.08384],[32.36135,77.08378],[32.36265,77.08424],[32.36291,77.08454],[32.3634,77.08477],[32.36454,77.08494],[32.36472,77.08484],[32.36539,77.08522],[32.366,77.08528],[32.36619,77.0856]];
+var el=document.getElementById("rtm-map-beaskund");
+if(!el)return;
+var started=false;
+function init(){
+try{
+if(!window.L)return;
+var map=L.map(el,{scrollWheelZoom:false});
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap contributors"}).addTo(map);
+var bounds=[];
+if(trail.length>1){var line=L.polyline(trail,{color:"#df7326",weight:4,opacity:.9}).addTo(map);bounds=bounds.concat(trail);}
+markers.forEach(function(m){
+var icon=L.divIcon({className:"",html:'<div class="rtm-pin" style="background:'+m.c+'"></div>',iconSize:[24,24],iconAnchor:[12,22],popupAnchor:[0,-20]});
+L.marker([m.lat,m.lng],{icon:icon}).addTo(map).bindPopup("<b>"+m.n+"</b><br>"+m.r);
+bounds.push([m.lat,m.lng]);
+});
+if(bounds.length)map.fitBounds(bounds,{padding:[28,28]});
+}catch(e){}
+}
+function load(){
+if(started)return;started=true;
+try{
+var css=document.createElement("link");css.rel="stylesheet";css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(css);
+var js=document.createElement("script");js.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";js.onload=init;document.body.appendChild(js);
+}catch(e){}
+}
+if("IntersectionObserver" in window){
+var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){load();io.disconnect();}});},{rootMargin:"400px"});
+io.observe(el);
+}else{load();}
+})();
+</script>
 <h2>Frequently asked questions</h2>
 <h3>How much does the Beas Kund trek cost?</h3>
 <p>Guided Beas Kund treks typically cost ₹13,000–₹16,000 per person from Delhi including transport, camping, meals, guide and permits. From Manali, packages usually run ₹9,000–₹12,000.</p>

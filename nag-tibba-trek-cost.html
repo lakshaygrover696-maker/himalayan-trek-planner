@@ -84,6 +84,57 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p>Easy and first-timer friendly, with a well-defined forest trail. Altitude sickness is rare at 3,022 m. In winter snow, carry microspikes and warm layers.</p>
 <h2>How to reach</h2>
 <p>Take an overnight train or bus from Delhi to Dehradun. Pantwari is about 90 km away, 4–5 hours via Mussoorie and Nainbagh; most operators pick up from Dehradun.</p>
+<h2>Route &amp; Trail Map</h2>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:16px 0;z-index:0;background:#e8e2d0}
+.rtm-pin{display:block;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rtm-list{margin:10px 0;padding-left:20px}
+.rtm-btn{display:block;text-align:center;background:var(--pine);color:#fff;font-weight:700;text-decoration:none;padding:16px;border-radius:14px;margin:22px 0;font-size:1.05rem}
+.rtm-note{font-size:.9rem;color:var(--muted)}
+.rtm-fallback{padding:20px;text-align:center;color:var(--muted)}
+</style>
+<p>Most trips start from Dehradun and drive via Mussoorie to Pantwari, then climb to the Nag Tibba summit. The orange line is the hiking route mapped on OpenStreetMap (route &ldquo;Nag Tibba&rdquo;, about 8.3 km).</p>
+<div id="rtm-map-nag-tibba" class="rtm-map" role="img" aria-label="Map showing the hub, trailhead, key points and destination for this trek"></div>
+<ul class="rtm-list">
+<li><b>Dehradun</b> — Starting hub (30.32556, 78.04368)</li>
+<li><b>Mussoorie</b> — On the drive (30.45690, 78.07829)</li>
+<li><b>Pantwari</b> — Trailhead (30.58551, 78.08897)</li>
+<li><b>Nag Tibba summit</b> — Destination (30.58646, 78.15149)</li>
+</ul>
+<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&origin=30.32556,78.04368&destination=30.58551,78.08897" target="_blank" rel="noopener">Open driving directions in Google Maps &rarr;</a>
+<p class="rtm-note">Trail line: OpenStreetMap hiking route &ldquo;Nag Tibba&rdquo; (relation 15683464), simplified for the web. Carry water — sources on the climb are seasonal. Map data &copy; OpenStreetMap contributors.</p>
+<script>
+(function(){
+var el=document.getElementById('rtm-map-nag-tibba');
+if(!el)return;
+var pts=[[30.32556, 78.04368, "Dehradun", "Starting hub", "#14342f"], [30.4569, 78.07829, "Mussoorie", "On the drive", "#1f5a4d"], [30.58551, 78.08897, "Pantwari", "Trailhead", "#1f5a4d"], [30.58646, 78.15149, "Nag Tibba summit", "Destination", "#df7326"]];
+var trail=[[[30.58578,78.08899],[30.58569,78.08969],[30.58583,78.09015],[30.58577,78.09115],[30.58586,78.09151],[30.58568,78.09187],[30.58533,78.09185],[30.58531,78.092],[30.58559,78.09229],[30.58521,78.0927],[30.58544,78.09301],[30.58555,78.09376],[30.5854,78.09375],[30.58532,78.09392],[30.58542,78.0948],[30.58592,78.09515],[30.58594,78.09572],[30.58645,78.09596],[30.58601,78.09612],[30.58613,78.09676],[30.58564,78.09772],[30.58583,78.09791],[30.58582,78.09822],[30.58603,78.09829],[30.58635,78.09875],[30.58645,78.09881],[30.58643,78.0985],[30.58689,78.09905],[30.58691,78.09875],[30.58725,78.09936],[30.58722,78.09977],[30.58739,78.09967],[30.58731,78.09986],[30.58753,78.09988],[30.58783,78.0996],[30.58791,78.09974],[30.58827,78.09952],[30.5881,78.10004],[30.58821,78.1003],[30.58812,78.1005],[30.58854,78.10027],[30.58833,78.10091],[30.5878,78.10157],[30.58751,78.10289],[30.58734,78.10408],[30.58756,78.10452],[30.58752,78.10529],[30.58761,78.10529],[30.58777,78.10607],[30.58771,78.10669],[30.58717,78.10855],[30.5871,78.1098],[30.58664,78.11109],[30.58663,78.11202],[30.58636,78.1127],[30.58656,78.11416],[30.58643,78.11491],[30.58681,78.11598],[30.58664,78.11606],[30.58647,78.11704],[30.58681,78.11831],[30.58673,78.11953],[30.58585,78.12105],[30.58487,78.12146],[30.58456,78.12135],[30.58435,78.12144],[30.58397,78.12169],[30.58387,78.12192],[30.58464,78.12236],[30.58485,78.12303],[30.58478,78.12371],[30.58531,78.12391],[30.58643,78.12388],[30.58778,78.12284],[30.58776,78.12365],[30.58806,78.12449],[30.58771,78.12489],[30.58831,78.12589],[30.58914,78.12634],[30.58989,78.12774],[30.58903,78.12891],[30.58838,78.13139],[30.58802,78.13165],[30.58788,78.13206],[30.58799,78.13263],[30.58772,78.13416],[30.5871,78.13521],[30.58745,78.13594],[30.58757,78.13672],[30.58798,78.13735],[30.58753,78.13937],[30.58724,78.14028],[30.58693,78.14066],[30.58731,78.14114],[30.587,78.14149],[30.58745,78.14148],[30.58783,78.14131],[30.58744,78.14183],[30.58704,78.14273],[30.5874,78.14269],[30.58724,78.14346],[30.58696,78.14353],[30.58688,78.14502],[30.58642,78.1461],[30.5864,78.14662],[30.58667,78.14719],[30.58665,78.14754],[30.58607,78.14789],[30.58598,78.14812],[30.5857,78.14834],[30.58564,78.14915],[30.58587,78.14947],[30.58615,78.14949],[30.58652,78.14996],[30.58655,78.15114],[30.58651,78.15132],[30.58631,78.1514]]];
+function pin(c){return L.divIcon({className:'rtm-pinwrap',html:'<span class="rtm-pin" style="background:'+c+'"></span>',iconSize:[18,18],iconAnchor:[9,16],popupAnchor:[0,-16]});}
+function init(){
+try{
+if(!window.L)throw new Error('Leaflet unavailable');
+var map=L.map(el,{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'\u00a9 OpenStreetMap contributors'}).addTo(map);
+var bounds=[];
+pts.forEach(function(p){L.marker([p[0],p[1]],{icon:pin(p[4])}).addTo(map).bindPopup('<b>'+p[2]+'</b><br>'+p[3]);bounds.push([p[0],p[1]]);});
+trail.forEach(function(line){L.polyline(line,{color:'#df7326',weight:4,opacity:0.9}).addTo(map);line.forEach(function(c){bounds.push(c);});});
+map.fitBounds(bounds,{padding:[24,24]});
+}catch(e){
+el.innerHTML='<p class="rtm-fallback">Map could not load \u2014 use the marker list below.</p>';
+}
+}
+var loaded=false;
+function load(){
+if(loaded)return;loaded=true;
+var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=init;s.onerror=init;document.head.appendChild(s);
+}
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:'200px'});
+io.observe(el);
+}else{load();}
+})();
+</script>
 <h2>Frequently asked questions</h2>
 <h3>How much does the Nag Tibba trek cost?</h3>
 <p>The Nag Tibba trek typically costs ₹4,500–₹7,500 per person from Delhi, including Delhi–Dehradun travel and a weekend package from Dehradun with transport, camping, meals and guide.</p>

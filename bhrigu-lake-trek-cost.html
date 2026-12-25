@@ -89,6 +89,58 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p>Moderate terrain, serious altitude. You sleep above 3,500 m and touch about 4,300 m, so altitude sickness is a real risk: spend a night in Manali first, ascend gradually, hydrate, and descend if symptoms worsen. Discuss preventive medication with your own doctor.</p>
 <h2>How to reach</h2>
 <p>Overnight buses run Delhi → Manali (approx. ₹1,300–₹1,800 one way). The trek starts at Gulaba, about 22 km from Manali on the Rohtang road; most operators include Manali pickup.</p>
+<h2>Route &amp; Trail Map</h2>
+<p>Manali to Gulaba by road, then the mapped trail via Rauli Kholi (Rola Kholi) up to Bhrigu Lake.</p>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:14px 0;background:#e8e2d0;z-index:0}
+.rtm-pin{width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rtm-list{margin:10px 0;padding-left:20px}
+.rtm-dir{background:var(--pine)}
+</style>
+<div class="rtm-map" id="rtm-map-bhrigu" role="img" aria-label="Interactive map of the route, trailhead and destination"></div>
+<ul class="rtm-list">
+<li><b>Manali</b> — Starting hub</li>
+<li><b>Gulaba</b> — Trailhead</li>
+<li><b>Bhrigu Lake</b> — Destination</li>
+<li><b>Rauli Kholi (Rola Kholi)</b> — Campsite area on the trail</li>
+</ul>
+<p class="note">Trail line: OpenStreetMap hiking route “Gullaba to Bhrigu lake” (relation 13312536), simplified for the web. Map data © OpenStreetMap contributors. Always confirm the current trail, camps and road status locally before you trek.</p>
+<a class="cta rtm-dir" href="https://www.google.com/maps/dir/?api=1&amp;origin=32.24546,77.18729&amp;destination=32.32231,77.20098" target="_blank" rel="noopener">Open driving directions in Google Maps →</a>
+<script>
+(function(){
+var markers=[{"n":"Manali","r":"Starting hub","lat":32.24546,"lng":77.18729,"c":"#14342f"},{"n":"Gulaba","r":"Trailhead","lat":32.32231,"lng":77.20098,"c":"#1f5a4d"},{"n":"Bhrigu Lake","r":"Destination","lat":32.29326,"lng":77.2425,"c":"#df7326"},{"n":"Rauli Kholi (Rola Kholi)","r":"Campsite area on the trail","lat":32.31527,"lng":77.23847,"c":"#1f5a4d"}];
+var trail=[[32.2934,77.24165],[32.29393,77.24211],[32.29446,77.24235],[32.29537,77.24219],[32.29591,77.24103],[32.29615,77.24108],[32.29652,77.24095],[32.29651,77.24074],[32.29673,77.24043],[32.29758,77.24048],[32.2983,77.24025],[32.29952,77.24037],[32.29974,77.24058],[32.29983,77.2409],[32.30021,77.24107],[32.30064,77.24161],[32.30084,77.24162],[32.30148,77.24224],[32.30325,77.24221],[32.30461,77.24163],[32.30502,77.2416],[32.30552,77.24181],[32.30598,77.24175],[32.30756,77.24201],[32.30779,77.24192],[32.30818,77.24198],[32.30842,77.24182],[32.30865,77.24196],[32.30995,77.24177],[32.31135,77.24104],[32.31175,77.24076],[32.31228,77.23996],[32.31345,77.23936],[32.3137,77.23855],[32.31399,77.2387],[32.31423,77.23866],[32.31441,77.23894],[32.31492,77.23887],[32.31497,77.23868],[32.31592,77.23787],[32.3161,77.23745],[32.3171,77.23645],[32.31745,77.23515],[32.31788,77.23458],[32.31865,77.23414],[32.31849,77.23344],[32.31902,77.23305],[32.31934,77.2322],[32.32006,77.232],[32.32036,77.23148],[32.32066,77.23123],[32.32067,77.22976],[32.32056,77.22962],[32.32077,77.22704],[32.32053,77.22598],[32.31955,77.22565],[32.31967,77.22423],[32.31948,77.22318],[32.31876,77.22151],[32.31869,77.22097],[32.31873,77.22009],[32.31915,77.21929],[32.31931,77.21852],[32.31933,77.21658],[32.31912,77.21578],[32.31918,77.21515],[32.31894,77.2149],[32.31901,77.21425],[32.31884,77.21411],[32.31891,77.21382],[32.31865,77.21359],[32.31838,77.21226],[32.31859,77.21092],[32.31825,77.21013],[32.3179,77.20995],[32.31788,77.2093],[32.31769,77.2092],[32.31824,77.20856],[32.31817,77.20796],[32.31856,77.20651],[32.31872,77.20642],[32.31902,77.20567],[32.31962,77.2054],[32.31963,77.2048],[32.31947,77.20429],[32.3192,77.20463],[32.31893,77.20406],[32.31911,77.2037]];
+var el=document.getElementById("rtm-map-bhrigu");
+if(!el)return;
+var started=false;
+function init(){
+try{
+if(!window.L)return;
+var map=L.map(el,{scrollWheelZoom:false});
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap contributors"}).addTo(map);
+var bounds=[];
+if(trail.length>1){var line=L.polyline(trail,{color:"#df7326",weight:4,opacity:.9}).addTo(map);bounds=bounds.concat(trail);}
+markers.forEach(function(m){
+var icon=L.divIcon({className:"",html:'<div class="rtm-pin" style="background:'+m.c+'"></div>',iconSize:[24,24],iconAnchor:[12,22],popupAnchor:[0,-20]});
+L.marker([m.lat,m.lng],{icon:icon}).addTo(map).bindPopup("<b>"+m.n+"</b><br>"+m.r);
+bounds.push([m.lat,m.lng]);
+});
+if(bounds.length)map.fitBounds(bounds,{padding:[28,28]});
+}catch(e){}
+}
+function load(){
+if(started)return;started=true;
+try{
+var css=document.createElement("link");css.rel="stylesheet";css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(css);
+var js=document.createElement("script");js.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";js.onload=init;document.body.appendChild(js);
+}catch(e){}
+}
+if("IntersectionObserver" in window){
+var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){load();io.disconnect();}});},{rootMargin:"400px"});
+io.observe(el);
+}else{load();}
+})();
+</script>
 <h2>Frequently asked questions</h2>
 <h3>How much does the Bhrigu Lake trek cost?</h3>
 <p>Guided Bhrigu Lake treks typically cost ₹14,000–₹17,000 per person from Delhi including transport, camping, meals, guide and permits. From Manali, packages usually run ₹10,000–₹13,000.</p>

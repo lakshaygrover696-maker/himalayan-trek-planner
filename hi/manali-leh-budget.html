@@ -99,6 +99,69 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p>भारतीय नागरिकों को नुब्रा, पैंगोंग और अन्य संरक्षित इलाकों के लिए <b>इनर लाइन परमिट</b> चाहिए, साथ में पर्यावरण और वन्यजीव संरक्षण शुल्क भी लगता है। ऑनलाइन या लेह के किसी एजेंट के ज़रिए आवेदन करें; छपी हुई प्रतियाँ और फ़ोटो पहचान-पत्र साथ रखें। निकलने से पहले मौजूदा शुल्क और नियम जाँच लें, क्योंकि इनमें समय-समय पर बदलाव होता है।</p>
 <h2>ऊँचाई पर सुरक्षा</h2>
 <p>आप 4,800 मी से ऊँचे पाँच दर्रे पार करेंगे। धीरे-धीरे ऊपर चढ़ें, लेह का आराम वाला दिन ज़रूर रखें, खूब पानी पिएँ, शुरुआत में शराब से बचें, और लक्षण बिगड़ें तो तुरंत नीचे उतरें। बचाव की दवा के बारे में अपने डॉक्टर से बात करें; पोर्टेबल ऑक्सीजन आपात स्थिति की मदद है, इलाज नहीं।</p>
+<h2>रूट और ट्रेल मैप</h2>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:14px 0;background:linear-gradient(160deg,#dce8dd,#f3efe4);z-index:0}
+.rtm-divicon{background:transparent;border:none}
+.rtm-pin{display:block;width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);position:relative}
+.rtm-pin::after{content:"";position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff}
+.rtm-note{color:var(--muted)}
+.rtm-btn{background:var(--pine)!important}
+.rtm-list{list-style:none;padding:0;margin:12px 0}
+.rtm-list li{margin:6px 0}
+.rtm-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);vertical-align:-1px}
+.rtm-pop{font-weight:700}
+</style>
+<p class="rtm-note">मार्कर मनाली से लेह तक के मुख्य पड़ाव दिखाते हैं।</p>
+<div class="rtm-map" id="rtm-map-manali-leh" role="img" aria-label="रूट और ट्रेल मैप: मनाली से लेह"></div>
+<ul class="rtm-list">
+<li><span class="rtm-dot" style="background:#14342f"></span><b>मनाली</b> — शुरुआत</li>
+<li><span class="rtm-dot" style="background:#1f5a4d"></span><b>अटल टनल</b> — पड़ाव</li>
+<li><span class="rtm-dot" style="background:#1f5a4d"></span><b>केलांग</b> — पड़ाव</li>
+<li><span class="rtm-dot" style="background:#1f5a4d"></span><b>जिस्पा</b> — पड़ाव</li>
+<li><span class="rtm-dot" style="background:#1f5a4d"></span><b>सरचू</b> — पड़ाव</li>
+<li><span class="rtm-dot" style="background:#1f5a4d"></span><b>पांग</b> — पड़ाव</li>
+<li><span class="rtm-dot" style="background:#1f5a4d"></span><b>तंगलांग ला</b> — पड़ाव</li>
+<li><span class="rtm-dot" style="background:#df7326"></span><b>लेह</b> — मंज़िल</li>
+</ul>
+<a class="cta rtm-btn" href="https://www.google.com/maps/dir/?api=1&origin=32.24546,77.18729&destination=34.16420,77.58481" target="_blank" rel="noopener">Google Maps में ड्राइविंग डायरेक्शन खोलें →</a>
+<script>
+(function(){
+var el=document.getElementById('rtm-map-manali-leh');if(!el)return;
+var markers=[[32.24546,77.18729,"#14342f","मनाली","शुरुआत"],[32.40186,77.14847,"#1f5a4d","अटल टनल","पड़ाव"],[32.57179,77.02815,"#1f5a4d","केलांग","पड़ाव"],[32.63537,77.17678,"#1f5a4d","जिस्पा","पड़ाव"],[32.9068,77.58271,"#1f5a4d","सरचू","पड़ाव"],[33.12902,77.78624,"#1f5a4d","पांग","पड़ाव"],[33.50783,77.76992,"#1f5a4d","तंगलांग ला","पड़ाव"],[34.1642,77.58481,"#df7326","लेह","मंज़िल"]];
+var trail=null;
+var started=false;
+function init(){
+if(started)return;
+try{
+if(!window.L)return;
+started=true;
+var map=L.map(el,{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> योगदानकर्ता'}).addTo(map);
+var bounds=[];
+markers.forEach(function(m){
+var icon=L.divIcon({className:'rtm-divicon',html:'<span class="rtm-pin" style="background:'+m[2]+'"></span>',iconSize:[28,28],iconAnchor:[14,28],popupAnchor:[0,-26]});
+L.marker([m[0],m[1]],{icon:icon}).addTo(map).bindPopup('<span class="rtm-pop">'+m[3]+'</span><br>'+m[4]);
+bounds.push([m[0],m[1]]);
+});
+var bb=L.latLngBounds(bounds);
+if(trail){var line=L.polyline(trail,{color:'#df7326',weight:4,opacity:.9}).addTo(map);bb.extend(line.getBounds());}
+map.fitBounds(bb,{padding:[28,28]});
+}catch(e){}
+}
+function load(){
+try{
+if(window.L){init();return;}
+var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';css.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';css.crossOrigin='';document.head.appendChild(css);
+var js=document.createElement('script');js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';js.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';js.crossOrigin='';js.onload=init;js.onerror=function(){};document.head.appendChild(js);
+}catch(e){}
+}
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){io.disconnect();load();}});},{rootMargin:'200px'});
+io.observe(el);
+}else{load();}
+})();
+</script>
 <h2>अक्सर पूछे जाने वाले सवाल</h2>
 <h3>मनाली से लेह रोड ट्रिप का खर्च कितना आता है?</h3>
 <p>नुब्रा और पैंगोंग समेत 8 दिन की मनाली–लेह ट्रिप में चार लोग एक एसयूवी शेयर करें तो ईंधन, ठहरने, खाने और परमिट समेत आमतौर पर प्रति व्यक्ति ₹22,000–₹38,000 खर्च आता है। ड्राइवर के साथ टैक्सी किराए पर लेने से खर्च और बढ़ जाता है।</p>

@@ -90,6 +90,34 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p>The walk itself is easy, but sleeping at 4,250 m is serious. Acclimatise first with a night or two in Manali, Kaza or Keylong, take it slow at the lake, and descend if you feel unwell — headache, nausea or breathlessness at rest are warning signs. Camping is allowed only in the designated camps 2–3 km from the shore; camping at the lakeshore is banned.</p>
 <h2>How to reach</h2>
 <p>From <b>Manali</b> it is about 120 km and 6–7 hours via the Atal Tunnel, Gramphu, Chhatru and Batal, then a 12 km rough side road to the camps. From <b>Kaza</b> it is about 90 km over Kunzum Pass. The HRTC Manali–Kaza bus passes Batal, from where you can arrange a pickup with your camp.</p>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:14px 0;z-index:0;background:#e8e2d0}
+.rtm-pin-wrap{background:none;border:none}
+.rtm-pin{display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rtm-list{margin:10px 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+.rtm-btn{display:block;text-align:center;background:var(--pine);color:#fff;font-weight:700;text-decoration:none;padding:16px;border-radius:14px;margin:22px 0;font-size:1.05rem}
+</style>
+<h2>Route &amp; Trail Map</h2>
+<p class="note">From Manali to Chandratal Lake, in route order. The orange line is the short walking path from the parking area to and around the lake (OpenStreetMap) — for orientation only. Tap a pin for the stop name.</p>
+<div id="rtm-map-chandratal" class="rtm-map" role="img" aria-label="Map from Manali to Chandratal Lake with the parking-to-lake walking path"></div>
+<ul class="rtm-list">
+<li>Manali — Start (hub)</li>
+<li>Atal Tunnel / Khoksar — Stop</li>
+<li>Batal — Stop</li>
+<li>Chandratal parking — Parking / trailhead</li>
+<li>Chandratal Lake — Destination</li>
+</ul>
+<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=32.24546,77.18729&amp;destination=32.46715,77.61570" target="_blank" rel="noopener">Open driving directions in Google Maps →</a>
+<script>
+(function(){
+var el=document.getElementById('rtm-map-chandratal');if(!el)return;
+var pts=[["Manali","Start (hub)",32.24546,77.18729,"#14342f"],["Atal Tunnel / Khoksar","Stop",32.40186,77.14847,"#1f5a4d"],["Batal","Stop",32.35859,77.62012,"#1f5a4d"],["Chandratal parking","Parking / trailhead",32.46715,77.61570,"#1f5a4d"],["Chandratal Lake","Destination",32.48262,77.61574,"#df7326"]];
+var trail=[[[32.46729, 77.61581], [32.46838, 77.61609], [32.46865, 77.61605], [32.4692, 77.61625], [32.46952, 77.61595], [32.46985, 77.61589], [32.47054, 77.61601], [32.47147, 77.61628], [32.47182, 77.6165], [32.47197, 77.61672], [32.47251, 77.61668], [32.47319, 77.61631], [32.4736, 77.6165], [32.47381, 77.61645], [32.47408, 77.61677], [32.47471, 77.61706]], [[32.47471, 77.61706], [32.47489, 77.61703], [32.47692, 77.61544], [32.47747, 77.61514], [32.47766, 77.61508], [32.4779, 77.61522], [32.47854, 77.61522], [32.47917, 77.61476], [32.48068, 77.61452], [32.48123, 77.61432], [32.48245, 77.61415], [32.48361, 77.61342], [32.48428, 77.61259], [32.48498, 77.6115], [32.48554, 77.61098], [32.48623, 77.61055], [32.48725, 77.61027], [32.48753, 77.61027], [32.48813, 77.61043], [32.48899, 77.61026], [32.48917, 77.61012], [32.48948, 77.61011], [32.49004, 77.60983], [32.4902, 77.61031], [32.48997, 77.61073], [32.49002, 77.6114], [32.48985, 77.61171], [32.48984, 77.6124], [32.48974, 77.61267], [32.48921, 77.61335], [32.48845, 77.61367], [32.4879, 77.61411], [32.48758, 77.61426], [32.48677, 77.61423], [32.48604, 77.61437], [32.48514, 77.61493], [32.48425, 77.61594], [32.48381, 77.61628], [32.48353, 77.61681], [32.48304, 77.61727], [32.48281, 77.61729], [32.48261, 77.61742], [32.48198, 77.61848], [32.48174, 77.61855], [32.48158, 77.61878], [32.48075, 77.61896], [32.4805, 77.61882], [32.48039, 77.61864], [32.47971, 77.61865], [32.47857, 77.61813], [32.4772, 77.61831], [32.47676, 77.61806], [32.4764, 77.61799], [32.47549, 77.61723], [32.47527, 77.61713]]];
+function init(){try{if(!window.L)return;var map=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);var bounds=[];pts.forEach(function(p){var icon=L.divIcon({className:'rtm-pin-wrap',html:'<span class="rtm-pin" style="background:'+p[4]+'"></span>',iconSize:[22,22],iconAnchor:[11,20],popupAnchor:[0,-18]});L.marker([p[2],p[3]],{icon:icon}).addTo(map).bindPopup('<b>'+p[0]+'</b><br>'+p[1]);bounds.push([p[2],p[3]]);});if(trail){trail.forEach(function(seg){L.polyline(seg,{color:'#df7326',weight:4,opacity:.9}).addTo(map);seg.forEach(function(c){bounds.push(c);});});}map.fitBounds(bounds,{padding:[30,30]});}catch(e){}}
+function load(){try{var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=init;document.body.appendChild(s);}catch(e){}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:'200px'});io.observe(el);}else{load();}
+})();
+</script>
 <h2>Frequently asked questions</h2>
 <h3>How much does a Chandratal trip cost?</h3>
 <p>A 2-day Chandratal trip from Manali typically costs ₹8,000–₹14,000 per person for a group of four sharing a taxi, including the taxi split, one night in a camp near the lake, a night in Manali, food and a buffer. Solo travellers pay far more per head because a private taxi alone runs roughly ₹8,000–₹11,000 one way from the Manali side.</p>

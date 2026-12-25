@@ -86,6 +86,32 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p>Easy to moderate. The walking trail climbs steadily through deodar forest; the road option makes it accessible to almost everyone. At 3,400 m you may feel the altitude slightly if you rush — walk slowly and carry water and a warm layer, as the summit is windy.</p>
 <h2>How to reach</h2>
 <p>Overnight buses run Delhi → Shimla. From Shimla, buses and shared taxis cover the roughly 65 km to Narkanda on the Hindustan–Tibet road. Narkanda is also a natural first night stop on the way to Kinnaur and Spiti.</p>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:14px 0;z-index:0;background:#e8e2d0}
+.rtm-pin-wrap{background:none;border:none}
+.rtm-pin{display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rtm-list{margin:10px 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+.rtm-btn{display:block;text-align:center;background:var(--pine);color:#fff;font-weight:700;text-decoration:none;padding:16px;border-radius:14px;margin:22px 0;font-size:1.05rem}
+</style>
+<h2>Route &amp; Trail Map</h2>
+<p class="note">Shimla to Hatu Peak via Narkanda, where the walk and the summit road both start. Trail path isn't mapped on OpenStreetMap yet — markers show the hub, trailhead and destination. Tap a pin for the stop name.</p>
+<div id="rtm-map-hatu-peak" class="rtm-map" role="img" aria-label="Map of the Hatu Peak outing from Shimla via Narkanda to the Hatu Mata Temple on Hatu Peak"></div>
+<ul class="rtm-list">
+<li>Shimla — Last major town</li>
+<li>Narkanda — Hub &amp; trailhead</li>
+<li>Hatu Mata Temple (Hatu Peak) — Destination</li>
+</ul>
+<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=31.10404,77.17079&amp;destination=31.25475,77.46127" target="_blank" rel="noopener">Open driving directions in Google Maps →</a>
+<script>
+(function(){
+var el=document.getElementById('rtm-map-hatu-peak');if(!el)return;
+var pts=[["Shimla","Last major town",31.10404,77.17079,"#1f5a4d"],["Narkanda","Hub & trailhead",31.25475,77.46127,"#14342f"],["Hatu Mata Temple (Hatu Peak)","Destination",31.24257,77.50026,"#df7326"]];
+var trail=null;
+function init(){try{if(!window.L)return;var map=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);var bounds=[];pts.forEach(function(p){var icon=L.divIcon({className:'rtm-pin-wrap',html:'<span class="rtm-pin" style="background:'+p[4]+'"></span>',iconSize:[22,22],iconAnchor:[11,20],popupAnchor:[0,-18]});L.marker([p[2],p[3]],{icon:icon}).addTo(map).bindPopup('<b>'+p[0]+'</b><br>'+p[1]);bounds.push([p[2],p[3]]);});if(trail){trail.forEach(function(seg){L.polyline(seg,{color:'#df7326',weight:4,opacity:.9}).addTo(map);seg.forEach(function(c){bounds.push(c);});});}map.fitBounds(bounds,{padding:[30,30]});}catch(e){}}
+function load(){try{var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=init;document.body.appendChild(s);}catch(e){}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:'200px'});io.observe(el);}else{load();}
+})();
+</script>
 <h2>Frequently asked questions</h2>
 <h3>How much does the Hatu Peak trek cost from Delhi?</h3>
 <p>A Hatu Peak weekend from Delhi typically costs ₹3,500–₹7,000 per person including bus, local transport, stay in Narkanda and food.</p>

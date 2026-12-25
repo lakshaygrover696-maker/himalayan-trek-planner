@@ -89,6 +89,57 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p>Easy to moderate. The path to the temple is paved, but the final 1.5 km to Chandrashila is steep, and you gain roughly 1,000 m in a day from Chopta, so pace yourself and hydrate. Carry microspikes in snow season.</p>
 <h2>How to reach</h2>
 <p>Rishikesh → Chopta is about 190 km via Rudraprayag and Ukhimath. Delhi is roughly 450 km in total; overnight travel to Rishikesh makes it a comfortable 3-day weekend.</p>
+<h2>Route &amp; Trail Map</h2>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:16px 0;z-index:0;background:#e8e2d0}
+.rtm-pin{display:block;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rtm-list{margin:10px 0;padding-left:20px}
+.rtm-btn{display:block;text-align:center;background:var(--pine);color:#fff;font-weight:700;text-decoration:none;padding:16px;border-radius:14px;margin:22px 0;font-size:1.05rem}
+.rtm-note{font-size:.9rem;color:var(--muted)}
+.rtm-fallback{padding:20px;text-align:center;color:var(--muted)}
+</style>
+<p>The road climbs from Ukhimath to Chopta, then the paved trail rises to Tungnath temple and on to the Chandrashila summit. The orange line is the hiking route mapped on OpenStreetMap (route &ldquo;Tunganath&rdquo;, about 4.1 km).</p>
+<div id="rtm-map-chopta" class="rtm-map" role="img" aria-label="Map showing the hub, trailhead, key points and destination for this trek"></div>
+<ul class="rtm-list">
+<li><b>Ukhimath</b> — Starting hub (30.51395, 79.09476)</li>
+<li><b>Chopta</b> — Trailhead (30.48490, 79.20002)</li>
+<li><b>Tungnath temple</b> — Destination (30.48831, 79.21673)</li>
+<li><b>Chandrashila</b> — Summit above the temple (30.48646, 79.22123)</li>
+</ul>
+<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&origin=30.51395,79.09476&destination=30.48490,79.20002" target="_blank" rel="noopener">Open driving directions in Google Maps &rarr;</a>
+<p class="rtm-note">Trail line: OpenStreetMap hiking route &ldquo;Tunganath&rdquo; (relation 11243961), simplified for the web. Snow can close the upper trail in winter — confirm conditions locally. Map data &copy; OpenStreetMap contributors.</p>
+<script>
+(function(){
+var el=document.getElementById('rtm-map-chopta');
+if(!el)return;
+var pts=[[30.51395, 79.09476, "Ukhimath", "Starting hub", "#14342f"], [30.4849, 79.20002, "Chopta", "Trailhead", "#1f5a4d"], [30.48831, 79.21673, "Tungnath temple", "Destination", "#df7326"], [30.48646, 79.22123, "Chandrashila", "Summit above the temple", "#df7326"]];
+var trail=[[[30.48492,79.20025],[30.48516,79.20062],[30.48557,79.20076],[30.48566,79.20098],[30.48666,79.20153],[30.48695,79.20191],[30.48748,79.20192],[30.48914,79.2035],[30.48999,79.20357],[30.49022,79.20379],[30.49056,79.20386],[30.4909,79.20374],[30.49107,79.20383],[30.49165,79.20531],[30.4913,79.20525],[30.49097,79.20492],[30.49095,79.20508],[30.49132,79.20567],[30.49125,79.20608],[30.49049,79.20561],[30.49012,79.2056],[30.49032,79.2061],[30.49022,79.20694],[30.49056,79.20761],[30.49012,79.20744],[30.48935,79.20759],[30.48976,79.20799],[30.48986,79.2083],[30.48979,79.20854],[30.48969,79.20839],[30.48953,79.20848],[30.48914,79.20822],[30.48862,79.2083],[30.48897,79.20857],[30.48868,79.20868],[30.48781,79.20841],[30.48843,79.20924],[30.48824,79.21034],[30.48838,79.21175],[30.48909,79.21461],[30.4893,79.21484],[30.48939,79.2167],[30.48922,79.2172],[30.48835,79.21645],[30.4881,79.21651],[30.48776,79.21726],[30.48757,79.21737],[30.48711,79.21727],[30.48751,79.21785],[30.48767,79.21795],[30.48783,79.21788],[30.48794,79.219],[30.48789,79.21911],[30.48777,79.21895],[30.48691,79.21899],[30.48703,79.21929],[30.48674,79.2194],[30.48693,79.21984],[30.48651,79.22006],[30.48678,79.2208],[30.48649,79.2208],[30.48653,79.22095],[30.48638,79.22095],[30.48642,79.22124]]];
+function pin(c){return L.divIcon({className:'rtm-pinwrap',html:'<span class="rtm-pin" style="background:'+c+'"></span>',iconSize:[18,18],iconAnchor:[9,16],popupAnchor:[0,-16]});}
+function init(){
+try{
+if(!window.L)throw new Error('Leaflet unavailable');
+var map=L.map(el,{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'\u00a9 OpenStreetMap contributors'}).addTo(map);
+var bounds=[];
+pts.forEach(function(p){L.marker([p[0],p[1]],{icon:pin(p[4])}).addTo(map).bindPopup('<b>'+p[2]+'</b><br>'+p[3]);bounds.push([p[0],p[1]]);});
+trail.forEach(function(line){L.polyline(line,{color:'#df7326',weight:4,opacity:0.9}).addTo(map);line.forEach(function(c){bounds.push(c);});});
+map.fitBounds(bounds,{padding:[24,24]});
+}catch(e){
+el.innerHTML='<p class="rtm-fallback">Map could not load \u2014 use the marker list below.</p>';
+}
+}
+var loaded=false;
+function load(){
+if(loaded)return;loaded=true;
+var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
+var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=init;s.onerror=init;document.head.appendChild(s);
+}
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:'200px'});
+io.observe(el);
+}else{load();}
+})();
+</script>
 <h2>Frequently asked questions</h2>
 <h3>How much does the Chopta Tungnath trek cost?</h3>
 <p>The Chopta–Tungnath–Chandrashila trek typically costs ₹5,500–₹9,500 per person from Delhi including transport, stay, food and forest entry. Group weekend packages from Rishikesh often run ₹5,000–₹8,000 per person with transport, stay and meals.</p>

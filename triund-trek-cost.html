@@ -89,6 +89,33 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p>Triund is rated easy to moderate. Anyone who can walk 8–10 km on flat ground can do it; the last kilometre is steep and slow, not technical. Altitude sickness is rare at 2,875 m, but carry water (2 litres), a rain layer and a headlamp regardless of season.</p>
 <h2>How to reach</h2>
 <p>Overnight Volvo buses run Delhi → Dharamshala/McLeod Ganj (approx. ₹1,100–₹1,600 one way). From McLeod Ganj, shared taxis and autos go to Gallu Devi or Dharamkot trailheads. The nearest airport is Kangra (Gaggal), about 20 km away.</p>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:14px 0;z-index:0;background:#e8e2d0}
+.rtm-pin-wrap{background:none;border:none}
+.rtm-pin{display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rtm-list{margin:10px 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+.rtm-btn{display:block;text-align:center;background:var(--pine);color:#fff;font-weight:700;text-decoration:none;padding:16px;border-radius:14px;margin:22px 0;font-size:1.05rem}
+</style>
+<h2>Route &amp; Trail Map</h2>
+<p class="note">McLeod Ganj to Triund via the Galu Devi trailhead and Magic View Café. The orange line is the trekking path from OpenStreetMap — for orientation only, follow your guide and the local trail. Tap a pin for the stop name.</p>
+<div id="rtm-map-triund" class="rtm-map" role="img" aria-label="Map of the Triund trek from McLeod Ganj and Galu Devi via Magic View Café to Triund, with the OpenStreetMap trail line"></div>
+<ul class="rtm-list">
+<li>McLeod Ganj — Start (hub)</li>
+<li>Galu Devi Temple — Trailhead</li>
+<li>Magic View Café — Café en route</li>
+<li>Triund — Destination</li>
+</ul>
+<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=32.23527,76.32624&amp;destination=32.25459,76.32590" target="_blank" rel="noopener">Open driving directions in Google Maps →</a>
+<script>
+(function(){
+var el=document.getElementById('rtm-map-triund');if(!el)return;
+var pts=[["McLeod Ganj","Start (hub)",32.23527,76.32624,"#14342f"],["Galu Devi Temple","Trailhead",32.25459,76.3259,"#1f5a4d"],["Magic View Café","Café en route",32.25582,76.34275,"#1f5a4d"],["Triund","Destination",32.26218,76.35429,"#df7326"]];
+var trail=[[[32.25472,76.32605],[32.2551,76.3266],[32.25517,76.3273],[32.2551,76.32849],[32.255,76.32865],[32.25512,76.32916],[32.25497,76.32942],[32.25503,76.32944],[32.25509,76.32978],[32.25503,76.32993],[32.25508,76.33028],[32.25471,76.33101],[32.25469,76.33133],[32.25475,76.33194],[32.25532,76.33249],[32.25518,76.33289],[32.25484,76.33318],[32.25465,76.33317],[32.25438,76.33295],[32.25407,76.33294],[32.25377,76.33307],[32.25358,76.33299],[32.2534,76.33309],[32.25334,76.33327],[32.2534,76.33361],[32.25324,76.334],[32.25322,76.33459],[32.25326,76.33472],[32.25363,76.33485],[32.25393,76.33523],[32.25389,76.33533],[32.25374,76.33537],[32.2535,76.33576],[32.25318,76.33602],[32.25315,76.33621],[32.25275,76.33621],[32.25208,76.33689],[32.25223,76.33728],[32.25222,76.33738],[32.25209,76.33747]],[[32.25209,76.33747],[32.25226,76.33783],[32.25225,76.33829],[32.25247,76.33891],[32.25282,76.33897],[32.25312,76.33926],[32.25333,76.33928],[32.25348,76.33957],[32.25392,76.33961],[32.25416,76.33983],[32.25446,76.33972],[32.25477,76.33974],[32.25526,76.33948],[32.25561,76.33959],[32.25576,76.33956],[32.25618,76.33973],[32.25635,76.33995],[32.25663,76.34],[32.25669,76.34033],[32.25703,76.34043],[32.25682,76.34068],[32.25665,76.34131],[32.25667,76.34161],[32.25635,76.34193],[32.2564,76.34237],[32.25614,76.34266],[32.25608,76.34269],[32.256,76.34252],[32.25587,76.34269],[32.25582,76.34266],[32.25568,76.34301],[32.25571,76.34317],[32.25604,76.34358],[32.25645,76.34384],[32.25695,76.34389],[32.25768,76.34379],[32.25835,76.34407],[32.25864,76.3441],[32.25888,76.34429],[32.2593,76.34433],[32.25971,76.34455],[32.25971,76.34473],[32.25915,76.34518],[32.2592,76.34561],[32.25895,76.34603],[32.25901,76.34645],[32.25906,76.34654],[32.25929,76.34659],[32.25917,76.34637],[32.25923,76.3463],[32.25979,76.34682],[32.26022,76.34696],[32.26053,76.34717],[32.26056,76.34793],[32.261,76.34792],[32.26127,76.348],[32.26146,76.34824],[32.26205,76.34866],[32.26211,76.34854],[32.26217,76.34857],[32.26243,76.34884],[32.26279,76.35013],[32.26296,76.35028],[32.263,76.35066],[32.26282,76.35092],[32.26263,76.35102],[32.26277,76.35106]],[[32.26277,76.35106],[32.26271,76.35119],[32.26249,76.35132],[32.26251,76.35157],[32.26267,76.3515],[32.26257,76.35165],[32.26238,76.35172],[32.26231,76.35191],[32.26236,76.35217],[32.26217,76.35233],[32.26243,76.35237],[32.26264,76.35208],[32.2626,76.35228],[32.26268,76.35228],[32.26244,76.3526],[32.26256,76.35261],[32.26237,76.35286],[32.2625,76.35287],[32.26226,76.35317],[32.26238,76.35314],[32.26237,76.35319],[32.26178,76.35355],[32.26172,76.35378],[32.26144,76.35403],[32.26143,76.35449]],[[32.26143,76.35449],[32.26218,76.35429],[32.26238,76.35412],[32.26264,76.35411]]];
+function init(){try{if(!window.L)return;var map=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);var bounds=[];pts.forEach(function(p){var icon=L.divIcon({className:'rtm-pin-wrap',html:'<span class="rtm-pin" style="background:'+p[4]+'"></span>',iconSize:[22,22],iconAnchor:[11,20],popupAnchor:[0,-18]});L.marker([p[2],p[3]],{icon:icon}).addTo(map).bindPopup('<b>'+p[0]+'</b><br>'+p[1]);bounds.push([p[2],p[3]]);});if(trail){trail.forEach(function(seg){L.polyline(seg,{color:'#df7326',weight:4,opacity:.9}).addTo(map);seg.forEach(function(c){bounds.push(c);});});}map.fitBounds(bounds,{padding:[30,30]});}catch(e){}}
+function load(){try{var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=init;document.body.appendChild(s);}catch(e){}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:'200px'});io.observe(el);}else{load();}
+})();
+</script>
 <h2>Frequently asked questions</h2>
 <h3>How much does the Triund trek cost from Delhi?</h3>
 <p>A 3-day weekend from Delhi typically costs ₹4,500–₹8,000 per person including overnight bus, stay, food and local transport. DIY from McLeod Ganj can be done for ₹1,500–₹3,000.</p>

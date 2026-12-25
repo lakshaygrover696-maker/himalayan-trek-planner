@@ -90,6 +90,64 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p>आसान। रास्ता लगातार चढ़ता है लेकिन कभी तकनीकी नहीं होता, और 2,730 मीटर पर ऊंचाई की बीमारी (AMS) कम ही होती है। जो भी 8 किमी चल सकता है, वह यह कर सकता है। पानी, बारिश वाली परत और हेडलैंप साथ रखें; ऊपर खाने के विकल्प सीमित हैं, इसलिए अपने ठहरने की जगह से खाने की पहले से पक्की कर लें।</p>
 <h2>कैसे पहुंचें</h2>
 <p>रात भर चलने वाली बसें मनाली रूट पर दिल्ली → मंडी जाती हैं। मंडी से शेयर टैक्सी और लोकल बसें रास्ते की शुरुआत के लिए बग्गी/कटौला की तरफ़ जाती हैं। जो ड्राइव करना पसंद करते हैं, उनके लिए मौसम ठीक हो तो मंडी से एक मोटर योग्य सड़क भी झील के पास तक पहुंचती है।</p>
+<h2>रूट और ट्रेल मैप</h2>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:14px 0;background:linear-gradient(160deg,#dce8dd,#f3efe4);z-index:0}
+.rtm-divicon{background:transparent;border:none}
+.rtm-pin{display:block;width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);position:relative}
+.rtm-pin::after{content:"";position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff}
+.rtm-note{color:var(--muted)}
+.rtm-btn{background:var(--pine)!important}
+.rtm-list{list-style:none;padding:0;margin:12px 0}
+.rtm-list li{margin:6px 0}
+.rtm-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);vertical-align:-1px}
+.rtm-pop{font-weight:700}
+</style>
+<p class="rtm-note">ट्रेल का रास्ता अभी OpenStreetMap पर मैप नहीं है — मार्कर हब, ट्रेलहेड और मंज़िल दिखाते हैं।</p>
+<div class="rtm-map" id="rtm-map-prashar" role="img" aria-label="रूट और ट्रेल मैप: मंडी से प्रशर झील"></div>
+<ul class="rtm-list">
+<li><span class="rtm-dot" style="background:#14342f"></span><b>मंडी</b> — हब</li>
+<li><span class="rtm-dot" style="background:#1f5a4d"></span><b>बागी</b> — ट्रेलहेड</li>
+<li><span class="rtm-dot" style="background:#df7326"></span><b>प्रशर झील</b> — मंज़िल</li>
+</ul>
+<a class="cta rtm-btn" href="https://www.google.com/maps/dir/?api=1&origin=31.70845,76.92938&destination=31.78305,77.07528" target="_blank" rel="noopener">Google Maps में ड्राइविंग डायरेक्शन खोलें →</a>
+<script>
+(function(){
+var el=document.getElementById('rtm-map-prashar');if(!el)return;
+var markers=[[31.70845,76.92938,"#14342f","मंडी","हब"],[31.78305,77.07528,"#1f5a4d","बागी","ट्रेलहेड"],[31.75448,77.10164,"#df7326","प्रशर झील","मंज़िल"]];
+var trail=null;
+var started=false;
+function init(){
+if(started)return;
+try{
+if(!window.L)return;
+started=true;
+var map=L.map(el,{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> योगदानकर्ता'}).addTo(map);
+var bounds=[];
+markers.forEach(function(m){
+var icon=L.divIcon({className:'rtm-divicon',html:'<span class="rtm-pin" style="background:'+m[2]+'"></span>',iconSize:[28,28],iconAnchor:[14,28],popupAnchor:[0,-26]});
+L.marker([m[0],m[1]],{icon:icon}).addTo(map).bindPopup('<span class="rtm-pop">'+m[3]+'</span><br>'+m[4]);
+bounds.push([m[0],m[1]]);
+});
+var bb=L.latLngBounds(bounds);
+if(trail){var line=L.polyline(trail,{color:'#df7326',weight:4,opacity:.9}).addTo(map);bb.extend(line.getBounds());}
+map.fitBounds(bb,{padding:[28,28]});
+}catch(e){}
+}
+function load(){
+try{
+if(window.L){init();return;}
+var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';css.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';css.crossOrigin='';document.head.appendChild(css);
+var js=document.createElement('script');js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';js.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';js.crossOrigin='';js.onload=init;js.onerror=function(){};document.head.appendChild(js);
+}catch(e){}
+}
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){io.disconnect();load();}});},{rootMargin:'200px'});
+io.observe(el);
+}else{load();}
+})();
+</script>
 <h2>अक्सर पूछे जाने वाले सवाल</h2>
 <h3>दिल्ली से प्राशर झील ट्रेक में कितना खर्च आता है?</h3>
 <p>दिल्ली से 2 दिन का प्राशर झील ट्रेक आमतौर पर प्रति व्यक्ति ₹4,500–₹7,500 में हो जाता है, जिसमें बस, लोकल ट्रांसपोर्ट, ठहरना और खाना शामिल है। मंडी से खुद से करें तो ₹2,000–₹3,500 में हो सकता है।</p>

@@ -90,6 +90,34 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p><b>March–June</b> for pleasant days and full streams; <b>September–November</b> for clear skies and autumn colour. <b>Winter</b> brings snow to Jalori Pass, which can close — Jibhi and Tirthan stay accessible and quiet. <b>Monsoon</b> makes rivers dramatic but roads slippery.</p>
 <h2>Altitude and practicalities</h2>
 <p>Easy altitudes throughout; only Jalori Pass (3,120 m) is high, and you cross it by road. Carry cash for homestays, and book riverside stays ahead in May–June weekends when Jibhi fills up.</p>
+<style>
+.rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:14px 0;z-index:0;background:#e8e2d0}
+.rtm-pin-wrap{background:none;border:none}
+.rtm-pin{display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rtm-list{margin:10px 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+.rtm-btn{display:block;text-align:center;background:var(--pine);color:#fff;font-weight:700;text-decoration:none;padding:16px;border-radius:14px;margin:22px 0;font-size:1.05rem}
+</style>
+<h2>Route &amp; Trail Map</h2>
+<p class="note">Main stops for the Jibhi–Tirthan trip, in route order. Tap a pin for the stop name.</p>
+<div id="rtm-map-jibhi" class="rtm-map" role="img" aria-label="Map of Jibhi and Tirthan Valley stops from Aut to Gushaini"></div>
+<ul class="rtm-list">
+<li>Aut — Start</li>
+<li>Banjar — Stop</li>
+<li>Jibhi — Stop</li>
+<li>Jalori Pass — Stop</li>
+<li>Gushaini (Tirthan Valley) — Finish</li>
+</ul>
+<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=31.74266,77.20844&amp;destination=31.63733,77.42758" target="_blank" rel="noopener">Open driving directions in Google Maps →</a>
+<script>
+(function(){
+var el=document.getElementById('rtm-map-jibhi');if(!el)return;
+var pts=[["Aut","Start",31.74266,77.20844,"#14342f"],["Banjar","Stop",31.63719,77.34510,"#1f5a4d"],["Jibhi","Stop",31.59228,77.35262,"#1f5a4d"],["Jalori Pass","Stop",31.53725,77.37176,"#1f5a4d"],["Gushaini (Tirthan Valley)","Finish",31.63733,77.42758,"#df7326"]];
+var trail=null;
+function init(){try{if(!window.L)return;var map=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);var bounds=[];pts.forEach(function(p){var icon=L.divIcon({className:'rtm-pin-wrap',html:'<span class="rtm-pin" style="background:'+p[4]+'"></span>',iconSize:[22,22],iconAnchor:[11,20],popupAnchor:[0,-18]});L.marker([p[2],p[3]],{icon:icon}).addTo(map).bindPopup('<b>'+p[0]+'</b><br>'+p[1]);bounds.push([p[2],p[3]]);});if(trail){trail.forEach(function(seg){L.polyline(seg,{color:'#df7326',weight:4,opacity:.9}).addTo(map);seg.forEach(function(c){bounds.push(c);});});}map.fitBounds(bounds,{padding:[30,30]});}catch(e){}}
+function load(){try{var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=init;document.body.appendChild(s);}catch(e){}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:'200px'});io.observe(el);}else{load();}
+})();
+</script>
 <h2>Frequently asked questions</h2>
 <h3>How much does a Jibhi Tirthan road trip cost per person?</h3>
 <p>Four people sharing a car on a 5-day Jibhi–Tirthan–Jalori Pass trip typically spend ₹8,000–₹14,000 per person including fuel, riverside stays and food.</p>
