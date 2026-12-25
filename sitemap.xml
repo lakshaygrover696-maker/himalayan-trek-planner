@@ -293,4 +293,36 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/permits.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/permits.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/permits.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/permits.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/hi/permits.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/permits.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/permits.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/permits.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/road-status.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/road-status.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/road-status.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/road-status.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/hi/road-status.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/road-status.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/road-status.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/road-status.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
