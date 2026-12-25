@@ -1,32 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://himalayantrekplanner.in/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://himalayantrekplanner.in/triund-trek-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/triund-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/triund-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/triund-trek-cost.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://himalayantrekplanner.in/hampta-pass-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/hampta-pass-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/hampta-pass-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/hampta-pass-cost.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://himalayantrekplanner.in/spiti-valley-budget.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/spiti-valley-budget.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/spiti-valley-budget.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/spiti-valley-budget.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://himalayantrekplanner.in/manali-leh-budget.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/manali-leh-budget.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/manali-leh-budget.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/manali-leh-budget.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://himalayantrekplanner.in/prashar-lake-trek-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/prashar-lake-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/prashar-lake-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/prashar-lake-trek-cost.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -37,6 +55,9 @@
   </url>
   <url>
     <loc>https://himalayantrekplanner.in/kheerganga-trek-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/kheerganga-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/kheerganga-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/kheerganga-trek-cost.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -92,6 +113,9 @@
   </url>
   <url>
     <loc>https://himalayantrekplanner.in/chandratal-lake-trip-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/chandratal-lake-trip-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/chandratal-lake-trip-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/chandratal-lake-trip-cost.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -107,6 +131,9 @@
   </url>
   <url>
     <loc>https://himalayantrekplanner.in/kedarkantha-trek-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/kedarkantha-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/kedarkantha-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/kedarkantha-trek-cost.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -127,6 +154,78 @@
   </url>
   <url>
     <loc>https://himalayantrekplanner.in/nag-tibba-trek-cost.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/hi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/hi/triund-trek-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/triund-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/triund-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/triund-trek-cost.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/hi/hampta-pass-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/hampta-pass-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/hampta-pass-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/hampta-pass-cost.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/hi/kheerganga-trek-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/kheerganga-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/kheerganga-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/kheerganga-trek-cost.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/hi/prashar-lake-trek-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/prashar-lake-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/prashar-lake-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/prashar-lake-trek-cost.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/hi/spiti-valley-budget.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/spiti-valley-budget.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/spiti-valley-budget.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/spiti-valley-budget.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/hi/manali-leh-budget.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/manali-leh-budget.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/manali-leh-budget.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/manali-leh-budget.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/hi/kedarkantha-trek-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/kedarkantha-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/kedarkantha-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/kedarkantha-trek-cost.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalayantrekplanner.in/hi/chandratal-lake-trip-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/chandratal-lake-trip-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/chandratal-lake-trip-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/chandratal-lake-trip-cost.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

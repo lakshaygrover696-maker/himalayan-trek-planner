@@ -4,6 +4,9 @@
  <meta name="google-site-verification" content="1lB9zr3ZvbrpmqHKZphRiTdu1vEfFZcB_m6Iz1L5DXo" />
  <meta name="description" content="Free Himachal & Ladakh trek and road trip planner. Calculate Triund, Hampta Pass, Spiti Valley and Manali–Leh trip costs in INR, check best months, gear checklists, bus fares and altitude safety.">
 <link rel="canonical" href="https://himalayantrekplanner.in/">
+<link rel="alternate" hreflang="en" href="https://himalayantrekplanner.in/">
+<link rel="alternate" hreflang="hi" href="https://himalayantrekplanner.in/hi/">
+<link rel="alternate" hreflang="x-default" href="https://himalayantrekplanner.in/">
 <meta property="og:title" content="Himachal & Ladakh Trek & Road Trip Planner">
 <meta property="og:description" content="Plan trek and road trip budgets for Triund, Hampta, Spiti and Manali–Leh. Costs, seasons, gear and safety in one free tool.">
 <meta property="og:type" content="website">
@@ -76,7 +79,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Himachal &amp; Ladakh Trek &amp; Road Trip Planner ">
 <meta property="og:description" content="Visual trek cards, budget splitter, best months, elevation bars, AMS alerts and WhatsApp cost sharing.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80">
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Shivaliks_Himalayas_Aerial_Dehaze_Himachal_Feb20_R16_02827.jpg/1280px-Shivaliks_Himalayas_Aerial_Dehaze_Himachal_Feb20_R16_02827.jpg">
 <meta name="theme-color" content="#14342f">
 <!-- Optional after publishing: <link rel="canonical" href="https://your-domain.example/himachal-ladakh-planner/"> -->
 <style>
@@ -359,7 +362,7 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 <body>
 
 <header class="hero">
-  <img class="hero-img" src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=80"
+  <img class="hero-img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Shivaliks_Himalayas_Aerial_Dehaze_Himachal_Feb20_R16_02827.jpg/1280px-Shivaliks_Himalayas_Aerial_Dehaze_Himachal_Feb20_R16_02827.jpg"
        alt="" aria-hidden="true" onerror="this.style.display='none'">
   <div class="hero-inner">
     <p class="eyebrow">Himachal &amp; Ladakh ·  Planning Tool</p>
@@ -369,7 +372,7 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
       share with your group on WhatsApp.</p>
     <nav class="hero-nav" aria-label="Page sections">
       <a href="#explore">Explore Trips</a><a href="#planner">Calculator</a>
-      <a href="#checklist">Gear Checklist</a><a href="#calendar">Season Calendar</a><a href="#faq">FAQ</a>
+      <a href="#checklist">Gear Checklist</a><a href="#calendar">Season Calendar</a><a href="#faq">FAQ</a><a href="/hi/">हिंदी</a>
     </nav>
   </div>
   <svg class="mountains" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -383,7 +386,7 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 <section class="card" id="explore" aria-label="Explore treks and road trips">
   <h2>Explore treks &amp; road trips</h2>
   <p class="sub">Swipe on mobile, tap any card to load it into the calculator.
-    Photos are illustrative Himalayan landscapes from Unsplash.</p>
+    Real photos of each place via Wikimedia Commons — photographers credited on the guide pages.</p>
   <div class="filters" role="group" aria-label="Filter trips">
     <button class="filter-btn" data-filter="all" aria-pressed="true" type="button">All trips</button>
     <button class="filter-btn" data-filter="short" aria-pressed="false" type="button">Short treks</button>
@@ -396,7 +399,7 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 <section class="grid grid-planner" id="planner" aria-label="Trek and road trip planner">
   <div class="card">
     <div class="calc-banner grad-high" id="calcBanner">
-      <img id="calcBannerImg" src="" alt="Illustrative Himalayan mountain landscape"
+      <img id="calcBannerImg" src="" alt="Selected trek or road trip"
            onerror="this.style.display='none'">
       <div class="calc-banner-text">
         <b id="calcBannerTitle">Hampta Pass Trek</b>
@@ -707,8 +710,7 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 </main>
 
 <footer>
-  <p>Photos: illustrative Himalayan landscapes via Unsplash (images.unsplash.com). If an image
-    fails to load, an alpine gradient is shown instead.</p>
+  <p>Photos: real photos of each trek and circuit via Wikimedia Commons (photographers credited on each guide page; hero photo: <a href="https://commons.wikimedia.org/wiki/File:Shivaliks_Himalayas_Aerial_Dehaze_Himachal_Feb20_R16_02827.jpg">Timothy A. Gonsalves</a>, CC BY-SA 4.0). Gear photos via Unsplash. If an image fails to load, an alpine gradient is shown instead.</p>
   <p><strong>Disclaimer:</strong> All costs are  planning estimates in INR and vary with season,
     operator, fuel prices and availability. Permit rules, road openings and fees change — verify
     with official Ladakh / Himachal sources and local operators before departure. Take medical
@@ -732,7 +734,8 @@ var SEASON_LABEL={spring:"Spring / Summer (Mar–Jun)",monsoon:"Monsoon (Jul–A
   autumn:"Autumn (Sep–Nov)",winter:"Winter Snow (Dec–Feb)"};
 var SEASON_MULT={spring:1,monsoon:0.9,autumn:1.1,winter:1.05};
 var STAY_MULT={budget:1,comfort:1.7,premium:2.7};
-function img(id,w){return "https://images.unsplash.com/photo-"+id+
+function img(id,w){if(id.indexOf("http")===0)return id;
+  return "https://images.unsplash.com/photo-"+id+
   "?auto=format&fit=crop&w="+(w||1200)+"&q=80"}
 function gradClass(alt){
   if(alt>=4500)return "grad-snow"; if(alt>=3500)return "grad-high";
@@ -751,81 +754,81 @@ var GATEWAYS={
   kafnu:{label:"Kafnu, Kinnaur",Delhi:560,Chandigarh:330,Shimla:210,Manali:330}
 };
 
-/* score 1 easy … 4 hard. img = verified Unsplash photo id (illustrative landscape) */
+/* score 1 easy … 4 hard. img = real photo URL via Wikimedia Commons (credited on guide pages) */
 var TREKS={
   triund:{name:"Triund Trek",type:"Short / Weekend",cat:"short",days:2,alt:2875,diff:"Easy–Moderate",score:2,dist:"≈9 km",
     gateway:"dharamshala",permit:200,diy:1300,pkg:3500,best:"Mar–Jun, Sep–Dec",
-    img:"1506905925346-21bda4d32df4",highlights:"Dhauladhar views, sunset ridge camp",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Triund_Hill_Top.jpg/1280px-Triund_Hill_Top.jpg",highlights:"Dhauladhar views, sunset ridge camp",
     note:"The classic Dhauladhar balcony trek. Camp only in permitted zones and carry all waste back."},
   prashar:{name:"Prashar Lake Trek",type:"Short / Weekend",cat:"short",days:2,alt:2730,diff:"Easy",score:1,dist:"≈8 km",
     gateway:"mandi",permit:200,diy:1200,pkg:4500,best:"Year-round, snow in winter",
-    img:"1501785888041-af3ef285b470",highlights:"Pagoda temple, floating-island lake",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Prashar_Lake%2CMandi_%2CHimachal_Pardesh.jpg/1280px-Prashar_Lake%2CMandi_%2CHimachal_Pardesh.jpg",highlights:"Pagoda temple, floating-island lake",
     note:"A pagoda temple beside a floating-island lake. Magical under winter snow."},
   bijli:{name:"Bijli Mahadev Trek",type:"Short / Weekend",cat:"short",days:1,alt:2460,diff:"Easy",score:1,dist:"≈6 km",
     gateway:"kullu",permit:100,diy:1100,pkg:2500,best:"Mar–Jun, Sep–Nov",
-    img:"1470071459604-3b5ec3a7fe05",highlights:"Shiva temple summit above Kullu",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bijli_Mahadev.jpg/1280px-Bijli_Mahadev.jpg",highlights:"Shiva temple summit above Kullu",
     note:"Short, steep climb above Kullu — avoid the summit in thunderstorms."},
   kheerganga:{name:"Kheerganga Trek",type:"Short / Weekend",cat:"short",days:2,alt:2960,diff:"Moderate",score:2,dist:"≈24 km return",
     gateway:"kasol",permit:200,diy:1400,pkg:4500,best:"Mar–Jun, Sep–Nov",
-    img:"1441974231531-c6227db76b6e",highlights:"Parvati Valley forest, hot springs",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Khirganga_vally.jpg/1280px-Khirganga_vally.jpg",highlights:"Parvati Valley forest, hot springs",
     note:"Forest trail to natural hot springs. Camping rules at the top change — check locally."},
   kareri:{name:"Kareri Lake Trek",type:"Short / Weekend",cat:"short",days:3,alt:2934,diff:"Moderate",score:2,dist:"≈26 km return",
     gateway:"dharamshala",permit:200,diy:1300,pkg:6500,best:"Apr–Jun, Sep–Nov",
-    img:"1493246507139-91e8fad9978e",highlights:"Glacial lake below Minkiani Pass",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Kareri_Lake_2.jpg/1280px-Kareri_Lake_2.jpg",highlights:"Glacial lake below Minkiani Pass",
     note:"A glacial lake below Minkiani Pass, quieter than Triund and ideal as a first multi-day trek."},
   hatu:{name:"Hatu Peak",type:"Short / Weekend",cat:"short",days:1,alt:3400,diff:"Easy–Moderate",score:2,dist:"≈7 km / drive + hike",
     gateway:"narkanda",permit:100,diy:1200,pkg:3000,best:"Mar–Jun, Sep–Dec",
-    img:"1454496522488-7a8e488e8606",highlights:"Temple summit, Himalayan panorama",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Punit-sharma-hatu-2834537.jpg/1280px-Punit-sharma-hatu-2834537.jpg",highlights:"Temple summit, Himalayan panorama",
     note:"Drive most of the way from Narkanda, then walk to a temple summit."},
   churdhar:{name:"Churdhar Peak Trek",type:"Short / Weekend",cat:"short",days:3,alt:3647,diff:"Moderate–Hard",score:3,dist:"≈36 km return",
     gateway:"chaupal",permit:200,diy:1300,pkg:6500,best:"Apr–Jun, Sep–Nov",
-    img:"1464822759023-fed622ff2c3b",highlights:"Shirgul Maharaj temple summit",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Churdhar_IMG_20181024_094759.jpg/1280px-Churdhar_IMG_20181024_094759.jpg",highlights:"Shirgul Maharaj temple summit",
     note:"Highest peak of the outer Himalayas in Sirmaur. Long forest climb — start early."},
   hampta:{name:"Hampta Pass Trek",type:"Big / Multi-Day",cat:"big",days:5,alt:4270,diff:"Moderate–Hard",score:3,dist:"≈26 km",
     gateway:"manali",permit:500,diy:1700,pkg:14500,best:"Jun, Sep–early Oct",
-    img:"1551632811-561732d1e306",highlights:"Kullu-to-Lahaul crossover, Chandratal",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Hampta_Pass_Himachal_Pradesh_India.jpg/1280px-Hampta_Pass_Himachal_Pradesh_India.jpg",highlights:"Kullu-to-Lahaul crossover, Chandratal",
     note:"Dramatic crossover from green Kullu to stark Lahaul. River crossings demand a guide."},
   bhrigu:{name:"Bhrigu Lake Trek",type:"Big / Multi-Day",cat:"big",days:4,alt:4300,diff:"Moderate",score:2,dist:"≈25 km",
     gateway:"manali",permit:500,diy:1600,pkg:12500,best:"Jun, Sep–Oct",
-    img:"1483728642387-6c3bdd6c93e5",highlights:"Alpine meadows, sacred high lake",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Bhrigu_Lake_by_Ahmad_Faiz_Mustafa_%283%29.jpg/1280px-Bhrigu_Lake_by_Ahmad_Faiz_Mustafa_%283%29.jpg",highlights:"Alpine meadows, sacred high lake",
     note:"High alpine meadows above Manali. Big altitude gain — acclimatise."},
   sar:{name:"Sar Pass Trek",type:"Big / Multi-Day",cat:"big",days:5,alt:4200,diff:"Moderate",score:2,dist:"≈48 km",
     gateway:"kasol",permit:500,diy:1600,pkg:13500,best:"May–Jun, Sep–Oct",
-    img:"1447752875215-b2761acb3c5d",highlights:"Forests, meadows, snow pass",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Balu%2C_Biskeri_Thaj_Camp_on_Sar_Pass_Trek.jpg/1280px-Balu%2C_Biskeri_Thaj_Camp_on_Sar_Pass_Trek.jpg",highlights:"Forests, meadows, snow pass",
     note:"Parvati Valley's beloved snow-pass trek with a famous snow slide in season."},
   beas:{name:"Beas Kund Trek",type:"Big / Multi-Day",cat:"big",days:4,alt:3700,diff:"Moderate",score:2,dist:"≈16 km",
     gateway:"manali",permit:500,diy:1600,pkg:11500,best:"May–Jun, Sep–Oct",
-    img:"1504893524553-b855bce32c67",highlights:"Glacial source of the Beas",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Morning_beas_kund_trek.jpg/1280px-Morning_beas_kund_trek.jpg",highlights:"Glacial source of the Beas",
     note:"Short distance, serious altitude — perfect first high trek."},
   pinbhaba:{name:"Pin Bhaba Pass Trek",type:"Big / Multi-Day",cat:"big",days:6,alt:4865,diff:"Hard",score:4,dist:"≈51 km",
     gateway:"kafnu",permit:800,diy:1800,pkg:22000,best:"Jun, Sep",
-    img:"1519681393784-d120267933ba",highlights:"Bhaba Valley to Pin Valley crossover",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/View_north_from_Bhaba_Pass%2C_Himachal_Pradesh%2C_India_02.jpg/1280px-View_north_from_Bhaba_Pass%2C_Himachal_Pradesh%2C_India_02.jpg",highlights:"Bhaba Valley to Pin Valley crossover",
     note:"Expedition-grade crossover to Spiti. Experienced team only."},
   chandrakhani:{name:"Chandrakhani Pass Trek",type:"Big / Multi-Day",cat:"big",days:3,alt:3660,diff:"Moderate",score:2,dist:"≈22 km",
     gateway:"naggar",permit:300,diy:1500,pkg:8500,best:"Apr–Jun, Sep–Nov",
-    img:"1469474968028-56623f02e42e",highlights:"Old Kullu–Malana trade route",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Chandrakhani_pass_1%2C_himachal_pradesh.jpg/1280px-Chandrakhani_pass_1%2C_himachal_pradesh.jpg",highlights:"Old Kullu–Malana trade route",
     note:"Meadows and Pir Panjal views on the old trade route. A gentle first pass trek."}
 };
 
 var CIRCUITS={
   spiti:{name:"Spiti Valley Circuit",cat:"road",distance:920,alt:4590,high:"Kunzum Pass (4,590 m)",
     ideal:8,diff:"Moderate–Hard",score:3,permitPP:500,vehiclePermit:400,busFarePP:3400,
-    stayFoodPP:1600,best:"Jun–Sep full circuit",fromPP:21000,img:"1626621341517-bbf3d9990a23",
+    stayFoodPP:1600,best:"Jun–Sep full circuit",fromPP:21000,img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Key_Monastery_-_Spiti_-Himachal_Pradesh_MG_6796.jpg/1280px-Key_Monastery_-_Spiti_-Himachal_Pradesh_MG_6796.jpg",
     stops:["Shimla","Sarahan / Sangla","Kalpa","Nako / Tabo","Kaza","Key, Hikkim & Langza","Chandratal via Kunzum Pass","Manali"],
     note:"Shimla–Kinnaur–Kaza–Manali loop. Full circuit needs Kunzum Pass open; homestays give best value."},
   leh:{name:"Manali – Leh Highway",cat:"road",distance:1150,alt:5359,high:"Khardung La (5,359 m)",
     ideal:8,diff:"Hard (altitude)",score:4,permitPP:700,vehiclePermit:500,busFarePP:4200,
-    stayFoodPP:1900,best:"Jun–Sep",fromPP:26000,img:"1573398643956-2b9e6ade3456",
+    stayFoodPP:1900,best:"Jun–Sep",fromPP:26000,img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Baralacha_La_towards_Leh_Jul19_D72_10848.jpg/1280px-Baralacha_La_towards_Leh_Jul19_D72_10848.jpg",
     stops:["Manali","Jispa / Sarchu","Leh — acclimatise","Leh monasteries","Nubra / Hunder via Khardung La","Pangong Tso","Leh","Return to Manali / fly out"],
     note:"Includes Nubra and Pangong. Keep an acclimatisation day in Leh and carry cash beyond it."},
   kinnaur:{name:"Shimla – Kinnaur – Chitkul",cat:"road",distance:700,alt:3450,high:"Chitkul (3,450 m)",
     ideal:6,diff:"Moderate",score:2,permitPP:400,vehiclePermit:300,busFarePP:2600,
-    stayFoodPP:1500,best:"Apr–Jun, Sep–Nov",fromPP:15000,img:"1458668383970-8ddd3927deed",
+    stayFoodPP:1500,best:"Apr–Jun, Sep–Nov",fromPP:15000,img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Chitkul_the_last_village_of_India.jpg/1280px-Chitkul_the_last_village_of_India.jpg",
     stops:["Shimla","Sarahan","Sangla","Chitkul","Kalpa","Return to Shimla"],
     note:"Sangla Valley, Kalpa's Kinnaur Kailash views and India's last village on the old Tibet road."},
   jibhi:{name:"Jibhi – Tirthan – Jalori Pass",cat:"road",distance:380,alt:3120,high:"Jalori Pass (3,120 m)",
     ideal:5,diff:"Easy–Moderate",score:1,permitPP:250,vehiclePermit:200,busFarePP:1600,
-    stayFoodPP:1450,best:"Mar–Jun, Sep–Nov",fromPP:10000,img:"1433086966358-54859d0ed716",
+    stayFoodPP:1450,best:"Mar–Jun, Sep–Nov",fromPP:10000,img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/TirthanRiver.jpg/1280px-TirthanRiver.jpg",
     stops:["Aut / Banjar","Jibhi","Jalori Pass & Serolsar Lake","Tirthan Valley / GHNP trail","Return"],
     note:"Riverside homestays, GHNP trails and the Jalori–Serolsar Lake walk. The gentle escape."}
 };
@@ -852,7 +855,7 @@ function cardHTML(key,item,isRoad){
   return "<button class='trip-card' type='button' data-mode='"+(isRoad?"road":"trek")+
     "' data-key='"+key+"' data-cat='"+item.cat+"' aria-label='Plan "+item.name+"'>"+
     "<span class='card-banner "+gradClass(item.alt)+"'>"+
-    "<img src='"+img(item.img,800)+"' alt='Illustrative Himalayan landscape for "+item.name+
+    "<img src='"+img(item.img,800)+"' alt='"+item.name+
     "' loading='lazy' decoding='async' onerror=\"this.style.display='none'\">"+
     "<span class='card-tag'>"+(isRoad?"Road trip":item.type)+"</span>"+
     "<span class='card-title'>"+item.name+"</span></span>"+
