@@ -52,6 +52,61 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 </style>
 <link rel="icon" type="image/svg+xml" href="../logo.svg">
 <link rel="apple-touch-icon" href="../logo.svg">
+
+<style id="htp-interior-polish">
+/* Interior polish v25 — professional section treatment */
+body{line-height:1.65}
+.wrap p,.wrap li{line-height:1.65}
+.wrap h2{position:relative;font-size:1.38rem;line-height:1.3;letter-spacing:-.01em;color:var(--pine);margin:2em 0 .65em;padding-left:16px}
+.wrap h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:99px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.wrap h2::after{content:"";display:block;height:1px;margin-top:.45em;margin-left:-16px;background:linear-gradient(90deg,var(--line),transparent)}
+.wrap h3{font-size:1.08rem;line-height:1.35;color:var(--pine2,#1f5a4d);margin:1.35em 0 .4em}
+.wrap a{color:var(--pine2,#1f5a4d);text-decoration-color:rgba(223,115,38,.55);text-underline-offset:3px}
+.wrap a:hover{color:var(--accent2,#b4531a)}
+.wrap ul,.wrap ol{padding-left:1.35em}
+.wrap li::marker{color:var(--accent);font-weight:800}
+.wrap li{margin:.32em 0}
+.wrap blockquote{margin:18px 0;padding:14px 18px;border-left:5px solid var(--accent);background:linear-gradient(120deg,#fff8ea,var(--card,#fffdf6));border-radius:0 14px 14px 0;box-shadow:0 4px 14px rgba(20,52,47,.07);font-style:italic;color:var(--pine)}
+/* Tables */
+.wrap table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:separate;border-spacing:0;margin:16px 0 20px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(20,52,47,.08);font-size:.95rem}
+.wrap table thead,.wrap table tbody{display:table;width:100%;border-collapse:separate;border-spacing:0}
+.wrap th{background:linear-gradient(135deg,var(--pine),var(--pine2,#1f5a4d));color:#fffdf6;text-align:left;padding:11px 13px;font-size:.86rem;letter-spacing:.02em;white-space:nowrap}
+.wrap td{padding:10px 13px;border-top:1px solid #eee3c8;vertical-align:top}
+.wrap tr:nth-child(even) td{background:#fbf6e9}
+.wrap tr:last-child td{font-weight:600}
+.wrap td b,.wrap td strong{color:var(--pine)}
+.wrap .itin-table td:first-child{font-weight:800;color:var(--pine);white-space:nowrap;background:#f3ead2!important;min-width:118px}
+.wrap .itin-table tr:last-child td{font-weight:400}
+.wrap .itin-table tr:last-child td:first-child{font-weight:800}
+/* Facts tiles / cards */
+.facts{gap:12px!important}
+.facts div{background:linear-gradient(150deg,#fff,#fbf3df)!important;border:1px solid var(--line)!important;border-top:4px solid var(--accent)!important;border-radius:14px!important;padding:13px 14px!important;box-shadow:0 5px 14px rgba(20,52,47,.07)}
+.facts b{font-size:1.12rem!important;letter-spacing:-.01em}
+.facts span{text-transform:uppercase;letter-spacing:.05em;font-size:.72rem!important;font-weight:700}
+.card,.panel{box-shadow:0 8px 22px rgba(20,52,47,.10)!important;border:1px solid var(--line)!important}
+.cta,.btn,.rtm-btn{box-shadow:0 8px 20px rgba(180,83,26,.28);transition:transform .15s ease,box-shadow .15s ease}
+.cta:hover,.btn:hover,.rtm-btn:hover{transform:translateY(-1px)}
+/* FAQ */
+.wrap details{background:var(--card,#fffdf6);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:10px 0;box-shadow:0 4px 12px rgba(20,52,47,.06)}
+.wrap summary{cursor:pointer;font-weight:800;color:var(--pine);padding:12px 0;list-style:none}
+.wrap summary::-webkit-details-marker{display:none}
+.wrap summary::after{content:"+";float:right;color:var(--accent);font-size:1.2rem;line-height:1}
+.wrap details[open] summary::after{content:"–"}
+/* Callouts */
+.htp-callout{position:relative;margin:18px 0!important;padding:15px 17px 15px 20px!important;border-radius:14px!important;border:1px solid var(--line);border-left:6px solid var(--accent);background:linear-gradient(120deg,#fff6e3,#fffdf6);box-shadow:0 6px 16px rgba(20,52,47,.08);color:var(--ink)!important;font-size:.97rem!important}
+.htp-callout::before{display:inline-block;margin:0 8px 6px 0;padding:2px 10px;border-radius:99px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
+.htp-rec{border-left-color:var(--pine2,#1f5a4d);background:linear-gradient(120deg,#e7f2ec,#fffdf6)}
+.htp-rec::before{content:"★ Recommended";background:var(--pine)}
+.htp-rec-hi::before{content:"★ सिफारिश"}
+.htp-note-c::before{content:"Note"}
+.htp-note-hi::before{content:"नोट"}
+.htp-warn{border-left-color:#c2410c;background:linear-gradient(120deg,#fdeadd,#fff8f2);border-color:#f0c4a8}
+.htp-warn::before{content:"⚠ Important";background:#c2410c}
+.htp-warn-hi::before{content:"⚠ महत्वपूर्ण"}
+p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
+@media(max-width:560px){.wrap h2{font-size:1.24rem}.wrap td,.wrap th{padding:9px 10px}.wrap .itin-table td:first-child{white-space:normal;min-width:92px}}
+@media(prefers-reduced-motion:reduce){.cta,.btn,.rtm-btn{transition:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -79,23 +134,9 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <tr><td>ऑक्सीजन, दवाइयाँ, अन्य बफ़र</td><td>₹2,000–₹4,000</td></tr>
 <tr><td><b>कुल प्रति व्यक्ति</b></td><td><b>₹22,000–₹38,000</b></td></tr>
 </table>
-<p class="note">पूरी ट्रिप के लिए ड्राइवर के साथ टैक्सी किराए पर लेने से ग्रुप के कुल खर्च में आमतौर पर ₹45,000–₹65,000 और जुड़ जाते हैं। मौसम में चलने वाली मनाली–लेह बस (करीब ₹1,500–₹2,500) लेह पहुँचने का बजट विकल्प है, फिर नुब्रा और पैंगोंग के लिए स्थानीय टैक्सियाँ लेनी पड़ती हैं।</p>
+<p class="note htp-callout htp-note-c htp-note-hi">पूरी ट्रिप के लिए ड्राइवर के साथ टैक्सी किराए पर लेने से ग्रुप के कुल खर्च में आमतौर पर ₹45,000–₹65,000 और जुड़ जाते हैं। मौसम में चलने वाली मनाली–लेह बस (करीब ₹1,500–₹2,500) लेह पहुँचने का बजट विकल्प है, फिर नुब्रा और पैंगोंग के लिए स्थानीय टैक्सियाँ लेनी पड़ती हैं।</p>
 <h2>8 दिन के यात्रा कार्यक्रम की रूपरेखा</h2>
-<h3>दिन 1 — मनाली → जिस्पा</h3>
-<p>पहला दिन छोटा रखें: अटल टनल होते हुए जिस्पा (3,200 मी) तक। पहले कम ऊँचाई पर सोना जानबूझकर रखा गया है — यही ऊँचाई की आदत का बीमा है।</p>
-<h3>दिन 2 — जिस्पा → लेह</h3>
-<p>बारालाचा ला, लाचुंग ला और तांगलांग ला पार करने वाला लंबा और शानदार दिन। भोर में निकलें; 10–12 घंटे लगने का अंदाज़ा रखें।</p>
-<h3>दिन 3 — लेह में ऊँचाई की आदत</h3>
-<p>आराम करें, खूब पानी पिएँ, सिर्फ़ छोटी सैर करें। परमिट का काम निपटा लें। यह दिन बिल्कुल न छोड़ें — ऊँचाई की ज़्यादातर परेशानी जल्दबाज़ी से ही शुरू होती है।</p>
-<h3>दिन 4–5 — लेह → नुब्रा वैली</h3>
-<p>खारदुंग ला पार करके डिस्किट और हुंडर के रेत के टीलों तक। रात नुब्रा (करीब 3,100 मी) में बिताएँ।</p>
-<h3>दिन 6 — नुब्रा → पैंगोंग झील</h3>
-<p>श्योक नदी के किनारे वाली सड़क से पैंगोंग (4,225 मी) तक। रात झील के पास बिताएँ — जुलाई में भी ठंड होती है।</p>
-<h3>दिन 7 — पैंगोंग → लेह</h3>
-<p>चांग ला (5,360 मी) होते हुए वापसी। शाम लेह में।</p>
-<h3>दिन 8 — लेह → दिल्ली / आगे की यात्रा</h3>
-<p>फ़्लाइट से निकलें, या गाड़ी से वापसी शुरू करें। कई यात्री दो दिन बचाने के लिए एक तरफ़ फ़्लाइट लेते हैं।</p>
-<h2>सबसे अच्छा समय और सड़क की स्थिति</h2>
+<table class="itin-table"><thead><tr><th>दिन</th><th>योजना</th></tr></thead><tbody><tr><td>दिन 1 — मनाली → जिस्पा</td><td>पहला दिन छोटा रखें: अटल टनल होते हुए जिस्पा (3,200 मी) तक। पहले कम ऊँचाई पर सोना जानबूझकर रखा गया है — यही ऊँचाई की आदत का बीमा है।</td></tr><tr><td>दिन 2 — जिस्पा → लेह</td><td>बारालाचा ला, लाचुंग ला और तांगलांग ला पार करने वाला लंबा और शानदार दिन। भोर में निकलें; 10–12 घंटे लगने का अंदाज़ा रखें।</td></tr><tr><td>दिन 3 — लेह में ऊँचाई की आदत</td><td>आराम करें, खूब पानी पिएँ, सिर्फ़ छोटी सैर करें। परमिट का काम निपटा लें। यह दिन बिल्कुल न छोड़ें — ऊँचाई की ज़्यादातर परेशानी जल्दबाज़ी से ही शुरू होती है।</td></tr><tr><td>दिन 4–5 — लेह → नुब्रा वैली</td><td>खारदुंग ला पार करके डिस्किट और हुंडर के रेत के टीलों तक। रात नुब्रा (करीब 3,100 मी) में बिताएँ।</td></tr><tr><td>दिन 6 — नुब्रा → पैंगोंग झील</td><td>श्योक नदी के किनारे वाली सड़क से पैंगोंग (4,225 मी) तक। रात झील के पास बिताएँ — जुलाई में भी ठंड होती है।</td></tr><tr><td>दिन 7 — पैंगोंग → लेह</td><td>चांग ला (5,360 मी) होते हुए वापसी। शाम लेह में।</td></tr><tr><td>दिन 8 — लेह → दिल्ली / आगे की यात्रा</td><td>फ़्लाइट से निकलें, या गाड़ी से वापसी शुरू करें। कई यात्री दो दिन बचाने के लिए एक तरफ़ फ़्लाइट लेते हैं।</td></tr></tbody></table><h2>सबसे अच्छा समय और सड़क की स्थिति</h2>
 <p>हाईवे आमतौर पर <b>मई के अंत या जून</b> में खुलता है और <b>अक्टूबर के अंत या नवंबर</b> तक बंद हो जाता है। सर्दियों में यह दारचा से आगे आधिकारिक रूप से बंद रहता है। जून और सितंबर में खुले दर्रों और कम भीड़ का सबसे अच्छा संतुलन मिलता है। निकलने से पहले हमेशा ज़िले के ताज़ा आदेश और सड़क की स्थिति जाँच लें — एक ही बर्फ़बारी से हालात बदल जाते हैं।</p>
 <h2>परमिट</h2>
 <p>भारतीय नागरिकों को नुब्रा, पैंगोंग और अन्य संरक्षित इलाकों के लिए <b>इनर लाइन परमिट</b> चाहिए, साथ में पर्यावरण और वन्यजीव संरक्षण शुल्क भी लगता है। ऑनलाइन या लेह के किसी एजेंट के ज़रिए आवेदन करें; छपी हुई प्रतियाँ और फ़ोटो पहचान-पत्र साथ रखें। निकलने से पहले मौजूदा शुल्क और नियम जाँच लें, क्योंकि इनमें समय-समय पर बदलाव होता है।</p>
@@ -180,7 +221,7 @@ io.observe(el);
 <a href="hampta-pass-cost.html">हामटा पास खर्च</a>
 <a href="spiti-valley-budget.html">स्पीति वैली बजट</a>
 <a href="./">पूरा ट्रिप प्लानर</a>
-<p class="note">खर्च योजना के अनुमान हैं, लाइव रेट नहीं। यात्रा से पहले सड़क की स्थिति, परमिट और शुल्क स्थानीय स्तर पर पक्के कर लें।</p>
+<p class="note htp-callout htp-note-c htp-note-hi">खर्च योजना के अनुमान हैं, लाइव रेट नहीं। यात्रा से पहले सड़क की स्थिति, परमिट और शुल्क स्थानीय स्तर पर पक्के कर लें।</p>
 <a href="../manali-leh-budget.html">English version</a>
 <p><a href="about.html">हमारे बारे में</a> · <a href="contact.html">संपर्क करें</a> · <a href="find-your-trek.html">अपना ट्रेक खोजें</a> · <a href="true-cost.html">ऑपरेटर असली खर्च</a> · <a href="permits.html">परमिट</a> · <a href="road-status.html">सड़क स्थिति</a> · <a href="fitness-prep.html">फिटनेस तैयारी</a> · <a href="gear-rent-vs-buy.html">गियर किराया या खरीद</a> · <a href="mailto:himalayantrekplanner@gmail.com">himalayantrekplanner@gmail.com</a> · <a href="https://www.instagram.com/umesh_thakur_._/" target="_blank" rel="noopener">Instagram @umesh_thakur_._</a></p>
 </footer>

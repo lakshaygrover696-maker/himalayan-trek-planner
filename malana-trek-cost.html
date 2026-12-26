@@ -52,6 +52,61 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 </style>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="logo.svg">
+
+<style id="htp-interior-polish">
+/* Interior polish v25 — professional section treatment */
+body{line-height:1.65}
+.wrap p,.wrap li{line-height:1.65}
+.wrap h2{position:relative;font-size:1.38rem;line-height:1.3;letter-spacing:-.01em;color:var(--pine);margin:2em 0 .65em;padding-left:16px}
+.wrap h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:99px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.wrap h2::after{content:"";display:block;height:1px;margin-top:.45em;margin-left:-16px;background:linear-gradient(90deg,var(--line),transparent)}
+.wrap h3{font-size:1.08rem;line-height:1.35;color:var(--pine2,#1f5a4d);margin:1.35em 0 .4em}
+.wrap a{color:var(--pine2,#1f5a4d);text-decoration-color:rgba(223,115,38,.55);text-underline-offset:3px}
+.wrap a:hover{color:var(--accent2,#b4531a)}
+.wrap ul,.wrap ol{padding-left:1.35em}
+.wrap li::marker{color:var(--accent);font-weight:800}
+.wrap li{margin:.32em 0}
+.wrap blockquote{margin:18px 0;padding:14px 18px;border-left:5px solid var(--accent);background:linear-gradient(120deg,#fff8ea,var(--card,#fffdf6));border-radius:0 14px 14px 0;box-shadow:0 4px 14px rgba(20,52,47,.07);font-style:italic;color:var(--pine)}
+/* Tables */
+.wrap table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:separate;border-spacing:0;margin:16px 0 20px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(20,52,47,.08);font-size:.95rem}
+.wrap table thead,.wrap table tbody{display:table;width:100%;border-collapse:separate;border-spacing:0}
+.wrap th{background:linear-gradient(135deg,var(--pine),var(--pine2,#1f5a4d));color:#fffdf6;text-align:left;padding:11px 13px;font-size:.86rem;letter-spacing:.02em;white-space:nowrap}
+.wrap td{padding:10px 13px;border-top:1px solid #eee3c8;vertical-align:top}
+.wrap tr:nth-child(even) td{background:#fbf6e9}
+.wrap tr:last-child td{font-weight:600}
+.wrap td b,.wrap td strong{color:var(--pine)}
+.wrap .itin-table td:first-child{font-weight:800;color:var(--pine);white-space:nowrap;background:#f3ead2!important;min-width:118px}
+.wrap .itin-table tr:last-child td{font-weight:400}
+.wrap .itin-table tr:last-child td:first-child{font-weight:800}
+/* Facts tiles / cards */
+.facts{gap:12px!important}
+.facts div{background:linear-gradient(150deg,#fff,#fbf3df)!important;border:1px solid var(--line)!important;border-top:4px solid var(--accent)!important;border-radius:14px!important;padding:13px 14px!important;box-shadow:0 5px 14px rgba(20,52,47,.07)}
+.facts b{font-size:1.12rem!important;letter-spacing:-.01em}
+.facts span{text-transform:uppercase;letter-spacing:.05em;font-size:.72rem!important;font-weight:700}
+.card,.panel{box-shadow:0 8px 22px rgba(20,52,47,.10)!important;border:1px solid var(--line)!important}
+.cta,.btn,.rtm-btn{box-shadow:0 8px 20px rgba(180,83,26,.28);transition:transform .15s ease,box-shadow .15s ease}
+.cta:hover,.btn:hover,.rtm-btn:hover{transform:translateY(-1px)}
+/* FAQ */
+.wrap details{background:var(--card,#fffdf6);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:10px 0;box-shadow:0 4px 12px rgba(20,52,47,.06)}
+.wrap summary{cursor:pointer;font-weight:800;color:var(--pine);padding:12px 0;list-style:none}
+.wrap summary::-webkit-details-marker{display:none}
+.wrap summary::after{content:"+";float:right;color:var(--accent);font-size:1.2rem;line-height:1}
+.wrap details[open] summary::after{content:"–"}
+/* Callouts */
+.htp-callout{position:relative;margin:18px 0!important;padding:15px 17px 15px 20px!important;border-radius:14px!important;border:1px solid var(--line);border-left:6px solid var(--accent);background:linear-gradient(120deg,#fff6e3,#fffdf6);box-shadow:0 6px 16px rgba(20,52,47,.08);color:var(--ink)!important;font-size:.97rem!important}
+.htp-callout::before{display:inline-block;margin:0 8px 6px 0;padding:2px 10px;border-radius:99px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
+.htp-rec{border-left-color:var(--pine2,#1f5a4d);background:linear-gradient(120deg,#e7f2ec,#fffdf6)}
+.htp-rec::before{content:"★ Recommended";background:var(--pine)}
+.htp-rec-hi::before{content:"★ सिफारिश"}
+.htp-note-c::before{content:"Note"}
+.htp-note-hi::before{content:"नोट"}
+.htp-warn{border-left-color:#c2410c;background:linear-gradient(120deg,#fdeadd,#fff8f2);border-color:#f0c4a8}
+.htp-warn::before{content:"⚠ Important";background:#c2410c}
+.htp-warn-hi::before{content:"⚠ महत्वपूर्ण"}
+p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
+@media(max-width:560px){.wrap h2{font-size:1.24rem}.wrap td,.wrap th{padding:9px 10px}.wrap .itin-table td:first-child{white-space:normal;min-width:92px}}
+@media(prefers-reduced-motion:reduce){.cta,.btn,.rtm-btn{transition:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -80,18 +135,12 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <tr><td>Buffer</td><td>₹500–₹900</td></tr>
 <tr><td><b>Total per person from Delhi</b></td><td><b>₹4,500–₹7,500</b></td></tr>
 </table>
-<p class="note">Already in Kasol? The day trip to Malana and back costs roughly ₹1,000–₹2,000 per person. Carry cash — there is no ATM in Malana.</p>
+<p class="note htp-callout htp-note-c">Already in Kasol? The day trip to Malana and back costs roughly ₹1,000–₹2,000 per person. Carry cash — there is no ATM in Malana.</p>
 <h2>Weekend itinerary from Delhi</h2>
-<h3>Day 1 — Delhi → Kasol</h3>
-<p>Take the overnight bus from Delhi to Kasol and settle in on arrival.</p>
-<h3>Day 2 — Kasol → Jari → Malana → Kasol</h3>
-<p>Taxi from Kasol via Jari to the Malana hydro project roadhead near the dam. From there the trail first descends to the Malana river, then climbs steep stone steps up to the village — about 4 km each way, 1.5–2 hours up. Explore respectfully, then trek back down and return to Kasol the same day.</p>
-<h3>Day 3 — Kasol → Delhi</h3>
-<p>A slow morning in Kasol, then the bus back to Delhi.</p>
-<h2>Best time to go</h2>
+<table class="itin-table"><thead><tr><th>Day</th><th>Plan</th></tr></thead><tbody><tr><td>Day 1 — Delhi → Kasol</td><td>Take the overnight bus from Delhi to Kasol and settle in on arrival.</td></tr><tr><td>Day 2 — Kasol → Jari → Malana → Kasol</td><td>Taxi from Kasol via Jari to the Malana hydro project roadhead near the dam. From there the trail first descends to the Malana river, then climbs steep stone steps up to the village — about 4 km each way, 1.5–2 hours up. Explore respectfully, then trek back down and return to Kasol the same day.</td></tr><tr><td>Day 3 — Kasol → Delhi</td><td>A slow morning in Kasol, then the bus back to Delhi.</td></tr></tbody></table><h2>Best time to go</h2>
 <p><b>March–June</b> and <b>September–November</b> are best, with dry trails and clear views. In the <b>monsoon</b> the stone steps get slippery and the river runs high. <b>December–February</b> brings snow and very cold conditions in the village.</p>
 <h2>Difficulty and village rules</h2>
-<p>The walk is short but steep: the stone-step climb from the river is the hard part, so take it slowly. More important are the village rules. Do not touch houses, the temple or local people — breaking the no-touch rule can mean a cash fine. Overnight stays by tourists have been banned since 2017, so Malana is a day visit only. Ask before photographing people, and respect village council customs at all times.</p>
+<p class="htp-callout htp-warn">The walk is short but steep: the stone-step climb from the river is the hard part, so take it slowly. More important are the village rules. Do not touch houses, the temple or local people — breaking the no-touch rule can mean a cash fine. Overnight stays by tourists have been banned since 2017, so Malana is a day visit only. Ask before photographing people, and respect village council customs at all times.</p>
 <h2>How to reach</h2>
 <p>Overnight buses run Delhi → Kasol. From Kasol, hire a taxi via Jari — about 23 km — to the Malana hydro project roadhead near the dam. The last ~4 km to the village is on foot.</p>
 <h2 id="trail-map">Route &amp; Trail Map</h2>
@@ -161,7 +210,7 @@ io.observe(el);
 <a href="chandrakhani-pass-trek-cost.html">Chandrakhani Pass trek cost</a>
 <a href="jibhi-tirthan-budget.html">Jibhi–Tirthan budget</a>
 <a href="./">Full trip planner</a>
-<p class="note">Costs are planning estimates, not live rates. Confirm camps, permits and road status locally before you travel.</p>
+<p class="note htp-callout htp-note-c">Costs are planning estimates, not live rates. Confirm camps, permits and road status locally before you travel.</p>
 <p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="find-your-trek.html">Find Your Trek</a> · <a href="true-cost.html">Operator true cost</a> · <a href="permits.html">Permits</a> · <a href="road-status.html">Road status</a> · <a href="fitness-prep.html">Fitness prep</a> · <a href="gear-rent-vs-buy.html">Gear rent vs buy</a> · <a href="mailto:himalayantrekplanner@gmail.com">himalayantrekplanner@gmail.com</a> · <a href="https://www.instagram.com/umesh_thakur_._/" target="_blank" rel="noopener">Instagram @umesh_thakur_._</a></p>
 </footer>
 </div>

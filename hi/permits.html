@@ -95,6 +95,61 @@ label.sel{display:block;font-weight:700;color:var(--pine);margin:0 0 6px}
 .img-card-credit a{color:#fff;text-decoration:underline}
 @media(max-width:560px){.img-hero{padding:26px 18px 22px}}
 </style>
+
+<style id="htp-interior-polish">
+/* Interior polish v25 — professional section treatment */
+body{line-height:1.65}
+.wrap p,.wrap li{line-height:1.65}
+.wrap h2{position:relative;font-size:1.38rem;line-height:1.3;letter-spacing:-.01em;color:var(--pine);margin:2em 0 .65em;padding-left:16px}
+.wrap h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:99px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.wrap h2::after{content:"";display:block;height:1px;margin-top:.45em;margin-left:-16px;background:linear-gradient(90deg,var(--line),transparent)}
+.wrap h3{font-size:1.08rem;line-height:1.35;color:var(--pine2,#1f5a4d);margin:1.35em 0 .4em}
+.wrap a{color:var(--pine2,#1f5a4d);text-decoration-color:rgba(223,115,38,.55);text-underline-offset:3px}
+.wrap a:hover{color:var(--accent2,#b4531a)}
+.wrap ul,.wrap ol{padding-left:1.35em}
+.wrap li::marker{color:var(--accent);font-weight:800}
+.wrap li{margin:.32em 0}
+.wrap blockquote{margin:18px 0;padding:14px 18px;border-left:5px solid var(--accent);background:linear-gradient(120deg,#fff8ea,var(--card,#fffdf6));border-radius:0 14px 14px 0;box-shadow:0 4px 14px rgba(20,52,47,.07);font-style:italic;color:var(--pine)}
+/* Tables */
+.wrap table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:separate;border-spacing:0;margin:16px 0 20px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(20,52,47,.08);font-size:.95rem}
+.wrap table thead,.wrap table tbody{display:table;width:100%;border-collapse:separate;border-spacing:0}
+.wrap th{background:linear-gradient(135deg,var(--pine),var(--pine2,#1f5a4d));color:#fffdf6;text-align:left;padding:11px 13px;font-size:.86rem;letter-spacing:.02em;white-space:nowrap}
+.wrap td{padding:10px 13px;border-top:1px solid #eee3c8;vertical-align:top}
+.wrap tr:nth-child(even) td{background:#fbf6e9}
+.wrap tr:last-child td{font-weight:600}
+.wrap td b,.wrap td strong{color:var(--pine)}
+.wrap .itin-table td:first-child{font-weight:800;color:var(--pine);white-space:nowrap;background:#f3ead2!important;min-width:118px}
+.wrap .itin-table tr:last-child td{font-weight:400}
+.wrap .itin-table tr:last-child td:first-child{font-weight:800}
+/* Facts tiles / cards */
+.facts{gap:12px!important}
+.facts div{background:linear-gradient(150deg,#fff,#fbf3df)!important;border:1px solid var(--line)!important;border-top:4px solid var(--accent)!important;border-radius:14px!important;padding:13px 14px!important;box-shadow:0 5px 14px rgba(20,52,47,.07)}
+.facts b{font-size:1.12rem!important;letter-spacing:-.01em}
+.facts span{text-transform:uppercase;letter-spacing:.05em;font-size:.72rem!important;font-weight:700}
+.card,.panel{box-shadow:0 8px 22px rgba(20,52,47,.10)!important;border:1px solid var(--line)!important}
+.cta,.btn,.rtm-btn{box-shadow:0 8px 20px rgba(180,83,26,.28);transition:transform .15s ease,box-shadow .15s ease}
+.cta:hover,.btn:hover,.rtm-btn:hover{transform:translateY(-1px)}
+/* FAQ */
+.wrap details{background:var(--card,#fffdf6);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:10px 0;box-shadow:0 4px 12px rgba(20,52,47,.06)}
+.wrap summary{cursor:pointer;font-weight:800;color:var(--pine);padding:12px 0;list-style:none}
+.wrap summary::-webkit-details-marker{display:none}
+.wrap summary::after{content:"+";float:right;color:var(--accent);font-size:1.2rem;line-height:1}
+.wrap details[open] summary::after{content:"–"}
+/* Callouts */
+.htp-callout{position:relative;margin:18px 0!important;padding:15px 17px 15px 20px!important;border-radius:14px!important;border:1px solid var(--line);border-left:6px solid var(--accent);background:linear-gradient(120deg,#fff6e3,#fffdf6);box-shadow:0 6px 16px rgba(20,52,47,.08);color:var(--ink)!important;font-size:.97rem!important}
+.htp-callout::before{display:inline-block;margin:0 8px 6px 0;padding:2px 10px;border-radius:99px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
+.htp-rec{border-left-color:var(--pine2,#1f5a4d);background:linear-gradient(120deg,#e7f2ec,#fffdf6)}
+.htp-rec::before{content:"★ Recommended";background:var(--pine)}
+.htp-rec-hi::before{content:"★ सिफारिश"}
+.htp-note-c::before{content:"Note"}
+.htp-note-hi::before{content:"नोट"}
+.htp-warn{border-left-color:#c2410c;background:linear-gradient(120deg,#fdeadd,#fff8f2);border-color:#f0c4a8}
+.htp-warn::before{content:"⚠ Important";background:#c2410c}
+.htp-warn-hi::before{content:"⚠ महत्वपूर्ण"}
+p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
+@media(max-width:560px){.wrap h2{font-size:1.24rem}.wrap td,.wrap th{padding:9px 10px}.wrap .itin-table td:first-child{white-space:normal;min-width:92px}}
+@media(prefers-reduced-motion:reduce){.cta,.btn,.rtm-btn{transition:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -127,7 +182,7 @@ label.sel{display:block;font-weight:700;color:var(--pine);margin:0 0 6px}
 <li><b>प्रिंटआउट</b> साथ रखें (बैरियर पर फोन स्क्रीनशॉट स्वीकार न होने की रिपोर्ट है), सरकारी फोटो पहचान पत्र और वैध प्रदूषण नियंत्रण (PUC) प्रमाणपत्र रखें। वाहन <b>10 साल से पुराना नहीं</b> होना चाहिए, और एक वाहन को हफ़्ते में अधिकतम <b>3 परमिट</b> मिल सकते हैं (मंगलवार से सोमवार)।</li>
 </ol>
 <p><b>अटल टनल विकल्प:</b> अगर आप सिर्फ़ लाहौल (सिस्सू, केलांग, जिस्पा) पहुँचना चाहते हैं या सीज़न में लेह की ओर बढ़ना चाहते हैं, तो अटल टनल से जाएँ — <b>न रोहतांग परमिट, न टनल टोल</b>। 2026 के लिए दो अलग वाहन औपचारिकताओं की रिपोर्ट है: लाहौल और स्पीति ज़िले में आने वाले वाहनों के लिए मुफ़्त <b>e-Aagman वाहन ई-पास</b> (<a href="https://eaagman.hp.gov.in/" target="_blank" rel="noopener">eaagman.hp.gov.in</a>; सिर्फ़ सिस्सू यात्रा के लिए यह चाहिए या नहीं, इस पर गाइड सहमत नहीं हैं, इसलिए पोर्टल जाँचें या एक दिन पहले अपने मनाली ड्राइवर से पूछें), और सिस्सू बैरियर पर <b>हिमाचल से बाहर पंजीकृत कार के लिए ₹200 SADA प्रवेश शुल्क</b> की रिपोर्ट, हिमाचल वाहनों को छूट के साथ। नकदी साथ रखें और दोनों जाँच लें — ये रिपोर्ट किए गए आँकड़े हैं, किसी आधिकारिक दर सूची से पुष्ट नहीं जिन्हें हम खोल सके।</p>
-<p class="src">स्रोत: rohtangpermits.hp.gov.in से रिपोर्ट किए गए आधिकारिक परमिट पोर्टल नियम, 8 नवंबर 2026 और 29 नवंबर 2026 को जाँचे गए; e-Aagman/SADA दिसंबर 2026 की रिपोर्ट अनुसार। नीचे स्रोत सूची देखें।</p>
+<p class="src htp-callout htp-note-c htp-note-hi">स्रोत: rohtangpermits.hp.gov.in से रिपोर्ट किए गए आधिकारिक परमिट पोर्टल नियम, 8 नवंबर 2026 और 29 नवंबर 2026 को जाँचे गए; e-Aagman/SADA दिसंबर 2026 की रिपोर्ट अनुसार। नीचे स्रोत सूची देखें।</p>
 
 <h2>2. स्पीति (और किन्नौर) इनर-लाइन / संरक्षित क्षेत्र परमिट</h2>
 <p>किन्नौर और स्पीति का सीमा क्षेत्र अधिसूचित संरक्षित क्षेत्र है। परमिट का कानूनी नाम <b>संरक्षित क्षेत्र परमिट (PAP)</b> है; स्थानीय कार्यालय और यात्री इसे इनर लाइन परमिट कहते हैं।</p>
@@ -154,7 +209,7 @@ label.sel{display:block;font-weight:700;color:var(--pine);margin:0 0 6px}
 <li>प्रवेश शुल्क पहले भुगतान करें और रसीद परमिट के साथ रखें। हिमाचल प्रदेश ने <b>6 जून 2026</b> की अधिसूचना (10 जून 2026 से प्रभावी) से संरक्षित क्षेत्र शुल्क बदले: <b>पहले 3 दिनों में से हर दिन भारतीय नागरिकों के लिए ₹300 और विदेशी आगंतुकों के लिए ₹600, उसके बाद ₹500 / ₹1,000 प्रति दिन</b>। स्कूल छात्र आधा देते हैं; पाँच साल से छोटे बच्चे मुफ़्त हैं। प्रोफेशनल स्टिल कैमरा अलग से है (पहले 3 दिन ₹625 / ₹1,250)।</li>
 <li>कई दिनों के कोर ट्रेक के लिए स्वीकृत रूट और रेंज कार्यालय से व्यवस्थित प्रमाणित स्थानीय गाइड/पोर्टर चाहिए। ₹50–₹150 बताने वाले पुराने वेब पेज 2026 के संशोधन से पहले के हैं।</li>
 </ol>
-<p class="src">नोट: अक्टूबर 2026 में जाँची गई एक पार्क-शुल्क सूची में GHNP के लिए अब भी ₹200 / ₹800 था। जून 2026 की राज्यव्यापी अधिसूचना नया अधिकार है, लेकिन बुकिंग के समय कार्यालय से रकम पुष्ट कर लें।</p>
+<p class="src htp-callout htp-note-c htp-note-hi">नोट: अक्टूबर 2026 में जाँची गई एक पार्क-शुल्क सूची में GHNP के लिए अब भी ₹200 / ₹800 था। जून 2026 की राज्यव्यापी अधिसूचना नया अधिकार है, लेकिन बुकिंग के समय कार्यालय से रकम पुष्ट कर लें।</p>
 
 <h2>5. पिन भाबा पास और पिन वैली नेशनल पार्क</h2>
 <ul>
@@ -198,7 +253,7 @@ label.sel{display:block;font-weight:700;color:var(--pine);margin:0 0 6px}
 <p>शुल्क दिसंबर 2026 तक जाँची गई तारीख़ और स्रोत के साथ लिखे गए हैं। हिमाचल प्रदेश द्वारा जून 2026 में संरक्षित क्षेत्र दरें बदलने के बाद कुछ पार्क शुल्कों की रिपोर्टें आपस में मेल नहीं खातीं, और जहाँ ऐसा है वहाँ हम दोनों आँकड़े दिखाते हैं। यात्रा से पहले वर्तमान शुल्क हमेशा आधिकारिक पोर्टल या जारी करने वाले कार्यालय से जाँच लें, और चेक-पोस्ट भुगतान के लिए छोटे नोटों में नकदी रखें।</p>
 
 <h2>स्रोत (25 दिसंबर 2026 को जाँचे गए)</h2>
-<p class="src">आधिकारिक पोर्टल: <a href="https://rohtangpermits.hp.gov.in/" target="_blank" rel="noopener">rohtangpermits.hp.gov.in</a> (कुल्लू ज़िला रोहतांग परमिट) · <a href="https://eaagman.hp.gov.in/" target="_blank" rel="noopener">eaagman.hp.gov.in</a> (हिमाचल वाहन ई-पास) · <a href="https://valleyofflower.uk.gov.in/" target="_blank" rel="noopener">valleyofflower.uk.gov.in</a> (उत्तराखंड वन विभाग) · <a href="https://indianfrro.gov.in/" target="_blank" rel="noopener">indianfrro.gov.in</a> और <a href="https://indianvisaonline.gov.in/" target="_blank" rel="noopener">indianvisaonline.gov.in</a> (संरक्षित क्षेत्र परमिट) · <a href="https://www.lahdclehpermit.in/" target="_blank" rel="noopener">www.lahdclehpermit.in</a> (LAHDC लेह)।<br>
+<p class="src htp-callout htp-note-c htp-note-hi">आधिकारिक पोर्टल: <a href="https://rohtangpermits.hp.gov.in/" target="_blank" rel="noopener">rohtangpermits.hp.gov.in</a> (कुल्लू ज़िला रोहतांग परमिट) · <a href="https://eaagman.hp.gov.in/" target="_blank" rel="noopener">eaagman.hp.gov.in</a> (हिमाचल वाहन ई-पास) · <a href="https://valleyofflower.uk.gov.in/" target="_blank" rel="noopener">valleyofflower.uk.gov.in</a> (उत्तराखंड वन विभाग) · <a href="https://indianfrro.gov.in/" target="_blank" rel="noopener">indianfrro.gov.in</a> और <a href="https://indianvisaonline.gov.in/" target="_blank" rel="noopener">indianvisaonline.gov.in</a> (संरक्षित क्षेत्र परमिट) · <a href="https://www.lahdclehpermit.in/" target="_blank" rel="noopener">www.lahdclehpermit.in</a> (LAHDC लेह)।<br>
 शुल्क और नियमों के लिए दिनांकित रिपोर्टें: 8 नवंबर और 29 नवंबर 2026 को रिपोर्ट किए गए रोहतांग पोर्टल नियम; Immigration and Foreigners Order, 2025 की गाँव सूचियाँ और किन्नौर ज़िला परमिट पेज (अद्यतन 27 जुलाई 2023), दिसंबर 2026 में जाँचे गए; फूलों की घाटी 2026 सीज़न रिपोर्टें, सितंबर–नवंबर 2026; हिमाचल प्रदेश संरक्षित क्षेत्र शुल्क अधिसूचना दिनांक 6 जून 2026, 10 जून 2026 से प्रभावी; The Tribune, 10 जून 2025 (स्पीति पर्यावरण-संवेदनशील क्षेत्र प्रवेश शुल्क); नवंबर–दिसंबर 2026 में रिपोर्ट की गई गोविंद पशु विहार दर; LAHDC लेह ग्रीन-शुल्क नोटिस दिनांक 14 अक्टूबर 2021, पोर्टल नवंबर–दिसंबर 2026 में जाँचा गया। पूरे स्रोत URL इस पेज के हमारे परिवर्तन नोटों में सूचीबद्ध हैं।</p>
 <p>इन परमिटों के आसपास यात्रा की योजना बना रहे हैं? देखें <a href="spiti-valley-budget.html">स्पीति वैली बजट गाइड</a>, <a href="manali-leh-budget.html">मनाली–लेह बजट गाइड</a>, <a href="chandratal-lake-trip-cost.html">चंद्रताल यात्रा खर्च</a>, <a href="kedarkantha-trek-cost.html">केदारकंठा ट्रेक खर्च</a> और <a href="road-status.html">वर्तमान सड़क स्थिति</a>।</p>
 
@@ -209,7 +264,7 @@ label.sel{display:block;font-weight:700;color:var(--pine);margin:0 0 6px}
 <a href="spiti-valley-budget.html">Spiti Valley budget</a>
 <a href="manali-leh-budget.html">Manali–Leh budget</a>
 <a href="./">Full trip planner</a>
-<p class="note">खर्च योजना अनुमान हैं, लाइव रेट नहीं। यात्रा से पहले कैंप, परमिट और सड़क की स्थिति स्थानीय रूप से पक्की करें।</p>
+<p class="note htp-callout htp-note-c htp-note-hi">खर्च योजना अनुमान हैं, लाइव रेट नहीं। यात्रा से पहले कैंप, परमिट और सड़क की स्थिति स्थानीय रूप से पक्की करें।</p>
 <p><a href="about.html">हमारे बारे में</a> · <a href="contact.html">संपर्क करें</a> · <a href="find-your-trek.html">अपना ट्रेक खोजें</a> · <a href="true-cost.html">ऑपरेटर असली खर्च</a> · <a href="permits.html">परमिट</a> · <a href="road-status.html">सड़क स्थिति</a> · <a href="fitness-prep.html">फिटनेस तैयारी</a> · <a href="gear-rent-vs-buy.html">गियर किराया या खरीद</a> · <a href="mailto:himalayantrekplanner@gmail.com">himalayantrekplanner@gmail.com</a> · <a href="https://www.instagram.com/umesh_thakur_._/" target="_blank" rel="noopener">Instagram @umesh_thakur_._</a></p>
 </footer>
 </div>

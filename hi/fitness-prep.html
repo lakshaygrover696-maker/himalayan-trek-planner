@@ -95,6 +95,61 @@ label.sel{display:block;font-weight:700;color:var(--pine);margin:0 0 6px}
 .img-card-credit a{color:#fff;text-decoration:underline}
 @media(max-width:560px){.img-hero{padding:26px 18px 22px}}
 </style>
+
+<style id="htp-interior-polish">
+/* Interior polish v25 — professional section treatment */
+body{line-height:1.65}
+.wrap p,.wrap li{line-height:1.65}
+.wrap h2{position:relative;font-size:1.38rem;line-height:1.3;letter-spacing:-.01em;color:var(--pine);margin:2em 0 .65em;padding-left:16px}
+.wrap h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:99px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.wrap h2::after{content:"";display:block;height:1px;margin-top:.45em;margin-left:-16px;background:linear-gradient(90deg,var(--line),transparent)}
+.wrap h3{font-size:1.08rem;line-height:1.35;color:var(--pine2,#1f5a4d);margin:1.35em 0 .4em}
+.wrap a{color:var(--pine2,#1f5a4d);text-decoration-color:rgba(223,115,38,.55);text-underline-offset:3px}
+.wrap a:hover{color:var(--accent2,#b4531a)}
+.wrap ul,.wrap ol{padding-left:1.35em}
+.wrap li::marker{color:var(--accent);font-weight:800}
+.wrap li{margin:.32em 0}
+.wrap blockquote{margin:18px 0;padding:14px 18px;border-left:5px solid var(--accent);background:linear-gradient(120deg,#fff8ea,var(--card,#fffdf6));border-radius:0 14px 14px 0;box-shadow:0 4px 14px rgba(20,52,47,.07);font-style:italic;color:var(--pine)}
+/* Tables */
+.wrap table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:separate;border-spacing:0;margin:16px 0 20px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(20,52,47,.08);font-size:.95rem}
+.wrap table thead,.wrap table tbody{display:table;width:100%;border-collapse:separate;border-spacing:0}
+.wrap th{background:linear-gradient(135deg,var(--pine),var(--pine2,#1f5a4d));color:#fffdf6;text-align:left;padding:11px 13px;font-size:.86rem;letter-spacing:.02em;white-space:nowrap}
+.wrap td{padding:10px 13px;border-top:1px solid #eee3c8;vertical-align:top}
+.wrap tr:nth-child(even) td{background:#fbf6e9}
+.wrap tr:last-child td{font-weight:600}
+.wrap td b,.wrap td strong{color:var(--pine)}
+.wrap .itin-table td:first-child{font-weight:800;color:var(--pine);white-space:nowrap;background:#f3ead2!important;min-width:118px}
+.wrap .itin-table tr:last-child td{font-weight:400}
+.wrap .itin-table tr:last-child td:first-child{font-weight:800}
+/* Facts tiles / cards */
+.facts{gap:12px!important}
+.facts div{background:linear-gradient(150deg,#fff,#fbf3df)!important;border:1px solid var(--line)!important;border-top:4px solid var(--accent)!important;border-radius:14px!important;padding:13px 14px!important;box-shadow:0 5px 14px rgba(20,52,47,.07)}
+.facts b{font-size:1.12rem!important;letter-spacing:-.01em}
+.facts span{text-transform:uppercase;letter-spacing:.05em;font-size:.72rem!important;font-weight:700}
+.card,.panel{box-shadow:0 8px 22px rgba(20,52,47,.10)!important;border:1px solid var(--line)!important}
+.cta,.btn,.rtm-btn{box-shadow:0 8px 20px rgba(180,83,26,.28);transition:transform .15s ease,box-shadow .15s ease}
+.cta:hover,.btn:hover,.rtm-btn:hover{transform:translateY(-1px)}
+/* FAQ */
+.wrap details{background:var(--card,#fffdf6);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:10px 0;box-shadow:0 4px 12px rgba(20,52,47,.06)}
+.wrap summary{cursor:pointer;font-weight:800;color:var(--pine);padding:12px 0;list-style:none}
+.wrap summary::-webkit-details-marker{display:none}
+.wrap summary::after{content:"+";float:right;color:var(--accent);font-size:1.2rem;line-height:1}
+.wrap details[open] summary::after{content:"–"}
+/* Callouts */
+.htp-callout{position:relative;margin:18px 0!important;padding:15px 17px 15px 20px!important;border-radius:14px!important;border:1px solid var(--line);border-left:6px solid var(--accent);background:linear-gradient(120deg,#fff6e3,#fffdf6);box-shadow:0 6px 16px rgba(20,52,47,.08);color:var(--ink)!important;font-size:.97rem!important}
+.htp-callout::before{display:inline-block;margin:0 8px 6px 0;padding:2px 10px;border-radius:99px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
+.htp-rec{border-left-color:var(--pine2,#1f5a4d);background:linear-gradient(120deg,#e7f2ec,#fffdf6)}
+.htp-rec::before{content:"★ Recommended";background:var(--pine)}
+.htp-rec-hi::before{content:"★ सिफारिश"}
+.htp-note-c::before{content:"Note"}
+.htp-note-hi::before{content:"नोट"}
+.htp-warn{border-left-color:#c2410c;background:linear-gradient(120deg,#fdeadd,#fff8f2);border-color:#f0c4a8}
+.htp-warn::before{content:"⚠ Important";background:#c2410c}
+.htp-warn-hi::before{content:"⚠ महत्वपूर्ण"}
+p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
+@media(max-width:560px){.wrap h2{font-size:1.24rem}.wrap td,.wrap th{padding:9px 10px}.wrap .itin-table td:first-child{white-space:normal;min-width:92px}}
+@media(prefers-reduced-motion:reduce){.cta,.btn,.rtm-btn{transition:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -118,13 +173,13 @@ label.sel{display:block;font-weight:700;color:var(--pine);margin:0 0 6px}
 <tr><td>वॉल-सिट और स्क्वाट</td><td>जांघें लगभग समानांतर रखकर वॉल-सिट; अलग से, धीमे शरीर-वज़न स्क्वाट</td><td>लगभग 45–60 सेकंड वॉल-सिट और 15 नियंत्रित स्क्वाट उतराई के लिए उपयोगी पैर-शक्ति दर्शाते हैं। इससे बहुत कम होना शुरुआत में सामान्य है — नीचे के शक्ति सत्र इसे बनाते हैं।</td></tr>
 <tr><td>आराम की हृदय गति</td><td>उठने से पहले, जागते ही, लगातार कुछ सुबह मापें</td><td>कई वयस्क लगभग 60–80 bpm के दायरे में होते हैं; अधिक फिट लोग अक्सर कम होते हैं। पीछा करने का कोई लक्ष्य नहीं है — प्रशिक्षण के दौरान बढ़ती प्रवृत्ति का अर्थ केवल अधिक आराम की ज़रूरत हो सकता है। अनियमित नाड़ी या कोई लक्षण: डॉक्टर को दिखाएं।</td></tr>
 </tbody></table>
-<p class="note">यदि किसी स्वयं-जाँच से सीने में दर्द, गंभीर सांस फूलना, चक्कर या लंबे समय तक रहने वाला जोड़ों का दर्द हो, तो ज़बरदस्ती न करें — आगे प्रशिक्षण से पहले डॉक्टर से सलाह लें।</p>
+<p class="note htp-callout htp-note-c htp-note-hi">यदि किसी स्वयं-जाँच से सीने में दर्द, गंभीर सांस फूलना, चक्कर या लंबे समय तक रहने वाला जोड़ों का दर्द हो, तो ज़बरदस्ती न करें — आगे प्रशिक्षण से पहले डॉक्टर से सलाह लें।</p>
 
 <h2>अपनी योजना चुनें</h2>
 <div class="panel" id="planPicker">
 <fieldset>
 <legend>ट्रेक की कठिनाई</legend>
-<p class="hint">औसत दिन से नहीं, अपने ट्रेक के सबसे कठिन दिन से चुनें।</p>
+<p class="hint htp-callout htp-note-c htp-note-hi">औसत दिन से नहीं, अपने ट्रेक के सबसे कठिन दिन से चुनें।</p>
 <div class="opts">
 <label class="opt"><input type="radio" name="diff" value="easy"><span>आसान वीकेंड ट्रेक<br>(त्रिउंड, नाग टिब्बा)</span></label>
 <label class="opt"><input type="radio" name="diff" value="moderate" checked><span>मध्यम ट्रेक<br>(खीरगंगा, सार पास, केदारकंठा)</span></label>
@@ -133,7 +188,7 @@ label.sel{display:block;font-weight:700;color:var(--pine);margin:0 0 6px}
 </fieldset>
 <fieldset>
 <legend>उपलब्ध सप्ताह</legend>
-<p class="hint">यात्रा से पहले के पूरे सप्ताह गिनें, यात्रा वाला सप्ताह नहीं।</p>
+<p class="hint htp-callout htp-note-c htp-note-hi">यात्रा से पहले के पूरे सप्ताह गिनें, यात्रा वाला सप्ताह नहीं।</p>
 <div class="opts">
 <label class="opt"><input type="radio" name="weeks" value="2"><span>2 सप्ताह</span></label>
 <label class="opt"><input type="radio" name="weeks" value="4" checked><span>4 सप्ताह</span></label>
@@ -173,7 +228,7 @@ label.sel{display:block;font-weight:700;color:var(--pine);margin:0 0 6px}
 </tbody></table>
 
 <h2>योजना C — ऊँचे दर्रे (हाम्पटा, पिन भाबा, ब्रह्मताल स्तर)</h2>
-<p>लगभग 4,000–4,900 मीटर के दर्रा पार करने, लंबे दिनों और 8–10 किग्रा बैकपैक के लिए। यहाँ चार सप्ताह न्यूनतम है; छह बेहतर है, और सप्ताह 3 का लगातार सप्ताहांत सबसे महत्वपूर्ण सत्र है। यदि आप सप्ताह 3 आराम से पूरा नहीं कर पाते, तो यह उपयोगी जानकारी है — पहले मध्यम ट्रेक पर विचार करें।</p>
+<p class="htp-callout htp-warn htp-warn-hi">लगभग 4,000–4,900 मीटर के दर्रा पार करने, लंबे दिनों और 8–10 किग्रा बैकपैक के लिए। यहाँ चार सप्ताह न्यूनतम है; छह बेहतर है, और सप्ताह 3 का लगातार सप्ताहांत सबसे महत्वपूर्ण सत्र है। यदि आप सप्ताह 3 आराम से पूरा नहीं कर पाते, तो यह उपयोगी जानकारी है — पहले मध्यम ट्रेक पर विचार करें।</p>
 <table><tbody>
 <tr><th>सप्ताह</th><th>चलना (बैकपैक)</th><th>सीढ़ियाँ / पहाड़ी</th><th>शक्ति (जिम ज़रूरी नहीं)</th><th>आराम</th></tr>
 <tr><td>4 × 45 min brisk; long walk 90 min with 6 kg backpack</td><td>4 × 45 मिनट तेज़; लंबी वॉक 90 मिनट, 6 किग्रा बैकपैक</td></tr>
@@ -191,17 +246,17 @@ label.sel{display:block;font-weight:700;color:var(--pine);margin:0 0 6px}
 <li><b>डायमॉक्स (एसिटाज़ोलामाइड) केवल डॉक्टर की सलाह पर।</b> यह प्रिस्क्रिप्शन दवा है, क्रमिक चढ़ाई का विकल्प नहीं, और इसके दुष्प्रभाव व अन्य दवाओं से प्रतिक्रियाएँ होती हैं। ट्रेक से काफी पहले अपने डॉक्टर से चर्चा करें — खासकर हृदय, रक्तचाप, अस्थमा, गुर्दे की स्थिति या गर्भावस्था में।</li>
 <li><b>अपने गाइड और ग्रुप को जल्दी बताएं।</b> ग्रुप को धीमा न करने के लिए लक्षण छिपाना ही संभालने योग्य AMS को आपात स्थिति बनाता है।</li>
 </ul>
-<p class="note">यह खंड ऊँचाई के बारे में सामान्य जानकारी है, किसी व्यक्ति के लिए चिकित्सा सलाह नहीं। पहाड़ पर संदेह हो तो नीचे उतरें और चिकित्सा मदद लें।</p>
+<p class="note htp-callout htp-warn htp-warn-hi">यह खंड ऊँचाई के बारे में सामान्य जानकारी है, किसी व्यक्ति के लिए चिकित्सा सलाह नहीं। पहाड़ पर संदेह हो तो नीचे उतरें और चिकित्सा मदद लें।</p>
 
 <h2>ट्रेक फिटनेस के बारे में आम सवाल</h2>
 <h3>हिमालयी ट्रेक से पहले कितने सप्ताह की तैयारी चाहिए?</h3>
 <p>त्रिउंड या नाग टिब्बा जैसे आसान वीकेंड ट्रेक के लिए, यदि आप बहुत कम व्यायाम से शुरुआत कर रहे हैं, तो चार सप्ताह नियमित चलना एक समझदारी भरा न्यूनतम है। खीरगंगा, सार पास या केदारकंठा जैसे मध्यम ट्रेक भी केंद्रित चार-सप्ताह योजना में आ जाते हैं। हाम्पटा, पिन भाबा या ब्रह्मताल जैसे ऊँचे दर्रे के लिए चार सप्ताह को न्यूनतम मानें और छह सप्ताह या अधिक को प्राथमिकता दें, खासकर यदि शुरुआत शून्य से है। दो सप्ताह मदद कर सकते हैं, लेकिन वे फिटनेस की नींव का विकल्प नहीं हैं — यदि उतना ही समय है तो आसान ट्रेक चुनें।</p>
 <h3>क्या फिट होने से ऊँचाई की बीमारी (AMS) रुक जाती है?</h3>
-<p>नहीं। फिटनेस आपको कुशलता से चलने, बैकपैक उठाने और दिनों के बीच रिकवर करने में मदद करती है, लेकिन यह तीव्र पर्वतीय बीमारी को नहीं रोकती। AMS मुख्यतः इस पर निर्भर करता है कि आप कितनी तेज़ी से ऊँचाई बढ़ाते हैं और शरीर कैसे अनुकूल होता है, और बहुत फिट लोग भी बीमार पड़ सकते हैं — कभी-कभी इसलिए क्योंकि वे तेज़ी से चढ़ते हैं। AMS के लिए क्रमिक चढ़ाई, आराम के दिन और लक्षण बिगड़ने पर नीचे उतरना फिटनेस से अधिक महत्वपूर्ण है।</p>
+<p class="htp-callout htp-warn htp-warn-hi">नहीं। फिटनेस आपको कुशलता से चलने, बैकपैक उठाने और दिनों के बीच रिकवर करने में मदद करती है, लेकिन यह तीव्र पर्वतीय बीमारी को नहीं रोकती। AMS मुख्यतः इस पर निर्भर करता है कि आप कितनी तेज़ी से ऊँचाई बढ़ाते हैं और शरीर कैसे अनुकूल होता है, और बहुत फिट लोग भी बीमार पड़ सकते हैं — कभी-कभी इसलिए क्योंकि वे तेज़ी से चढ़ते हैं। AMS के लिए क्रमिक चढ़ाई, आराम के दिन और लक्षण बिगड़ने पर नीचे उतरना फिटनेस से अधिक महत्वपूर्ण है।</p>
 <h3>क्या बिना जिम के तैयारी हो सकती है?</h3>
-<p>हाँ। इस पेज की हर योजना में तेज़ चलना, सीढ़ियाँ या स्थानीय पहाड़ी, किताबों या पानी की बोतलों से भरा बैकपैक, और शरीर के वज़न वाले व्यायाम — स्क्वाट, लंज, स्टेप-अप, काफ रेज़ और प्लैंक — इस्तेमाल होते हैं। जिम वैकल्पिक है; निरंतरता उपकरणों से अधिक महत्वपूर्ण है।</p>
+<p class="htp-callout htp-warn htp-warn-hi">हाँ। इस पेज की हर योजना में तेज़ चलना, सीढ़ियाँ या स्थानीय पहाड़ी, किताबों या पानी की बोतलों से भरा बैकपैक, और शरीर के वज़न वाले व्यायाम — स्क्वाट, लंज, स्टेप-अप, काफ रेज़ और प्लैंक — इस्तेमाल होते हैं। जिम वैकल्पिक है; निरंतरता उपकरणों से अधिक महत्वपूर्ण है।</p>
 <h3>क्या ऊँचे ट्रेक से पहले डायमॉक्स लेनी चाहिए?</h3>
-<p>केवल डॉक्टर की सलाह पर। डायमॉक्स (एसिटाज़ोलामाइड) एक प्रिस्क्रिप्शन दवा है जिसके दुष्प्रभाव और अन्य दवाओं से प्रतिक्रियाएँ होती हैं, और यह क्रमिक चढ़ाई का विकल्प नहीं है। ट्रेक से पहले अपने डॉक्टर से चर्चा करें, खासकर यदि आपको हृदय, रक्तचाप, अस्थमा, गुर्दे या अन्य चिकित्सीय स्थिति है, या आप गर्भवती हैं। यह पेज सामान्य मार्गदर्शन है, चिकित्सा सलाह नहीं।</p>
+<p class="htp-callout htp-warn htp-warn-hi">केवल डॉक्टर की सलाह पर। डायमॉक्स (एसिटाज़ोलामाइड) एक प्रिस्क्रिप्शन दवा है जिसके दुष्प्रभाव और अन्य दवाओं से प्रतिक्रियाएँ होती हैं, और यह क्रमिक चढ़ाई का विकल्प नहीं है। ट्रेक से पहले अपने डॉक्टर से चर्चा करें, खासकर यदि आपको हृदय, रक्तचाप, अस्थमा, गुर्दे या अन्य चिकित्सीय स्थिति है, या आप गर्भवती हैं। यह पेज सामान्य मार्गदर्शन है, चिकित्सा सलाह नहीं।</p>
 
 <p>ट्रेक चुनने के लिए तैयार हैं? <a href="find-your-trek.html">अपना ट्रेक खोजें</a> का उपयोग करें, <a href="triund-trek-cost.html">त्रिउंड</a>, <a href="kedarkantha-trek-cost.html">केदारकंठा</a> और <a href="hampta-pass-cost.html">हाम्पटा पास</a> खर्च गाइड देखें, और बुकिंग से पहले <a href="permits.html">परमिट गाइड</a> पढ़ें।</p>
 
@@ -212,7 +267,7 @@ label.sel{display:block;font-weight:700;color:var(--pine);margin:0 0 6px}
 <a href="spiti-valley-budget.html">स्पीति वैली बजट</a>
 <a href="manali-leh-budget.html">मनाली–लेह बजट</a>
 <a href="./">पूरा ट्रिप प्लानर</a>
-<p class="note">फिटनेस और ऊँचाई की सामग्री सामान्य मार्गदर्शन है, चिकित्सा सलाह नहीं। खर्च योजना अनुमान हैं, लाइव रेट नहीं। यात्रा से पहले कैंप, परमिट और सड़क स्थिति स्थानीय रूप से पुष्ट करें।</p>
+<p class="note htp-callout htp-warn htp-warn-hi">फिटनेस और ऊँचाई की सामग्री सामान्य मार्गदर्शन है, चिकित्सा सलाह नहीं। खर्च योजना अनुमान हैं, लाइव रेट नहीं। यात्रा से पहले कैंप, परमिट और सड़क स्थिति स्थानीय रूप से पुष्ट करें।</p>
 <p><a href="about.html">हमारे बारे में</a> · <a href="contact.html">संपर्क करें</a> · <a href="find-your-trek.html">अपना ट्रेक खोजें</a> · <a href="true-cost.html">ऑपरेटर असली खर्च</a> · <a href="permits.html">परमिट</a> · <a href="road-status.html">सड़क स्थिति</a> · <a href="fitness-prep.html">फिटनेस तैयारी</a> · <a href="gear-rent-vs-buy.html">गियर किराया या खरीद</a> · <a href="mailto:himalayantrekplanner@gmail.com">himalayantrekplanner@gmail.com</a> · <a href="https://www.instagram.com/umesh_thakur_._/" target="_blank" rel="noopener">Instagram @umesh_thakur_._</a></p>
 </footer>
 </div>

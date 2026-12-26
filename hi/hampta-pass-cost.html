@@ -53,6 +53,61 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 </style>
 <link rel="icon" type="image/svg+xml" href="../logo.svg">
 <link rel="apple-touch-icon" href="../logo.svg">
+
+<style id="htp-interior-polish">
+/* Interior polish v25 — professional section treatment */
+body{line-height:1.65}
+.wrap p,.wrap li{line-height:1.65}
+.wrap h2{position:relative;font-size:1.38rem;line-height:1.3;letter-spacing:-.01em;color:var(--pine);margin:2em 0 .65em;padding-left:16px}
+.wrap h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:99px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.wrap h2::after{content:"";display:block;height:1px;margin-top:.45em;margin-left:-16px;background:linear-gradient(90deg,var(--line),transparent)}
+.wrap h3{font-size:1.08rem;line-height:1.35;color:var(--pine2,#1f5a4d);margin:1.35em 0 .4em}
+.wrap a{color:var(--pine2,#1f5a4d);text-decoration-color:rgba(223,115,38,.55);text-underline-offset:3px}
+.wrap a:hover{color:var(--accent2,#b4531a)}
+.wrap ul,.wrap ol{padding-left:1.35em}
+.wrap li::marker{color:var(--accent);font-weight:800}
+.wrap li{margin:.32em 0}
+.wrap blockquote{margin:18px 0;padding:14px 18px;border-left:5px solid var(--accent);background:linear-gradient(120deg,#fff8ea,var(--card,#fffdf6));border-radius:0 14px 14px 0;box-shadow:0 4px 14px rgba(20,52,47,.07);font-style:italic;color:var(--pine)}
+/* Tables */
+.wrap table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:separate;border-spacing:0;margin:16px 0 20px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(20,52,47,.08);font-size:.95rem}
+.wrap table thead,.wrap table tbody{display:table;width:100%;border-collapse:separate;border-spacing:0}
+.wrap th{background:linear-gradient(135deg,var(--pine),var(--pine2,#1f5a4d));color:#fffdf6;text-align:left;padding:11px 13px;font-size:.86rem;letter-spacing:.02em;white-space:nowrap}
+.wrap td{padding:10px 13px;border-top:1px solid #eee3c8;vertical-align:top}
+.wrap tr:nth-child(even) td{background:#fbf6e9}
+.wrap tr:last-child td{font-weight:600}
+.wrap td b,.wrap td strong{color:var(--pine)}
+.wrap .itin-table td:first-child{font-weight:800;color:var(--pine);white-space:nowrap;background:#f3ead2!important;min-width:118px}
+.wrap .itin-table tr:last-child td{font-weight:400}
+.wrap .itin-table tr:last-child td:first-child{font-weight:800}
+/* Facts tiles / cards */
+.facts{gap:12px!important}
+.facts div{background:linear-gradient(150deg,#fff,#fbf3df)!important;border:1px solid var(--line)!important;border-top:4px solid var(--accent)!important;border-radius:14px!important;padding:13px 14px!important;box-shadow:0 5px 14px rgba(20,52,47,.07)}
+.facts b{font-size:1.12rem!important;letter-spacing:-.01em}
+.facts span{text-transform:uppercase;letter-spacing:.05em;font-size:.72rem!important;font-weight:700}
+.card,.panel{box-shadow:0 8px 22px rgba(20,52,47,.10)!important;border:1px solid var(--line)!important}
+.cta,.btn,.rtm-btn{box-shadow:0 8px 20px rgba(180,83,26,.28);transition:transform .15s ease,box-shadow .15s ease}
+.cta:hover,.btn:hover,.rtm-btn:hover{transform:translateY(-1px)}
+/* FAQ */
+.wrap details{background:var(--card,#fffdf6);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:10px 0;box-shadow:0 4px 12px rgba(20,52,47,.06)}
+.wrap summary{cursor:pointer;font-weight:800;color:var(--pine);padding:12px 0;list-style:none}
+.wrap summary::-webkit-details-marker{display:none}
+.wrap summary::after{content:"+";float:right;color:var(--accent);font-size:1.2rem;line-height:1}
+.wrap details[open] summary::after{content:"–"}
+/* Callouts */
+.htp-callout{position:relative;margin:18px 0!important;padding:15px 17px 15px 20px!important;border-radius:14px!important;border:1px solid var(--line);border-left:6px solid var(--accent);background:linear-gradient(120deg,#fff6e3,#fffdf6);box-shadow:0 6px 16px rgba(20,52,47,.08);color:var(--ink)!important;font-size:.97rem!important}
+.htp-callout::before{display:inline-block;margin:0 8px 6px 0;padding:2px 10px;border-radius:99px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
+.htp-rec{border-left-color:var(--pine2,#1f5a4d);background:linear-gradient(120deg,#e7f2ec,#fffdf6)}
+.htp-rec::before{content:"★ Recommended";background:var(--pine)}
+.htp-rec-hi::before{content:"★ सिफारिश"}
+.htp-note-c::before{content:"Note"}
+.htp-note-hi::before{content:"नोट"}
+.htp-warn{border-left-color:#c2410c;background:linear-gradient(120deg,#fdeadd,#fff8f2);border-color:#f0c4a8}
+.htp-warn::before{content:"⚠ Important";background:#c2410c}
+.htp-warn-hi::before{content:"⚠ महत्वपूर्ण"}
+p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
+@media(max-width:560px){.wrap h2{font-size:1.24rem}.wrap td,.wrap th{padding:9px 10px}.wrap .itin-table td:first-child{white-space:normal;min-width:92px}}
+@media(prefers-reduced-motion:reduce){.cta,.btn,.rtm-btn{transition:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -80,22 +135,12 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <tr><td>निजी खर्च / अतिरिक्त गुंजाइश</td><td>₹1,000–₹2,000</td></tr>
 <tr><td><b>दिल्ली से प्रति व्यक्ति कुल</b></td><td><b>₹12,000–₹18,000</b></td></tr>
 </table>
-<p class="note">मनाली से गाइड वाले पैकेज आमतौर पर प्रति व्यक्ति ₹8,000–₹13,000 के होते हैं। बड़े ग्रुप तय खर्च बांट लेते हैं और प्रति व्यक्ति कम देते हैं — कैलकुलेटर यह बंटवारा दिखाता है।</p>
+<p class="note htp-callout htp-note-c htp-note-hi">मनाली से गाइड वाले पैकेज आमतौर पर प्रति व्यक्ति ₹8,000–₹13,000 के होते हैं। बड़े ग्रुप तय खर्च बांट लेते हैं और प्रति व्यक्ति कम देते हैं — कैलकुलेटर यह बंटवारा दिखाता है।</p>
 <h2>5 दिन का कार्यक्रम</h2>
-<h3>दिन 1 — मनाली → जोबरा → चीका</h3>
-<p>जोबरा तक ड्राइव करें (करीब 2 घंटे), फिर रानी नाला के किनारे चीका कैंप तक आराम से 2 किमी पैदल चलें।</p>
-<h3>दिन 2 — चीका → बालू का घेरा</h3>
-<p>फूलों के मैदानों और एक ग्लेशियर वाली नदी को पार करते हुए करीब 8–9 किमी। घाटी संकरी होती जाती है और चोटियां पास आती जाती हैं।</p>
-<h3>दिन 3 — बालू का घेरा → हम्पटा पास → शिया गोरू</h3>
-<p>सबसे बड़ा दिन: 4,270 मीटर के दर्रे तक खड़ी चढ़ाई, फिर लाहौल के वीरान नज़ारे में तेज़ उतराई। जल्दी निकलें; दोपहर तक मौसम बदल जाता है।</p>
-<h3>दिन 4 — शिया गोरू → छतरू → चंद्रताल</h3>
-<p>छतरू तक आसान उतराई, फिर सड़क की हालत ठीक हो तो झील के पास रात बिताने के लिए चंद्रताल (4,300 मीटर) तक ड्राइव।</p>
-<h3>दिन 5 — चंद्रताल → मनाली</h3>
-<p>झील पर सूर्योदय, फिर रोहतांग/अटल टनल के रास्ते मनाली तक लंबी वापसी की ड्राइव।</p>
-<h2>जाने का सबसे अच्छा समय</h2>
+<table class="itin-table"><thead><tr><th>दिन</th><th>योजना</th></tr></thead><tbody><tr><td>दिन 1 — मनाली → जोबरा → चीका</td><td>जोबरा तक ड्राइव करें (करीब 2 घंटे), फिर रानी नाला के किनारे चीका कैंप तक आराम से 2 किमी पैदल चलें।</td></tr><tr><td>दिन 2 — चीका → बालू का घेरा</td><td>फूलों के मैदानों और एक ग्लेशियर वाली नदी को पार करते हुए करीब 8–9 किमी। घाटी संकरी होती जाती है और चोटियां पास आती जाती हैं।</td></tr><tr><td>दिन 3 — बालू का घेरा → हम्पटा पास → शिया गोरू</td><td>सबसे बड़ा दिन: 4,270 मीटर के दर्रे तक खड़ी चढ़ाई, फिर लाहौल के वीरान नज़ारे में तेज़ उतराई। जल्दी निकलें; दोपहर तक मौसम बदल जाता है।</td></tr><tr><td>दिन 4 — शिया गोरू → छतरू → चंद्रताल</td><td>छतरू तक आसान उतराई, फिर सड़क की हालत ठीक हो तो झील के पास रात बिताने के लिए चंद्रताल (4,300 मीटर) तक ड्राइव।</td></tr><tr><td>दिन 5 — चंद्रताल → मनाली</td><td>झील पर सूर्योदय, फिर रोहतांग/अटल टनल के रास्ते मनाली तक लंबी वापसी की ड्राइव।</td></tr></tbody></table><h2>जाने का सबसे अच्छा समय</h2>
 <p><b>जून</b> में बर्फ़ के टुकड़े और भरी नदियां मिलती हैं; <b>सितंबर</b> में सबसे साफ़ आसमान और सबसे आसान नदी-पार मिलता है। <b>जुलाई–अगस्त</b> हरा-भरा लेकिन गीला होता है, उफनती नदियां पार करने में देरी कर सकती हैं। दर्रा अक्टूबर के आखिर से मई तक बंद रहता है।</p>
 <h2>कठिनाई और ऊंचाई</h2>
-<p>मध्यम से कठिन। आप 3,500 मीटर से ऊपर सोते हैं और 4,270 मीटर पार करते हैं, इसलिए ऊंचाई की बीमारी (AMS) का खतरा असली है: धीरे-धीरे चढ़ें, पानी पीते रहें, और लक्षण बिगड़ें तो नीचे उतर जाएं। सीज़न की शुरुआत में नदी पार करना ठंडा और ज़ोरदार होता है — पार करने की जगहें जानने वाला गाइड मायने रखता है।</p>
+<p class="htp-callout htp-warn htp-warn-hi">मध्यम से कठिन। आप 3,500 मीटर से ऊपर सोते हैं और 4,270 मीटर पार करते हैं, इसलिए ऊंचाई की बीमारी (AMS) का खतरा असली है: धीरे-धीरे चढ़ें, पानी पीते रहें, और लक्षण बिगड़ें तो नीचे उतर जाएं। सीज़न की शुरुआत में नदी पार करना ठंडा और ज़ोरदार होता है — पार करने की जगहें जानने वाला गाइड मायने रखता है।</p>
 <h2>कैसे पहुंचें</h2>
 <p>रात भर चलने वाली बसें दिल्ली → मनाली जाती हैं (करीब ₹1,300–₹1,800 एक तरफ़)। ट्रेक जोबरा से शुरू होता है, मनाली से करीब 15 किमी दूर। ज़्यादातर ऑपरेटर पैकेज में मनाली से पिकअप शामिल करते हैं।</p>
 <h2 id="trail-map">रूट और ट्रेल मैप</h2>
@@ -177,7 +222,7 @@ io.observe(el);
 <a href="chandratal-lake-trip-cost.html">चंद्रताल झील यात्रा खर्च</a>
 <a href="./">पूरा यात्रा प्लानर</a>
 <a href="../hampta-pass-cost.html" lang="en">English version</a>
-<p class="note">खर्च योजना बनाने के अनुमान हैं, लाइव रेट नहीं। यात्रा से पहले कैंप, परमिट और सड़क की स्थिति वहां पता कर लें।</p>
+<p class="note htp-callout htp-note-c htp-note-hi">खर्च योजना बनाने के अनुमान हैं, लाइव रेट नहीं। यात्रा से पहले कैंप, परमिट और सड़क की स्थिति वहां पता कर लें।</p>
 <p><a href="about.html">हमारे बारे में</a> · <a href="contact.html">संपर्क करें</a> · <a href="find-your-trek.html">अपना ट्रेक खोजें</a> · <a href="true-cost.html">ऑपरेटर असली खर्च</a> · <a href="permits.html">परमिट</a> · <a href="road-status.html">सड़क स्थिति</a> · <a href="fitness-prep.html">फिटनेस तैयारी</a> · <a href="gear-rent-vs-buy.html">गियर किराया या खरीद</a> · <a href="mailto:himalayantrekplanner@gmail.com">himalayantrekplanner@gmail.com</a> · <a href="https://www.instagram.com/umesh_thakur_._/" target="_blank" rel="noopener">Instagram @umesh_thakur_._</a></p>
 </footer>
 </div>
