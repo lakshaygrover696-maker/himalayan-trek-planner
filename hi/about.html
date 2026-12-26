@@ -81,5 +81,76 @@ footer a{display:inline-block;margin:4px 10px 4px 0}
 <p><a href="about.html">हमारे बारे में</a> · <a href="contact.html">संपर्क करें</a> · <a href="find-your-trek.html">अपना ट्रेक खोजें</a> · <a href="true-cost.html">ऑपरेटर असली खर्च</a> · <a href="permits.html">परमिट</a> · <a href="road-status.html">सड़क स्थिति</a> · <a href="fitness-prep.html">फिटनेस तैयारी</a> · <a href="gear-rent-vs-buy.html">गियर किराया या खरीद</a> · <a href="mailto:himalayantrekplanner@gmail.com">himalayantrekplanner@gmail.com</a> · <a href="https://www.instagram.com/umesh_thakur_._/" target="_blank" rel="noopener">Instagram @umesh_thakur_._</a></p>
 </footer>
 </div>
+<style id="htp-sidebar-css">
+.htp-menu-btn{position:fixed;top:12px;right:12px;z-index:90;width:48px;height:48px;border:none;border-radius:14px;background:#14342f;color:#f3efe4;box-shadow:0 6px 18px rgba(10,30,27,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.htp-menu-btn:focus-visible,.htp-sidebar a:focus-visible,.htp-sidebar-close:focus-visible{outline:3px solid #df7326;outline-offset:2px}
+.htp-backdrop{position:fixed;inset:0;background:rgba(10,30,27,.55);z-index:95;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.htp-backdrop.htp-open{opacity:1;pointer-events:auto}
+.htp-sidebar{position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);background:#f3efe4;color:#182320;z-index:100;transform:translateX(-105%);transition:transform .28s ease;box-shadow:8px 0 28px rgba(10,30,27,.3);overflow-y:auto;padding:16px 18px 28px;box-sizing:border-box;font-family:inherit}
+.htp-sidebar.htp-open{transform:translateX(0)}
+.htp-sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.htp-sidebar-brand{font-weight:800;color:#14342f;font-size:1.02rem;line-height:1.25}
+.htp-sidebar-close{width:44px;height:44px;flex:0 0 auto;border:none;border-radius:12px;background:#14342f;color:#f3efe4;font-size:1.25rem;line-height:1;cursor:pointer}
+.htp-sidebar h3{margin:18px 0 6px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#b4531a}
+.htp-sidebar nav a{display:block;padding:11px 10px;min-height:44px;box-sizing:border-box;border-radius:10px;color:#182320;text-decoration:none;font-weight:600;font-size:.98rem}
+.htp-sidebar nav a:hover,.htp-sidebar nav a:active{background:#fffdf6;color:#14342f}
+.htp-sidebar .htp-lang{margin-top:18px;background:#df7326;color:#fff;text-align:center}
+.htp-sidebar .htp-lang:hover{background:#b4531a;color:#fff}
+@media (prefers-reduced-motion:reduce){.htp-sidebar,.htp-backdrop{transition:none}}
+</style>
+<button class="htp-menu-btn" id="htpMenuBtn" type="button" aria-label="मेनू खोलें" aria-expanded="false" aria-controls="htpSidebar">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+<div class="htp-backdrop" id="htpBackdrop"></div>
+<aside class="htp-sidebar" id="htpSidebar" aria-hidden="true" aria-label="साइट मेनू">
+  <div class="htp-sidebar-head">
+    <span class="htp-sidebar-brand">हिमालयी ट्रेक प्लानर</span>
+    <button class="htp-sidebar-close" id="htpSidebarClose" type="button" aria-label="मेनू बंद करें">&times;</button>
+  </div>
+  <h3>मुख्य</h3>
+  <nav aria-label="मुख्य">
+      <a href="./">होम</a>
+      <a href="find-your-trek.html">अपना ट्रेक खोजें</a>
+      <a href="true-cost.html">ऑपरेटर असली खर्च</a>
+      <a href="permits.html">परमिट समझें</a>
+      <a href="road-status.html">सड़क स्थिति</a>
+      <a href="fitness-prep.html">ट्रेक फिटनेस तैयारी</a>
+      <a href="gear-rent-vs-buy.html">गियर किराया या खरीद</a>
+      <a href="about.html">हमारे बारे में</a>
+      <a href="contact.html">संपर्क करें</a>
+  </nav>
+  <h3>लोकप्रिय गाइड</h3>
+  <nav aria-label="लोकप्रिय गाइड">
+      <a href="triund-trek-cost.html">त्रिउंड ट्रेक खर्च</a>
+      <a href="hampta-pass-cost.html">हाम्पटा पास खर्च</a>
+      <a href="spiti-valley-budget.html">स्पीति वैली बजट</a>
+      <a href="manali-leh-budget.html">मनाली–लेह बजट</a>
+      <a href="./#explore">सभी ट्रेक और रोड गाइड →</a>
+  </nav>
+  <nav aria-label="Language">
+      <a class="htp-lang" href="../about.html" lang="en">English</a>
+  </nav>
+</aside>
+<script id="htp-sidebar-js">
+(function(){
+var btn=document.getElementById('htpMenuBtn'),bar=document.getElementById('htpSidebar'),
+    bd=document.getElementById('htpBackdrop'),closeBtn=document.getElementById('htpSidebarClose');
+if(!btn||!bar||!bd)return;
+function setOpen(open){
+  bar.classList.toggle('htp-open',open);
+  bd.classList.toggle('htp-open',open);
+  btn.setAttribute('aria-expanded',open?'true':'false');
+  bar.setAttribute('aria-hidden',open?'false':'true');
+  document.body.style.overflow=open?'hidden':'';
+  if(open&&closeBtn)closeBtn.focus();
+}
+btn.addEventListener('click',function(){setOpen(!bar.classList.contains('htp-open'));});
+bd.addEventListener('click',function(){setOpen(false);});
+if(closeBtn)closeBtn.addEventListener('click',function(){setOpen(false);btn.focus();});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&bar.classList.contains('htp-open')){setOpen(false);btn.focus();}
+});
+})();
+</script>
 </body>
 </html>
