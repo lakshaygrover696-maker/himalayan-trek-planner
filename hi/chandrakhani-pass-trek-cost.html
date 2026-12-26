@@ -169,7 +169,10 @@ tr:nth-child(even) td{background:#fbf3df}
 .rtm-map{height:360px;border-radius:16px;box-shadow:var(--shadow);margin:14px 0;background:#e8e2d0;z-index:0}
 .rtm-pin{width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .rtm-list{margin:10px 0;padding-left:20px}
-.rtm-dir{background:var(--pine)}
+.rtm-dir{background:linear-gradient(135deg,#f0832f 0%,#df7326 55%,#c85a17 100%);color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(223,115,38,.35);text-shadow:0 1px 2px rgba(120,53,10,.35);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.rtm-dir:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 10px 24px rgba(223,115,38,.42)}
+.rtm-dir:active{transform:translateY(0) scale(.99);filter:brightness(.97)}
+.rtm-dir:focus-visible{outline:3px solid rgba(223,115,38,.55);outline-offset:3px}
 </style>
 <div class="rtm-map" id="rtm-map-chandrakhani" role="img" aria-label="रूट, ट्रेलहेड और मंज़िल का इंटरैक्टिव मैप"></div>
 <ul class="rtm-list">
