@@ -381,6 +381,16 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 .img-strip p{color:#f3efe4;margin:0;max-width:62ch;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .img-strip .img-card-credit{margin-top:14px}
 @media(max-width:560px){.img-strip{padding:24px 18px 20px}}
+
+/* ===== Card map links (v23) ===== */
+.trip-wrap{flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+@media(min-width:560px){.trip-wrap{flex-basis:46%}}
+@media(min-width:900px){.trip-wrap{flex:none}}
+.trip-wrap .trip-card{flex:1;width:100%}
+.card-map-link{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
+  padding:10px 14px;border-radius:12px;background:var(--pine);color:#fff;font-weight:700;
+  font-size:.95rem;text-decoration:none}
+.card-map-link:active{background:var(--pine2)}
 </style>
 </head>
 <body>
@@ -906,11 +916,12 @@ function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3200)}
 
 /* ---------- Visual cards ---------- */
+var GUIDE_MAP={triund:"triund-trek-cost.html",prashar:"prashar-lake-trek-cost.html",bijli:"bijli-mahadev-trek-cost.html",kheerganga:"kheerganga-trek-cost.html",kareri:"kareri-lake-trek-cost.html",hatu:"hatu-peak-trek-cost.html",churdhar:"churdhar-peak-trek-cost.html",hampta:"hampta-pass-cost.html",bhrigu:"bhrigu-lake-trek-cost.html",sar:"sar-pass-trek-cost.html",beas:"beas-kund-trek-cost.html",pinbhaba:"pin-bhaba-pass-cost.html",chandrakhani:"chandrakhani-pass-trek-cost.html",spiti:"spiti-valley-budget.html",leh:"manali-leh-budget.html",kinnaur:"kinnaur-valley-budget.html",jibhi:"jibhi-tirthan-budget.html"};
 function cardHTML(key,item,isRoad){
   var days=isRoad?item.ideal+" दिन":item.days+" ट्रेक दिन";
   var price=isRoad?item.fromPP:item.pkg;
   var priceNote=isRoad?"लगभग प्रति व्यक्ति, 4 लोगों का ग्रुप":"बेस कस्बे से गाइडेड पैकेज";
-  return "<button class='trip-card' type='button' data-mode='"+(isRoad?"road":"trek")+
+  return "<span class='trip-wrap'><button class='trip-card' type='button' data-mode='"+(isRoad?"road":"trek")+
     "' data-key='"+key+"' data-cat='"+item.cat+"' aria-label='"+item.name+" की योजना बनाएँ'>"+
     "<span class='card-banner "+gradClass(item.alt)+"'>"+
     "<img src='"+img(item.img,800)+"' alt='"+item.name+
@@ -925,7 +936,8 @@ function cardHTML(key,item,isRoad){
     "<span class='best-months' style='display:block'>🌤 <b>सबसे अच्छे महीने:</b> "+item.best+"</span>"+
     "<span class='mini-bar' aria-hidden='true'><i style='width:"+(item.score/4*100)+"%'></i></span>"+
     "<span class='card-price'><b>"+inr(price)+" से शुरू</b><span>"+priceNote+"</span></span>"+
-    "</span></button>";
+    "</span></button>"+
+    "<a class='card-map-link' href='"+GUIDE_MAP[key]+"#trail-map' aria-label='"+(isRoad?"रोड मैप":"ट्रेल मैप")+" — "+item.name+"'>🗺 "+(isRoad?"रोड मैप":"ट्रेल मैप")+" →</a></span>";
 }
 function renderCards(){
   var html="";
