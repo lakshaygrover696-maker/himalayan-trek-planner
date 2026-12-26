@@ -377,6 +377,16 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 .img-card-credit a{color:#fff;text-decoration:underline}
 @media(max-width:560px){.img-hero{padding:26px 18px 22px}}
 </style>
+<style>
+/* v22 image completion */
+.img-strip{position:relative;border-radius:18px;overflow:hidden;margin:18px 0 14px;padding:30px 22px 24px;background:linear-gradient(135deg,#14342f,#1f5a4d 55%,#df7326 140%);color:#fffdf6;isolation:isolate}
+.img-strip>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.img-strip::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(10,32,28,.88) 0%,rgba(20,52,47,.72) 55%,rgba(20,52,47,.38) 100%)}
+.img-strip h2,.img-strip-title{color:#fffdf6;margin:0 0 .35em;font-size:1.6rem;font-weight:800;line-height:1.25;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.img-strip p{color:#f3efe4;margin:0;max-width:62ch;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.img-strip .img-card-credit{margin-top:14px}
+@media(max-width:560px){.img-strip{padding:24px 18px 20px}}
+</style>
 </head>
 <body>
 
@@ -409,10 +419,11 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 <p class="img-card-credit">Chandrakhani Pass meadows. Photo: <a href="https://commons.wikimedia.org/wiki/File:Chandrakhani_pass_1,_himachal_pradesh.jpg" >Premdasan</a>, CC BY-SA 4.0, via Wikimedia Commons</p>
 </section>
 
-<section class="card" aria-label="Operator true cost">
+<section class="card img-card" aria-label="Operator true cost" style="background-image:linear-gradient(100deg,rgba(10,32,28,.88),rgba(20,52,47,.55)),url('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Balu%2C_Biskeri_Thaj_Camp_on_Sar_Pass_Trek.jpg/1280px-Balu%2C_Biskeri_Thaj_Camp_on_Sar_Pass_Trek.jpg')">
 <h2>What does a trek package really cost?</h2>
 <p class="sub">Headline prices rarely include GST, transport to the trailhead, offloading, insurance, entry fees and gear rental. See the itemised true total for five popular treks, from published operator prices checked in December 2026.</p>
 <a href="true-cost.html" style="display:inline-block;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:12px">Operator true cost →</a>
+<p class="img-card-credit">Camp on the Sar Pass trek. Photo: <a href="https://commons.wikimedia.org/wiki/File:Balu,_Biskeri_Thaj_Camp_on_Sar_Pass_Trek.jpg" >balu</a>, CC BY 4.0, via Wikimedia Commons</p>
 </section>
 
 <section class="card img-card" aria-label="Permits and road status" style="background-image:linear-gradient(100deg,rgba(10,32,28,.88),rgba(20,52,47,.55)),url('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Key_Monastery_-_Spiti_-Himachal_Pradesh_MG_6796.jpg/1280px-Key_Monastery_-_Spiti_-Himachal_Pradesh_MG_6796.jpg')">
@@ -429,10 +440,11 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 <a href="fitness-prep.html" style="display:inline-block;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:12px">Fitness prep plans →</a>
 <p class="img-card-credit">Himalayan ranges from Nag Tibba summit. Photo: <a href="https://commons.wikimedia.org/wiki/File:Clear_blue_skies_and_Himalayas_(16229212281).jpg" >Ashish Gupta</a>, CC BY 2.0, via Wikimedia Commons</p>
 </section>
-<section class="card" aria-label="Trek gear rent vs buy">
+<section class="card img-card" aria-label="Trek gear rent vs buy" style="background-image:linear-gradient(100deg,rgba(10,32,28,.88),rgba(20,52,47,.55)),url('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Morning_beas_kund_trek.jpg/1280px-Morning_beas_kund_trek.jpg')">
 <h2>Rent or buy your trek gear?</h2>
 <p class="sub">Compare rental ranges in Manali, Kasol, Kaza and Rishikesh/Dehradun with typical buy prices for shoes, jacket, poles, backpack, microspikes and sleeping bag — and see your break-even point. Planning estimates checked December 2026.</p>
 <a href="gear-rent-vs-buy.html" style="display:inline-block;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:12px">Gear rent vs buy calculator →</a>
+<p class="img-card-credit">On the Beas Kund trek. Photo: <a href="https://commons.wikimedia.org/wiki/File:Morning_beas_kund_trek.jpg" >Gxyd</a>, CC BY-SA 4.0, via Wikimedia Commons</p>
 </section>
 
 <!-- ===== VISUAL CARDS ===== -->
@@ -448,6 +460,13 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
   </div>
   <div class="cards" id="tripCards"></div>
 </section>
+
+<div class="img-strip" aria-label="Budget planner">
+  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/A_Morning_in_Chandratal.jpg/1280px-A_Morning_in_Chandratal.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.style.display='none'">
+  <p class="img-strip-title">Budget planner — exact cost per person</p>
+  <p>Pick a trek or road circuit, set your group size and dates, and get an honest per-person budget with a WhatsApp-ready cost split.</p>
+  <p class="img-card-credit">Chandratal Lake. Photo: <a href="https://commons.wikimedia.org/wiki/File:A_Morning_in_Chandratal.jpg" >Mahendra Pal Singh</a>, CC BY-SA 4.0, via Wikimedia Commons</p>
+</div>
 
 <section class="grid grid-planner" id="planner" aria-label="Trek and road trip planner">
   <div class="card">
@@ -661,9 +680,13 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 </section>
 
 <section class="guide" id="calendar" aria-label="Seasonal trekking calendar and guide">
+  <div class="img-strip">
+  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Himalayas_from_Kedarkantha_Summit.jpg/1280px-Himalayas_from_Kedarkantha_Summit.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.style.display='none'">
   <h2>Seasonal Trekking Calendar: Best Months in Himachal &amp; Ladakh</h2>
   <p>The biggest factor in a Himalayan trip is not budget — it is season. Short treks below
     3,000 m work most of the year, while passes above 3,500 m have a short, precious window.</p>
+  <p class="img-card-credit">Himalayan ranges from Kedarkantha summit. Photo: <a href="https://commons.wikimedia.org/wiki/File:Himalayas_from_Kedarkantha_Summit.jpg" >Atulbhats</a>, CC BY-SA 4.0, via Wikimedia Commons</p>
+  </div>
   <div class="table-wrap"><table>
     <thead><tr><th>Season</th><th>Best for</th><th>Avoid / caution</th></tr></thead>
     <tbody>
