@@ -488,6 +488,10 @@ p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
  ]
 }
 </script>
+<style id="empty-state-css">
+.btn:disabled,.mobile-bar button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+select:invalid{color:var(--muted)}
+</style>
 </head>
 <body>
 
@@ -575,8 +579,8 @@ p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
       <img id="calcBannerImg" src="" alt="Selected trek or road trip"
            onerror="this.style.display='none'">
       <div class="calc-banner-text">
-        <b id="calcBannerTitle">Hampta Pass Trek</b>
-        <span id="calcBannerSub">Best months: Jun, Sep–early Oct</span>
+        <b id="calcBannerTitle">Pick a trek or circuit</b>
+        <span id="calcBannerSub">Your exact cost will appear here.</span>
       </div>
     </div>
 
@@ -587,10 +591,11 @@ p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
       <div><label for="startDate">Start date (optional)</label>
         <input type="date" id="startDate"></div>
       <div><label for="season">Travel season</label>
-        <select id="season">
+        <select id="season" required>
+          <option value="" selected>Select season</option>
           <option value="spring">Spring / Summer (Mar – Jun)</option>
           <option value="monsoon">Monsoon (Jul – Aug)</option>
-          <option value="autumn" selected>Autumn (Sep – Nov)</option>
+          <option value="autumn">Autumn (Sep – Nov)</option>
           <option value="winter">Winter Snow (Dec – Feb)</option>
         </select></div>
     </div>
@@ -602,7 +607,8 @@ p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
 
     <div class="panel" id="panelTrek" role="tabpanel" aria-labelledby="tabTrek">
       <label for="trek">Select trek</label>
-      <select id="trek">
+      <select id="trek" required>
+        <option value="" selected>Select a trek</option>
         <optgroup label="Short / Weekend Treks">
           <option value="triund">Triund (Dharamshala)</option>
           <option value="prashar">Prashar Lake (Mandi)</option>
@@ -613,7 +619,7 @@ p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
           <option value="churdhar">Churdhar Peak (Sirmaur)</option>
         </optgroup>
         <optgroup label="Big / Multi-Day Treks">
-          <option value="hampta" selected>Hampta Pass (Manali → Lahaul)</option>
+          <option value="hampta">Hampta Pass (Manali → Lahaul)</option>
           <option value="bhrigu">Bhrigu Lake (Manali)</option>
           <option value="sar">Sar Pass (Kasol)</option>
           <option value="beas">Beas Kund (Manali)</option>
@@ -623,25 +629,28 @@ p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
       </select>
       <div class="row2">
         <div><label for="hub">Starting hub</label>
-          <select id="hub">
-            <option value="Delhi" selected>Delhi</option>
+          <select id="hub" required>
+            <option value="" selected>Select starting hub</option>
+            <option value="Delhi">Delhi</option>
             <option value="Chandigarh">Chandigarh</option>
             <option value="Shimla">Shimla</option>
             <option value="Manali">Manali</option>
           </select></div>
         <div><label for="trekGroup">Group size</label>
-          <input type="number" id="trekGroup" min="1" max="30" value="4" inputmode="numeric"></div>
+          <input type="number" id="trekGroup" min="1" max="30" placeholder="e.g. 4" inputmode="numeric"></div>
       </div>
       <div class="row2">
         <div><label for="trekStyle">Travel style</label>
-          <select id="trekStyle">
-            <option value="guided" selected>Guided Trek Package</option>
+          <select id="trekStyle" required>
+            <option value="" selected>Select travel style</option>
+            <option value="guided">Guided Trek Package</option>
             <option value="diy">DIY / Local Bus</option>
           </select></div>
         <div><label for="fitness">Your fitness / experience</label>
-          <select id="fitness">
+          <select id="fitness" required>
+            <option value="" selected>Select fitness / experience</option>
             <option value="beginner">Beginner (first trek)</option>
-            <option value="regular" selected>Regular (few treks done)</option>
+            <option value="regular">Regular (few treks done)</option>
             <option value="experienced">Experienced (high altitude done)</option>
           </select></div>
       </div>
@@ -651,35 +660,38 @@ p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
 
     <div class="panel" id="panelRoad" role="tabpanel" aria-labelledby="tabRoad" hidden>
       <label for="circuit">Select circuit</label>
-      <select id="circuit">
-        <option value="spiti" selected>Spiti Valley Circuit (Shimla – Kaza – Manali)</option>
+      <select id="circuit" required>
+        <option value="" selected>Select a circuit</option>
+        <option value="spiti">Spiti Valley Circuit (Shimla – Kaza – Manali)</option>
         <option value="leh">Manali – Leh Highway (+ Nubra / Pangong)</option>
         <option value="kinnaur">Shimla – Kinnaur – Chitkul</option>
         <option value="jibhi">Jibhi – Tirthan – Jalori Pass</option>
       </select>
       <div class="row2">
         <div><label for="vehicle">Vehicle type</label>
-          <select id="vehicle">
+          <select id="vehicle" required>
+            <option value="" selected>Select vehicle type</option>
             <option value="hatch">Hatchback / Sedan (~14 km/L)</option>
-            <option value="suv" selected>SUV 4x4 (~10 km/L)</option>
+            <option value="suv">SUV 4x4 (~10 km/L)</option>
             <option value="bike">Rental Bike (~28 km/L + rent)</option>
             <option value="bus">HRTC Bus / Shared Cab</option>
           </select></div>
         <div><label for="stayStyle">Stay &amp; food style</label>
-          <select id="stayStyle">
-            <option value="budget" selected>Budget (homestays, dhabas)</option>
+          <select id="stayStyle" required>
+            <option value="" selected>Select stay &amp; food style</option>
+            <option value="budget">Budget (homestays, dhabas)</option>
             <option value="comfort">Comfort (good hotels, cafés)</option>
             <option value="premium">Premium (resorts)</option>
           </select></div>
       </div>
       <div class="row2">
         <div><label for="riders">Number of riders</label>
-          <input type="number" id="riders" min="1" max="30" value="4" inputmode="numeric"></div>
+          <input type="number" id="riders" min="1" max="30" placeholder="e.g. 4" inputmode="numeric"></div>
         <div><label for="roadDays">Trip days</label>
-          <input type="number" id="roadDays" min="1" max="30" value="8" inputmode="numeric"></div>
+          <input type="number" id="roadDays" min="1" max="30" placeholder="e.g. 8" inputmode="numeric"></div>
       </div>
       <label for="fuelPrice">Fuel price (₹ per litre)</label>
-      <input type="number" id="fuelPrice" min="50" max="200" value="106" inputmode="numeric">
+      <input type="number" id="fuelPrice" min="50" max="200" placeholder="e.g. 106" inputmode="numeric">
       <p class="hint htp-callout htp-note-c">Edit this to the pump rate on your route for an exact fuel split.</p>
     </div>
 
@@ -697,11 +709,11 @@ p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
 
   <div class="card sticky" aria-live="polite">
     <h2>2. Your plan &amp; cost split</h2>
-    <p class="sub" id="summaryLine">—</p>
+    <p class="sub" id="summaryLine">Pick a trek or circuit above to see your exact cost.</p>
     <div class="total-box">
       <div class="label">Total estimated cost (whole group)</div>
-      <div class="amount" id="totalAmt">₹0</div>
-      <div class="per" id="perPersonAmt">₹0 per person</div>
+      <div class="amount" id="totalAmt">—</div>
+      <div class="per" id="perPersonAmt">Your cost will appear here</div>
     </div>
     <div class="stats" id="statGrid"></div>
 
@@ -732,20 +744,20 @@ p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
     </div>
     <div class="assumptions" id="assumptions"></div>
 
-    <button class="btn btn-primary copy-plan" type="button">📋 Copy Full Plan for WhatsApp</button>
-    <button class="btn btn-wa" id="waBtn" type="button">Open in WhatsApp</button>
+    <button class="btn btn-primary copy-plan" type="button" disabled>📋 Copy Full Plan for WhatsApp</button>
+    <button class="btn btn-wa" id="waBtn" type="button" disabled>Open in WhatsApp</button>
     <div class="btn-row">
-      <button class="btn btn-ghost" id="linkBtn" type="button">🔗 Copy plan link</button>
-      <button class="btn btn-ghost" id="downloadBtn" type="button">⬇ Download plan (.txt)</button>
+      <button class="btn btn-ghost" id="linkBtn" type="button" disabled>🔗 Copy plan link</button>
+      <button class="btn btn-ghost" id="downloadBtn" type="button" disabled>⬇ Download plan (.txt)</button>
     </div>
-    <button class="btn btn-ghost" id="printBtn" type="button">Print / Save as PDF</button>
+    <button class="btn btn-ghost" id="printBtn" type="button" disabled>Print / Save as PDF</button>
   </div>
 </section>
 
 <section class="grid grid-two" id="checklist" aria-label="Packing checklist and recommended gear">
   <div class="card">
     <h2>3. Smart gear checklist</h2>
-    <p class="sub" id="checklistSub">Generated for your trek/trip and season.</p>
+    <p class="sub" id="checklistSub">Pick a trek or circuit and your checklist will be generated here.</p>
     <div class="progress-wrap" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
     <div class="progress-text" id="progressText">0% packed</div>
     <div id="checklistBox"></div>
@@ -896,8 +908,8 @@ p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
 </footer>
 
 <div class="mobile-bar" aria-label="Quick share">
-  <div class="price"><b id="mobilePrice">₹0 / person</b><span id="mobilePlanName">Hampta Pass Trek</span></div>
-  <button class="copy-plan" type="button">📋 Copy for WhatsApp</button>
+  <div class="price"><b id="mobilePrice">—</b><span id="mobilePlanName">Pick a trek or circuit</span></div>
+  <button class="copy-plan" type="button" disabled>📋 Copy for WhatsApp</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1060,6 +1072,7 @@ function renderCards(){
   $("tripCards").innerHTML=html;
   document.querySelectorAll(".trip-card").forEach(function(card){
     card.addEventListener("click",function(){
+      lastFilledKey=null;
       if(card.dataset.mode==="trek"){$("trek").value=card.dataset.key;setMode("trek")}
       else{$("circuit").value=card.dataset.key;
            $("roadDays").value=CIRCUITS[card.dataset.key].ideal;setMode("road")}
@@ -1326,6 +1339,7 @@ function renderResult(o){
   renderWarnings(o.ctx);
   o.groups=renderChecklist(o.ctx);
   last=o;
+  setShareEnabled(true);
   syncActiveCard();
   updateHash();
 }
@@ -1441,7 +1455,84 @@ function calcRoad(season){
   });
 }
 
+
+/* ---------- Empty first-visit state ---------- */
+var EMPTY_TXT={"pick": "Pick a trek or circuit above to see your exact cost.", "missing": "Almost there — still needed: ", "banner": "Pick a trek or circuit", "bannerSub": "Your exact cost will appear here.", "per": "Your cost will appear here", "checklist": "Pick a trek or circuit and your smart gear checklist will appear here.", "checklistSub": "Pick a trek or circuit and your checklist will be generated here.", "packed": "0% packed", "season": "travel season", "trek": "a trek", "hub": "starting hub", "group": "group size", "style": "travel style", "fitness": "fitness / experience", "circuit": "a circuit", "vehicle": "vehicle type", "stay": "stay & food style", "riders": "number of riders", "days": "trip days", "fuel": "fuel price"};
+var lastFilledKey=null;
+function validNum(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0}
+function setShareEnabled(on){
+  document.querySelectorAll(".copy-plan").forEach(function(b){b.disabled=!on});
+  ["waBtn","linkBtn","downloadBtn","printBtn"].forEach(function(id){$(id).disabled=!on});
+}
+function fillDefaults(){
+  if(!$("season").value)$("season").value="autumn";
+  if(mode==="trek"){
+    if(!$("hub").value)$("hub").value="Delhi";
+    if(!validNum("trekGroup"))$("trekGroup").value=4;
+    if(!$("trekStyle").value)$("trekStyle").value="guided";
+    if(!$("fitness").value)$("fitness").value="regular";
+  }else{
+    if(!$("vehicle").value)$("vehicle").value="suv";
+    if(!$("stayStyle").value)$("stayStyle").value="budget";
+    if(!validNum("riders"))$("riders").value=4;
+    if(!validNum("roadDays"))$("roadDays").value=CIRCUITS[$("circuit").value].ideal;
+    if(!validNum("fuelPrice"))$("fuelPrice").value=106;
+  }
+}
+function missingFields(){
+  var miss=[];
+  if(!$("season").value)miss.push(EMPTY_TXT.season);
+  if(mode==="trek"){
+    if(!TREKS[$("trek").value])miss.push(EMPTY_TXT.trek);
+    if(!$("hub").value)miss.push(EMPTY_TXT.hub);
+    if(!validNum("trekGroup"))miss.push(EMPTY_TXT.group);
+    if(!$("trekStyle").value)miss.push(EMPTY_TXT.style);
+    if(!$("fitness").value)miss.push(EMPTY_TXT.fitness);
+  }else{
+    if(!CIRCUITS[$("circuit").value])miss.push(EMPTY_TXT.circuit);
+    if(!$("vehicle").value)miss.push(EMPTY_TXT.vehicle);
+    if(!$("stayStyle").value)miss.push(EMPTY_TXT.stay);
+    if(!validNum("riders"))miss.push(EMPTY_TXT.riders);
+    if(!validNum("roadDays"))miss.push(EMPTY_TXT.days);
+    if(!validNum("fuelPrice"))miss.push(EMPTY_TXT.fuel);
+  }
+  return miss;
+}
+function renderEmpty(miss){
+  last=null;
+  var noPick=mode==="trek"?!TREKS[$("trek").value]:!CIRCUITS[$("circuit").value];
+  $("summaryLine").textContent=noPick?EMPTY_TXT.pick:EMPTY_TXT.missing+miss.join(", ");
+  $("totalAmt").textContent="—";
+  $("perPersonAmt").textContent=EMPTY_TXT.per;
+  $("mobilePrice").textContent="—";
+  $("mobilePlanName").textContent=EMPTY_TXT.banner;
+  $("statGrid").innerHTML="";
+  var banner=$("calcBanner"),bimg=$("calcBannerImg");
+  banner.className="calc-banner grad-low";
+  bimg.dataset.key="";bimg.style.display="none";bimg.removeAttribute("src");
+  $("calcBannerTitle").textContent=EMPTY_TXT.banner;
+  $("calcBannerSub").textContent=EMPTY_TXT.bannerSub;
+  $("elevFill").style.width="0%";$("elevLabel").textContent="—";
+  $("diffFill").style.width="0%";$("diffLabel").textContent="—";
+  $("meterExplain").textContent="";
+  $("breakdown").innerHTML="";$("itineraryList").innerHTML="";
+  $("assumptions").textContent="";$("factChips").innerHTML="";
+  $("routeNote").textContent="";
+  $("amsAlert").hidden=true;$("seasonAlert").hidden=true;
+  $("checklistBox").innerHTML="<p class='sub'>"+EMPTY_TXT.checklist+"</p>";
+  $("progressBar").style.width="0%";
+  $("progressText").textContent=EMPTY_TXT.packed;
+  $("checklistSub").textContent=EMPTY_TXT.checklistSub;
+  setShareEnabled(false);
+  syncActiveCard();
+}
+
 function calculate(){
+  var key=mode==="trek"?$("trek").value:$("circuit").value;
+  var validKey=mode==="trek"?!!TREKS[key]:!!CIRCUITS[key];
+  if(validKey&&lastFilledKey!==mode+":"+key){fillDefaults();lastFilledKey=mode+":"+key}
+  var miss=missingFields();
+  if(miss.length){renderEmpty(miss);return}
   var season=$("season").value;
   if(mode==="trek")calcTrek(season);else calcRoad(season);
 }
@@ -1528,25 +1619,29 @@ $("startDate").addEventListener("change",function(){
   calculate();
 });
 $("circuit").addEventListener("change",function(){
-  $("roadDays").value=CIRCUITS[this.value].ideal;calculate();
+  if(CIRCUITS[this.value])$("roadDays").value=CIRCUITS[this.value].ideal;calculate();
 });
 document.querySelectorAll(".copy-plan").forEach(function(btn){
   btn.addEventListener("click",function(){
+    if(!last){toast(EMPTY_TXT.pick);return}
     copyText(buildSummary()).then(function(){
       toast("Full plan copied — paste it into WhatsApp ✅");
     }).catch(function(){toast("Copy failed here — use “Open in WhatsApp” instead.")});
   });
 });
 $("waBtn").addEventListener("click",function(){
+  if(!last){toast(EMPTY_TXT.pick);return}
   window.open("https://wa.me/?text="+encodeURIComponent(buildSummary()),"_blank","noopener");
 });
 $("linkBtn").addEventListener("click",function(){
+  if(!last){toast(EMPTY_TXT.pick);return}
   updateHash();
   copyText(location.href).then(function(){
     toast("Plan link copied — anyone opening it sees your exact selections 🔗");
   }).catch(function(){toast("Could not copy link on this browser.")});
 });
 $("downloadBtn").addEventListener("click",function(){
+  if(!last){toast(EMPTY_TXT.pick);return}
   var blob=new Blob([buildSummary().replace(/\*/g,"")],{type:"text/plain;charset=utf-8"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download="himachal-ladakh-plan.txt";
