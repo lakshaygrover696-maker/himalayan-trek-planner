@@ -1,0 +1,19 @@
+{
+ "name": "Himalayan Trek Planner",
+ "short_name": "Trek Planner",
+ "description": "Honest Himachal & Ladakh trek and road trip planning: costs, seasons, permits, road status and safety.",
+ "lang": "en",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#f3efe4",
+ "theme_color": "#14342f",
+ "icons": [
+  {
+   "src": "logo.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}

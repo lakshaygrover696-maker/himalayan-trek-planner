@@ -353,8 +353,10 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 @media print{.hero-nav,.btn,.tabs,.toast,.mobile-bar,.filters{display:none!important}
   main{margin-top:0}.card{box-shadow:none}body{padding-bottom:0}}
 </style>
-<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../logo.svg">
 <link rel="apple-touch-icon" href="../logo.svg">
+<meta name="msapplication-TileColor" content="#14342f">
+<link rel="manifest" href="../manifest.webmanifest">
 <style>
 /* v21 image heroes */
 .img-hero{position:relative;border-radius:18px;overflow:hidden;margin:14px 0 22px;padding:34px 22px 26px;background:linear-gradient(135deg,#14342f,#1f5a4d 55%,#df7326 140%);color:#fffdf6;isolation:isolate}
@@ -447,6 +449,37 @@ p.note.htp-callout,p.src.htp-callout{font-size:.92rem!important}
 @media(max-width:560px){.wrap h2{font-size:1.24rem}.wrap td,.wrap th{padding:9px 10px}.wrap .itin-table td:first-child{white-space:normal;min-width:92px}}
 @media(prefers-reduced-motion:reduce){.cta,.btn,.rtm-btn{transition:none}}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://himalyantrekplanner.in/#organization",
+   "name": "Himalayan Trek Planner",
+   "url": "https://himalyantrekplanner.in/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://himalyantrekplanner.in/logo.svg"
+   },
+   "email": "himalayantrekplanner@gmail.com",
+   "sameAs": [
+    "https://www.instagram.com/umesh_thakur_._/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://himalyantrekplanner.in/#website",
+   "name": "Himalayan Trek Planner",
+   "url": "https://himalyantrekplanner.in/hi/",
+   "publisher": {
+    "@id": "https://himalyantrekplanner.in/#organization"
+   },
+   "inLanguage": "hi"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
