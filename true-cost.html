@@ -78,12 +78,29 @@ label.sel{display:block;font-weight:700;color:var(--pine);margin:0 0 6px}
 </style>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="logo.svg">
+<style>
+/* v21 image heroes */
+.img-hero{position:relative;border-radius:18px;overflow:hidden;margin:14px 0 22px;padding:34px 22px 26px;background:linear-gradient(135deg,#14342f,#1f5a4d 55%,#df7326 140%);color:#fffdf6;isolation:isolate}
+.img-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.img-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(10,32,28,.88) 0%,rgba(20,52,47,.72) 55%,rgba(20,52,47,.38) 100%)}
+.img-hero h1{color:#fffdf6;margin:0 0 .35em;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.img-hero p{color:#f3efe4;margin:0;max-width:62ch;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.img-hero p b{color:#fff}
+.img-credit{font-size:.78rem;color:#5d6d67;margin:-14px 2px 20px}
+.img-credit a{color:#1f5a4d}
+.img-card{background-size:cover;background-position:center;color:#fffdf6}
+.img-card h2{color:#fffdf6;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.img-card .sub{color:#f3efe4;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.img-card-credit{font-size:.75rem;color:#e8e0c8;margin:12px 0 0}
+.img-card-credit a{color:#fff;text-decoration:underline}
+@media(max-width:560px){.img-hero{padding:26px 18px 22px}}
+</style>
 </head>
 <body>
 <div class="wrap">
 <nav><a href="./" aria-label="Himalayan Trek Planner home"><img src="logo.svg" alt="Himalayan Trek Planner logo" width="40" height="40" style="width:40px;height:40px;border-radius:10px;vertical-align:middle;margin-right:8px"></a><a href="./">← Himachal &amp; Ladakh Trek Planner</a> · <a href="hi/true-cost.html">हिंदी</a></nav>
-<h1>Operator true cost: what a trek package really costs</h1>
-<p>A headline price of ₹999 or ₹7,500 is rarely the amount you finally pay. GST, transport to the trailhead, backpack offloading, trek insurance, entry fees paid in cash and gear rental are often extra — and they can add 20% or more to the advertised figure — on a ₹999 short trek, the extras can exceed the headline price itself. Pick a trek and an operator below to see the itemised true total, using published prices we checked in December 2026, and compare it with our own guide estimate.</p>
+<div class="img-hero"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Balu%2C_Biskeri_Thaj_Camp_on_Sar_Pass_Trek.jpg/1280px-Balu%2C_Biskeri_Thaj_Camp_on_Sar_Pass_Trek.jpg" alt="Trek camp on the Sar Pass trail" loading="eager" decoding="async" onerror="this.style.display='none'"><h1>Operator true cost: what a trek package really costs</h1><p>A headline price of ₹999 or ₹7,500 is rarely the amount you finally pay. GST, transport to the trailhead, backpack offloading, trek insurance, entry fees paid in cash and gear rental are often extra — and they can add 20% or more to the advertised figure — on a ₹999 short trek, the extras can exceed the headline price itself. Pick a trek and an operator below to see the itemised true total, using published prices we checked in December 2026, and compare it with our own guide estimate.</p></div>
+<p class="img-credit">Camp on the Sar Pass trek. Photo: <a href="https://commons.wikimedia.org/wiki/File:Balu,_Biskeri_Thaj_Camp_on_Sar_Pass_Trek.jpg" >balu</a>, CC BY 4.0, via Wikimedia Commons</p>
 
 <div class="panel">
 <label class="sel" for="trekSel">Choose a trek</label>

@@ -355,6 +355,23 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 </style>
 <link rel="icon" type="image/svg+xml" href="../logo.svg">
 <link rel="apple-touch-icon" href="../logo.svg">
+<style>
+/* v21 image heroes */
+.img-hero{position:relative;border-radius:18px;overflow:hidden;margin:14px 0 22px;padding:34px 22px 26px;background:linear-gradient(135deg,#14342f,#1f5a4d 55%,#df7326 140%);color:#fffdf6;isolation:isolate}
+.img-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.img-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(10,32,28,.88) 0%,rgba(20,52,47,.72) 55%,rgba(20,52,47,.38) 100%)}
+.img-hero h1{color:#fffdf6;margin:0 0 .35em;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.img-hero p{color:#f3efe4;margin:0;max-width:62ch;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.img-hero p b{color:#fff}
+.img-credit{font-size:.78rem;color:#5d6d67;margin:-14px 2px 20px}
+.img-credit a{color:#1f5a4d}
+.img-card{background-size:cover;background-position:center;color:#fffdf6}
+.img-card h2{color:#fffdf6;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.img-card .sub{color:#f3efe4;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.img-card-credit{font-size:.75rem;color:#e8e0c8;margin:12px 0 0}
+.img-card-credit a{color:#fff;text-decoration:underline}
+@media(max-width:560px){.img-hero{padding:26px 18px 22px}}
+</style>
 </head>
 <body>
 
@@ -372,27 +389,27 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
       <a href="#explore">ट्रिप देखें</a><a href="#planner">कैलकुलेटर</a>
       <a href="#checklist">गियर चेकलिस्ट</a><a href="#calendar">मौसम कैलेंडर</a><a href="#faq">आम सवाल</a><a href="/">English</a>
     </nav>
-    <section aria-label="अपना ट्रेक खोजें" style="margin-top:18px;background:rgba(255,253,246,.96);color:#182320;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(20,52,47,.25);max-width:640px">
-      <h2 style="margin:0 0 6px;font-size:1.25rem;line-height:1.35;color:#14342f">समझ नहीं आ रहा कौन-सा ट्रेक आपके ग्रुप के लिए सही है?</h2>
-      <p style="margin:0 0 14px;color:#5d6d67">ग्रुप की फिटनेस, बजट, दिन और यात्रा का महीना बताएं — हम सबसे अच्छे विकल्प और एक ट्रेक जिससे बचना चाहिए, वजह सहित बताएंगे।</p>
+    <section aria-label="अपना ट्रेक खोजें" style="margin-top:18px;background:linear-gradient(100deg,rgba(10,32,28,.88),rgba(20,52,47,.55)),url('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Chandrakhani_pass_1%2C_himachal_pradesh.jpg/1280px-Chandrakhani_pass_1%2C_himachal_pradesh.jpg');background-size:cover;background-position:center;color:#fffdf6;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(20,52,47,.25);max-width:640px">
+      <h2 style="margin:0 0 6px;font-size:1.25rem;line-height:1.35;color:#fffdf6">समझ नहीं आ रहा कौन-सा ट्रेक आपके ग्रुप के लिए सही है?</h2>
+      <p style="margin:0 0 14px;color:#f3efe4">ग्रुप की फिटनेस, बजट, दिन और यात्रा का महीना बताएं — हम सबसे अच्छे विकल्प और एक ट्रेक जिससे बचना चाहिए, वजह सहित बताएंगे।</p>
       <a href="find-your-trek.html" style="display:inline-block;background:#df7326;color:#fff;font-weight:700;text-decoration:none;padding:15px 22px;border-radius:14px;font-size:1.05rem;min-height:52px">अपना ट्रेक खोजें →</a>
-    </section>
+    <p class="img-card-credit">Chandrakhani Pass meadows. Photo: <a href="https://commons.wikimedia.org/wiki/File:Chandrakhani_pass_1,_himachal_pradesh.jpg" >Premdasan</a>, CC BY-SA 4.0, via Wikimedia Commons</p></section>
     <section aria-label="ऑपरेटर असली खर्च" style="margin-top:18px;background:rgba(255,253,246,.96);color:#182320;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(20,52,47,.25);max-width:640px">
       <h2 style="margin:0 0 6px;font-size:1.25rem;line-height:1.35;color:#14342f">ट्रेक पैकेज की असली कीमत क्या होती है?</h2>
       <p style="margin:0 0 14px;color:#5d6d67">हेडलाइन कीमतों में GST, ट्रेलहेड तक परिवहन, ऑफलोडिंग, बीमा, प्रवेश शुल्क और गियर किराया अक्सर शामिल नहीं होता। पाँच लोकप्रिय ट्रेक का मद-वार असली कुल देखें — दिसंबर 2026 में जाँची गई प्रकाशित ऑपरेटर कीमतों से।</p>
       <a href="true-cost.html" style="display:inline-block;background:#df7326;color:#fff;font-weight:700;text-decoration:none;padding:15px 22px;border-radius:14px;font-size:1.05rem;min-height:52px">ऑपरेटर असली खर्च →</a>
     </section>
-    <section aria-label="परमिट और सड़क स्थिति" style="margin-top:18px;background:rgba(255,253,246,.96);color:#182320;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(20,52,47,.25);max-width:640px">
-      <h2 style="margin:0 0 6px;font-size:1.25rem;line-height:1.35;color:#14342f">बुकिंग से पहले: परमिट और सड़क स्थिति</h2>
-      <p style="margin:0 0 14px;color:#5d6d67">रोहतांग वाहन परमिट, स्पीति इनर-लाइन नियम, फूलों की घाटी प्रवेश, लद्दाख पर्यावरण शुल्क — और अभी कौन-से दर्रे खुले हैं। 25 दिसंबर 2026 को जाँचा गया; यात्रा से पहले हमेशा पुष्ट करें।</p>
+    <section aria-label="परमिट और सड़क स्थिति" style="margin-top:18px;background:linear-gradient(100deg,rgba(10,32,28,.88),rgba(20,52,47,.55)),url('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Key_Monastery_-_Spiti_-Himachal_Pradesh_MG_6796.jpg/1280px-Key_Monastery_-_Spiti_-Himachal_Pradesh_MG_6796.jpg');background-size:cover;background-position:center;color:#fffdf6;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(20,52,47,.25);max-width:640px">
+      <h2 style="margin:0 0 6px;font-size:1.25rem;line-height:1.35;color:#fffdf6">बुकिंग से पहले: परमिट और सड़क स्थिति</h2>
+      <p style="margin:0 0 14px;color:#f3efe4">रोहतांग वाहन परमिट, स्पीति इनर-लाइन नियम, फूलों की घाटी प्रवेश, लद्दाख पर्यावरण शुल्क — और अभी कौन-से दर्रे खुले हैं। 25 दिसंबर 2026 को जाँचा गया; यात्रा से पहले हमेशा पुष्ट करें।</p>
       <a href="permits.html" style="display:inline-block;background:#df7326;color:#fff;font-weight:700;text-decoration:none;padding:15px 22px;border-radius:14px;font-size:1.05rem;min-height:52px;margin:0 8px 8px 0">परमिट समझें →</a>
       <a href="road-status.html" style="display:inline-block;background:#14342f;color:#fff;font-weight:700;text-decoration:none;padding:15px 22px;border-radius:14px;font-size:1.05rem;min-height:52px">सड़क स्थिति →</a>
-    </section>
-    <section aria-label="ट्रेक फिटनेस तैयारी" style="margin-top:18px;background:rgba(255,253,246,.96);color:#182320;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(20,52,47,.25);max-width:640px">
-      <h2 style="margin:0 0 6px;font-size:1.25rem;line-height:1.35;color:#14342f">क्या आप अपने ट्रेक के लिए पर्याप्त फिट हैं?</h2>
-      <p style="margin:0 0 14px;color:#5d6d67">तैयारी की स्वयं-जाँच और आसान, मध्यम व ऊँचे ट्रेक के लिए ईमानदार 4-सप्ताह तैयारी योजनाएँ — चलना, सीढ़ियाँ और शक्ति, जिम ज़रूरी नहीं। फिटनेस मदद करती है, लेकिन ऊँचाई की बीमारी नहीं रोकती; पेज दोनों समझाता है।</p>
+    <p class="img-card-credit">Key Monastery, Spiti Valley. Photo: <a href="https://commons.wikimedia.org/wiki/File:Key_Monastery_-_Spiti_-Himachal_Pradesh_MG_6796.jpg" >Prasad Gaude</a>, CC BY-SA 4.0, via Wikimedia Commons</p></section>
+    <section aria-label="ट्रेक फिटनेस तैयारी" style="margin-top:18px;background:linear-gradient(100deg,rgba(10,32,28,.88),rgba(20,52,47,.55)),url('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Clear_blue_skies_and_Himalayas_%2816229212281%29.jpg/1280px-Clear_blue_skies_and_Himalayas_%2816229212281%29.jpg');background-size:cover;background-position:center;color:#fffdf6;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(20,52,47,.25);max-width:640px">
+      <h2 style="margin:0 0 6px;font-size:1.25rem;line-height:1.35;color:#fffdf6">क्या आप अपने ट्रेक के लिए पर्याप्त फिट हैं?</h2>
+      <p style="margin:0 0 14px;color:#f3efe4">तैयारी की स्वयं-जाँच और आसान, मध्यम व ऊँचे ट्रेक के लिए ईमानदार 4-सप्ताह तैयारी योजनाएँ — चलना, सीढ़ियाँ और शक्ति, जिम ज़रूरी नहीं। फिटनेस मदद करती है, लेकिन ऊँचाई की बीमारी नहीं रोकती; पेज दोनों समझाता है।</p>
       <a href="fitness-prep.html" style="display:inline-block;background:#df7326;color:#fff;font-weight:700;text-decoration:none;padding:15px 22px;border-radius:14px;font-size:1.05rem;min-height:52px">फिटनेस तैयारी योजनाएँ →</a>
-    </section>
+    <p class="img-card-credit">Himalayan ranges from Nag Tibba summit. Photo: <a href="https://commons.wikimedia.org/wiki/File:Clear_blue_skies_and_Himalayas_(16229212281).jpg" >Ashish Gupta</a>, CC BY 2.0, via Wikimedia Commons</p></section>
     <section aria-label="ट्रेक गियर किराया या खरीद" style="margin-top:18px;background:rgba(255,253,246,.96);color:#182320;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(20,52,47,.25);max-width:640px">
       <h2 style="margin:0 0 6px;font-size:1.25rem;line-height:1.35;color:#14342f">ट्रेक गियर किराए पर लें या खरीदें?</h2>
       <p style="margin:0 0 14px;color:#5d6d67">मनाली, कसोल, काज़ा और ऋषिकेश/देहरादून के किराए की रेंज की तुलना जूते, जैकेट, पोल, बैग, माइक्रोस्पाइक्स और स्लीपिंग बैग की सामान्य खरीद कीमतों से करें — और अपना ब्रेक-ईवन बिंदु देखें। दिसंबर 2026 में जाँचे गए योजना अनुमान।</p>
