@@ -707,10 +707,63 @@ tr:nth-child(even) td{background:#fbf3df}
         <div><label for="hub">शुरुआती शहर</label>
           <select id="hub" required>
             <option value="" selected>शुरुआती शहर चुनें</option>
-            <option value="Delhi">दिल्ली</option>
-            <option value="Chandigarh">चंडीगढ़</option>
-            <option value="Shimla">शिमला</option>
-            <option value="Manali">मनाली</option>
+            <optgroup label="हिमाचल प्रदेश">
+              <option value="shimla">शिमला</option>
+              <option value="manali">मनाली</option>
+              <option value="kullu">कुल्लू</option>
+              <option value="dharamshala">धर्मशाला</option>
+              <option value="kangra">कांगड़ा</option>
+              <option value="mandi">मंडी</option>
+              <option value="solan">सोलन</option>
+              <option value="chamba">चंबा</option>
+              <option value="reckongpeo">रिकांग पियो</option>
+              <option value="kaza">काज़ा</option>
+              <option value="bilaspur">बिलासपुर</option>
+              <option value="hamirpur">हमीरपुर</option>
+              <option value="una">ऊना</option>
+              <option value="nahan">नाहन</option>
+              <option value="kasol">कसोल</option>
+            </optgroup>
+            <optgroup label="उत्तराखंड">
+              <option value="dehradun">देहरादून</option>
+              <option value="haridwar">हरिद्वार</option>
+              <option value="rishikesh">ऋषिकेश</option>
+              <option value="uttarkashi">उत्तरकाशी</option>
+              <option value="joshimath">जोशीमठ</option>
+              <option value="chamoli">चमोली</option>
+              <option value="rudraprayag">रुद्रप्रयाग</option>
+              <option value="tehri">टिहरी</option>
+              <option value="nainital">नैनीताल</option>
+              <option value="almora">अल्मोड़ा</option>
+              <option value="pithoragarh">पिथौरागढ़</option>
+            </optgroup>
+            <optgroup label="लद्दाख">
+              <option value="leh">लेह</option>
+              <option value="kargil">कारगिल</option>
+            </optgroup>
+            <optgroup label="जम्मू-कश्मीर">
+              <option value="srinagar">श्रीनगर</option>
+              <option value="jammu">जम्मू</option>
+              <option value="anantnag">अनंतनाग</option>
+              <option value="baramulla">बारामूला</option>
+              <option value="kupwara">कुपवाड़ा</option>
+              <option value="doda">डोडा</option>
+              <option value="kishtwar">किश्तवाड़</option>
+              <option value="poonch">पुंछ</option>
+              <option value="rajouri">राजौरी</option>
+            </optgroup>
+            <optgroup label="बाहर / आगंतुक शहर">
+              <option value="delhi">दिल्ली</option>
+              <option value="chandigarh">चंडीगढ़</option>
+              <option value="mumbai">मुंबई</option>
+              <option value="bengaluru">बेंगलुरु</option>
+              <option value="hyderabad">हैदराबाद</option>
+              <option value="chennai">चेन्नई</option>
+              <option value="kolkata">कोलकाता</option>
+              <option value="ahmedabad">अहमदाबाद</option>
+              <option value="jaipur">जयपुर</option>
+              <option value="lucknow">लखनऊ</option>
+            </optgroup>
           </select></div>
         <div><label for="trekGroup">ग्रुप में कितने लोग</label>
           <input type="number" id="trekGroup" min="1" max="30" placeholder="जैसे 4" inputmode="numeric"></div>
@@ -742,6 +795,67 @@ tr:nth-child(even) td{background:#fbf3df}
         <option value="leh">मनाली – लेह हाईवे (+ नुब्रा / पैंगोंग)</option>
         <option value="kinnaur">शिमला – किन्नौर – चितकुल</option>
         <option value="jibhi">जीभी – तीर्थन – जालोरी पास</option>
+      </select>
+      <label for="roadHub">आपका शुरुआती शहर</label>
+      <select id="roadHub" required>
+            <option value="" selected>शुरुआती शहर चुनें</option>
+            <optgroup label="हिमाचल प्रदेश">
+              <option value="shimla">शिमला</option>
+              <option value="manali">मनाली</option>
+              <option value="kullu">कुल्लू</option>
+              <option value="dharamshala">धर्मशाला</option>
+              <option value="kangra">कांगड़ा</option>
+              <option value="mandi">मंडी</option>
+              <option value="solan">सोलन</option>
+              <option value="chamba">चंबा</option>
+              <option value="reckongpeo">रिकांग पियो</option>
+              <option value="kaza">काज़ा</option>
+              <option value="bilaspur">बिलासपुर</option>
+              <option value="hamirpur">हमीरपुर</option>
+              <option value="una">ऊना</option>
+              <option value="nahan">नाहन</option>
+              <option value="kasol">कसोल</option>
+            </optgroup>
+            <optgroup label="उत्तराखंड">
+              <option value="dehradun">देहरादून</option>
+              <option value="haridwar">हरिद्वार</option>
+              <option value="rishikesh">ऋषिकेश</option>
+              <option value="uttarkashi">उत्तरकाशी</option>
+              <option value="joshimath">जोशीमठ</option>
+              <option value="chamoli">चमोली</option>
+              <option value="rudraprayag">रुद्रप्रयाग</option>
+              <option value="tehri">टिहरी</option>
+              <option value="nainital">नैनीताल</option>
+              <option value="almora">अल्मोड़ा</option>
+              <option value="pithoragarh">पिथौरागढ़</option>
+            </optgroup>
+            <optgroup label="लद्दाख">
+              <option value="leh">लेह</option>
+              <option value="kargil">कारगिल</option>
+            </optgroup>
+            <optgroup label="जम्मू-कश्मीर">
+              <option value="srinagar">श्रीनगर</option>
+              <option value="jammu">जम्मू</option>
+              <option value="anantnag">अनंतनाग</option>
+              <option value="baramulla">बारामूला</option>
+              <option value="kupwara">कुपवाड़ा</option>
+              <option value="doda">डोडा</option>
+              <option value="kishtwar">किश्तवाड़</option>
+              <option value="poonch">पुंछ</option>
+              <option value="rajouri">राजौरी</option>
+            </optgroup>
+            <optgroup label="बाहर / आगंतुक शहर">
+              <option value="delhi">दिल्ली</option>
+              <option value="chandigarh">चंडीगढ़</option>
+              <option value="mumbai">मुंबई</option>
+              <option value="bengaluru">बेंगलुरु</option>
+              <option value="hyderabad">हैदराबाद</option>
+              <option value="chennai">चेन्नई</option>
+              <option value="kolkata">कोलकाता</option>
+              <option value="ahmedabad">अहमदाबाद</option>
+              <option value="jaipur">जयपुर</option>
+              <option value="lucknow">लखनऊ</option>
+            </optgroup>
       </select>
       <div class="row2">
         <div><label for="vehicle">वाहन का प्रकार</label>
@@ -999,7 +1113,7 @@ var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
 var BUFFER=0.08;
 var SEASON_LABEL={spring:"वसंत / गर्मी (मार्च–जून)",monsoon:"मानसून (जुलाई–अगस्त)",
   autumn:"शरद ऋतु (सितंबर–नवंबर)",winter:"सर्दियों की बर्फ़ (दिसंबर–फ़रवरी)"};
-var HUB_HI={Delhi:"दिल्ली",Chandigarh:"चंडीगढ़",Shimla:"शिमला",Manali:"मनाली"};
+var HUB_HI={};
 var STAY_HI={budget:"बजट",comfort:"आरामदायक",premium:"प्रीमियम"};
 var SEASON_MULT={spring:1,monsoon:0.9,autumn:1.1,winter:1.05};
 var STAY_MULT={budget:1,comfort:1.7,premium:2.7};
@@ -1010,6 +1124,89 @@ function gradClass(alt){
   if(alt>=4500)return "grad-snow"; if(alt>=3500)return "grad-high";
   if(alt>=2900)return "grad-mid"; return "grad-low";
 }
+
+var CITY_LANG="hi";
+/* ---- Starting-city model (v40): state-wise district cities, local-resident aware ---- */
+var CITIES={
+  shimla:{en:"Shimla",hi:"शिमला",lat:31.1,lon:77.17,fly:0},
+  manali:{en:"Manali",hi:"मनाली",lat:32.24,lon:77.19,fly:0},
+  kullu:{en:"Kullu",hi:"कुल्लू",lat:31.96,lon:77.11,fly:0},
+  dharamshala:{en:"Dharamshala",hi:"धर्मशाला",lat:32.22,lon:76.32,fly:0},
+  kangra:{en:"Kangra",hi:"कांगड़ा",lat:32.1,lon:76.27,fly:0},
+  mandi:{en:"Mandi",hi:"मंडी",lat:31.71,lon:76.93,fly:0},
+  solan:{en:"Solan",hi:"सोलन",lat:30.9,lon:77.1,fly:0},
+  chamba:{en:"Chamba",hi:"चंबा",lat:32.55,lon:76.13,fly:0},
+  reckongpeo:{en:"Reckong Peo",hi:"रिकांग पियो",lat:31.54,lon:78.27,fly:0},
+  kaza:{en:"Kaza",hi:"काज़ा",lat:32.23,lon:78.07,fly:0},
+  bilaspur:{en:"Bilaspur",hi:"बिलासपुर",lat:31.34,lon:76.76,fly:0},
+  hamirpur:{en:"Hamirpur",hi:"हमीरपुर",lat:31.69,lon:76.52,fly:0},
+  una:{en:"Una",hi:"ऊना",lat:31.47,lon:76.27,fly:0},
+  nahan:{en:"Nahan",hi:"नाहन",lat:30.56,lon:77.3,fly:0},
+  kasol:{en:"Kasol",hi:"कसोल",lat:32.01,lon:77.31,fly:0},
+  dehradun:{en:"Dehradun",hi:"देहरादून",lat:30.32,lon:78.03,fly:0},
+  haridwar:{en:"Haridwar",hi:"हरिद्वार",lat:29.95,lon:78.16,fly:0},
+  rishikesh:{en:"Rishikesh",hi:"ऋषिकेश",lat:30.09,lon:78.27,fly:0},
+  uttarkashi:{en:"Uttarkashi",hi:"उत्तरकाशी",lat:30.73,lon:78.44,fly:0},
+  joshimath:{en:"Joshimath",hi:"जोशीमठ",lat:30.56,lon:79.56,fly:0},
+  chamoli:{en:"Chamoli",hi:"चमोली",lat:30.4,lon:79.32,fly:0},
+  rudraprayag:{en:"Rudraprayag",hi:"रुद्रप्रयाग",lat:30.28,lon:78.98,fly:0},
+  tehri:{en:"Tehri",hi:"टिहरी",lat:30.38,lon:78.48,fly:0},
+  nainital:{en:"Nainital",hi:"नैनीताल",lat:29.39,lon:79.45,fly:0},
+  almora:{en:"Almora",hi:"अल्मोड़ा",lat:29.6,lon:79.66,fly:0},
+  pithoragarh:{en:"Pithoragarh",hi:"पिथौरागढ़",lat:29.58,lon:80.22,fly:0},
+  leh:{en:"Leh",hi:"लेह",lat:34.15,lon:77.58,fly:0},
+  kargil:{en:"Kargil",hi:"कारगिल",lat:34.55,lon:76.13,fly:0},
+  srinagar:{en:"Srinagar",hi:"श्रीनगर",lat:34.08,lon:74.8,fly:0},
+  jammu:{en:"Jammu",hi:"जम्मू",lat:32.73,lon:74.87,fly:0},
+  anantnag:{en:"Anantnag",hi:"अनंतनाग",lat:33.73,lon:75.15,fly:0},
+  baramulla:{en:"Baramulla",hi:"बारामूला",lat:34.2,lon:74.35,fly:0},
+  kupwara:{en:"Kupwara",hi:"कुपवाड़ा",lat:34.53,lon:74.25,fly:0},
+  doda:{en:"Doda",hi:"डोडा",lat:33.15,lon:75.55,fly:0},
+  kishtwar:{en:"Kishtwar",hi:"किश्तवाड़",lat:33.31,lon:75.77,fly:0},
+  poonch:{en:"Poonch",hi:"पुंछ",lat:33.77,lon:74.09,fly:0},
+  rajouri:{en:"Rajouri",hi:"राजौरी",lat:33.38,lon:74.31,fly:0},
+  delhi:{en:"Delhi",hi:"दिल्ली",lat:28.61,lon:77.21,fly:0},
+  chandigarh:{en:"Chandigarh",hi:"चंडीगढ़",lat:30.73,lon:76.78,fly:0},
+  mumbai:{en:"Mumbai",hi:"मुंबई",lat:19.08,lon:72.88,fly:7000},
+  bengaluru:{en:"Bengaluru",hi:"बेंगलुरु",lat:12.97,lon:77.59,fly:9000},
+  hyderabad:{en:"Hyderabad",hi:"हैदराबाद",lat:17.39,lon:78.49,fly:8000},
+  chennai:{en:"Chennai",hi:"चेन्नई",lat:13.08,lon:80.27,fly:9500},
+  kolkata:{en:"Kolkata",hi:"कोलकाता",lat:22.57,lon:88.36,fly:8500},
+  ahmedabad:{en:"Ahmedabad",hi:"अहमदाबाद",lat:23.02,lon:72.57,fly:6500},
+  jaipur:{en:"Jaipur",hi:"जयपुर",lat:26.91,lon:75.79,fly:0},
+  lucknow:{en:"Lucknow",hi:"लखनऊ",lat:26.85,lon:80.95,fly:0}
+};
+var GATEWAY_COORDS={dharamshala:[32.22,76.32],mandi:[31.71,76.93],kullu:[31.96,77.11],
+  kasol:[32.01,77.31],narkanda:[31.26,77.45],chaupal:[30.95,77.57],manali:[32.24,77.19],
+  naggar:[32.11,77.16],kafnu:[31.55,78.05],shimla:[31.10,77.17],leh:[34.15,77.58]};
+var OLD_HUB={delhi:"delhi",chandigarh:"chandigarh",shimla:"shimla",manali:"manali"};
+function cityLabel(k){var c=CITIES[k];return c?(CITY_LANG==="hi"?c.hi:c.en):k}
+function havKm(a,b,c,d){var R=6371,p=Math.PI/180;
+  var x=Math.sin((c-a)*p/2),y=Math.sin((d-b)*p/2);
+  var h=x*x+Math.cos(a*p)*Math.cos(c*p)*y*y;
+  return 2*R*Math.asin(Math.sqrt(h))}
+/* Approach estimate city -> base gateway. Old 4 hubs keep their known road distances.
+   Other cities: straight-line x1.55 hill-road factor + known-route overrides, rounded to 5 km (planning estimate).
+   Far visitor cities fly/train to Delhi first (return estimate), then bus/shared onward. */
+function approachCalc(cityKey,gwKey,gw){
+  var city=CITIES[cityKey]||CITIES.delhi, gc=GATEWAY_COORDS[gwKey]||[32.24,77.19];
+  var oldName={delhi:"Delhi",chandigarh:"Chandigarh",shimla:"Shimla",manali:"Manali"}[cityKey];
+  var dist;
+  if(city.fly){dist=(gw&&gw.Delhi)||Math.round(havKm(28.61,77.21,gc[0],gc[1])*1.45/5)*5}
+  else if(oldName&&gw&&gw[oldName]!=null){dist=gw[oldName]}
+  else if(DIST_OVERRIDES[cityKey+"->"+gwKey]){dist=DIST_OVERRIDES[cityKey+"->"+gwKey]}
+  else{dist=Math.round(havKm(city.lat,city.lon,gc[0],gc[1])*1.55/5)*5}
+  var transportPP=dist<10?150:Math.max(250,Math.round(dist*2*2.1));
+  if(city.fly)transportPP+=city.fly;
+  var travelDays=dist<=100?0:(dist<=320?1:2);
+  var transitNights=(dist>250||city.fly)?1:0;
+  return {dist:dist,transportPP:transportPP,travelDays:travelDays,
+    transitNights:transitNights,transitPP:transitNights*900,fly:city.fly||0};
+}
+var DIST_OVERRIDES={"kaza->shimla":430,"kaza->manali":200,"leh->manali":430,"kargil->manali":650,
+  "srinagar->manali":700,"srinagar->kasol":680,"srinagar->dharamshala":450,"jammu->manali":550,
+  "delhi->shimla":340,"chandigarh->shimla":115,"manali->shimla":250,"dehradun->manali":570,"dehradun->dharamshala":560,"rishikesh->manali":560,"haridwar->manali":540};
+var CIRCUIT_START={spiti:"shimla",leh:"manali",kinnaur:"shimla",jibhi:"mandi"};
 
 var GATEWAYS={
   dharamshala:{label:"धर्मशाला / मैक्लोडगंज",Delhi:475,Chandigarh:240,Shimla:235,Manali:240},
@@ -1565,7 +1762,7 @@ function meterExplain(alt,score){
 /* ---------- Itineraries ---------- */
 function trekItinerary(t,hub,gw,travelDays){
   var days=[];
-  if(travelDays>=1)days.push("यात्रा "+(HUB_HI[hub]||hub)+" → "+gw.label+
+  if(travelDays>=1)days.push("यात्रा "+cityLabel(hub)+" → "+gw.label+
     ", आराम और गियर की जाँच"+(t.alt>3500?" (ऊँचाई के अभ्यस्त होना शुरू करें)":""));
   for(var i=1;i<=t.days;i++){
     if(t.days===1)days.push(t.name+": जल्दी शुरुआत, चोटी/सबसे ऊँचा बिंदु, शाम तक उतराई");
@@ -1577,7 +1774,7 @@ function trekItinerary(t,hub,gw,travelDays){
       t.alt.toLocaleString("en-IN")+" मीटर");
     else days.push("ट्रेक दिन "+i+": एक कैंप से दूसरे कैंप, स्थिर गति और पानी पीते रहें");
   }
-  if(travelDays>=2)days.push("वापसी "+gw.label+" → "+(HUB_HI[hub]||hub));
+  if(travelDays>=2)days.push("वापसी "+gw.label+" → "+cityLabel(hub));
   return days;
 }
 function roadItinerary(c,days){
@@ -1643,30 +1840,34 @@ function renderResult(o){
 }
 
 function calcTrek(season){
-  var key=$("trek").value,t=TREKS[key],hub=$("hub").value,hubHi=HUB_HI[hub]||hub,style=$("trekStyle").value;
+  var key=$("trek").value,t=TREKS[key],hub=$("hub").value,hubHi=cityLabel(hub),style=$("trekStyle").value;
   var fitness=$("fitness").value;
   var group=clamp(parseInt($("trekGroup").value,10)||1,1,30);
-  var gw=GATEWAYS[t.gateway],dist=gw[hub];
-  var travelDays=dist<=100?0:(dist<=320?1:2);
+  var gw=GATEWAYS[t.gateway],ap=approachCalc(hub,t.gateway,gw),dist=ap.dist;
+  var travelDays=ap.travelDays;
   var totalDays=t.days+travelDays;
-  var hubTravelPP=Math.max(300,Math.round(dist*2*2.1));
+  var hubTravelPP=ap.transportPP;
+  var travelDetail=travelDetail+
+    (ap.fly?" · दिल्ली तक फ़्लाइट/ट्रेन का अनुमान "+inr(ap.fly)+" वापसी सहित शामिल":"");
   var rows=[],perPerson=0;
   if(style==="guided"){
     var discount=group>=10?0.85:(group>=6?0.9:1);
     var pkg=t.pkg*SEASON_MULT[season]*discount;
     perPerson=hubTravelPP+pkg;
-    rows=[["यात्रा "+hubHi+" से",hubHi+" → "+gw.label+" ("+dist+" किमी एक तरफ़, वापसी सहित, बस/शेयर)",hubTravelPP*group],
+    rows=[["यात्रा "+hubHi+" से",travelDetail,hubTravelPP*group],
           ["गाइडेड ट्रेक पैकेज","बेस कस्बे से गाइड, कैंप, ट्रेक का खाना और परमिट"+
             (discount<1?" · ग्रुप छूट लागू":""),pkg*group]];
   }else{
     var stayFood=t.diy*t.days*SEASON_MULT[season];
     var sharedFixed=(t.cat==="big"?9000:2500)/group;
     perPerson=hubTravelPP+stayFood+t.permit+sharedFixed;
-    rows=[["यात्रा "+hubHi+" से",hubHi+" → "+gw.label+" ("+dist+" किमी एक तरफ़, वापसी सहित, लोकल बस/शेयर)",hubTravelPP*group],
+    rows=[["यात्रा "+hubHi+" से",travelDetail,hubTravelPP*group],
           ["रहना और खाना (खुद/DIY)",inr(t.diy)+"/व्यक्ति/दिन × "+t.days+" ट्रेक दिन",stayFood*group],
           ["परमिट और प्रवेश","वन/कैंपिंग योजना का अनुमान",t.permit*group],
           ["साझा स्थानीय खर्च","लोकल टैक्सी / गाइड / गियर किराया "+group+" लोगों में बँटा",sharedFixed*group]];
   }
+  if(ap.transitPP){perPerson+=ap.transitPP;
+    rows.splice(1,0,["रास्ते में रहना और खाना","1 रात का पड़ाव ("+hubHi+" से लंबी यात्रा)",ap.transitPP*group])}
   var bufferPP=perPerson*BUFFER;
   rows.push(["आकस्मिक खर्च (8%)","मौसम की देरी, अतिरिक्त रात, कीमतों में बदलाव",bufferPP*group]);
   perPerson+=bufferPP;
@@ -1682,8 +1883,9 @@ function calcTrek(season){
            [dates?dates.shortEnd:t.days+" दिन",dates?"वापसी की तारीख़":"ट्रेक दिन"],
            [t.alt.toLocaleString("en-IN")+" मीटर","अधिकतम ऊँचाई"],[t.diff,"कठिनाई"]],
     rows:rows,itinerary:trekItinerary(t,hub,gw,travelDays),
-    assumptions:"शुरुआती शहर से यात्रा बस/शेयर कैब से वापसी सहित ₹2.1/किमी के हिसाब से अनुमानित है। खरीदारी, अपना गियर, "+
-      "बीमा और "+hubHi+" तक की यात्रा शामिल नहीं है। "+verdict.text+"।",
+    assumptions:hubHi+" से यात्रा बस/शेयर कैब से वापसी सहित ₹2.1/किमी के हिसाब से अनुमानित है"+
+      (ap.fly?", साथ में दिल्ली तक फ़्लाइट/ट्रेन का योजना-अनुमान (किराया बदलता है — लाइव देखें)":"")+
+      "। स्थानीय शुरुआत वालों को सिर्फ़ लोकल यात्रा देनी है — दिल्ली का खर्च और पड़ाव नहीं। खरीदारी, अपना गियर और बीमा शामिल नहीं है। "+verdict.text+"।",
     chips:[{text:"🥾 "+t.type},{text:"📏 ट्रेल "+t.dist},
            {text:"🌤 सबसे अच्छे महीने: "+t.best},{text:"📍 बेस: "+gw.label},
            {text:verdict.text,cls:verdict.cls}],
@@ -1718,19 +1920,31 @@ function calcRoad(season){
       vehicles+" × "+v.label+" · "+c.distance.toLocaleString("en-IN")+" किमी · "+
       Math.round(litres)+" लीटर ईंधन"+(rent?" · किराया "+inr(rent):""),transport]);
   }
+  var roadCityKey=$("roadHub").value,roadCity=cityLabel(roadCityKey);
+  var startKey=(key==="leh"&&(roadCityKey==="leh"||roadCityKey==="kargil"))?"leh":CIRCUIT_START[key];
+  var startGw={label:startKey==="leh"?"लेह":(startKey==="shimla"?"शिमला":"मंडी / औट")};
+  var ap=approachCalc(roadCityKey,startKey,startGw);
+  var approachTotal;
+  if(vKey==="bus"){approachTotal=(ap.transportPP+ap.transitPP)*riders}
+  else{var apLitres=ap.dist*2*vehicles/v.mileage;
+    approachTotal=apLitres*fuelPrice+(ap.fly?ap.fly*riders:0)+ap.transitPP*riders}
+  if(ap.dist>=10||ap.fly)rows.push([roadCity+" से शुरुआत तक की यात्रा",
+    roadCity+" → "+startGw.label+" ("+ap.dist+" किमी एक तरफ़, वापसी सहित)"+
+    (ap.fly?" · दिल्ली तक फ़्लाइट/ट्रेन अनुमान शामिल":"")+
+    (ap.transitPP?" · 1 रात का पड़ाव शामिल":""),approachTotal]);
   var stayFood=c.stayFoodPP*STAY_MULT[stayStyle]*SEASON_MULT[season]*riders*days;
   var permits=c.permitPP*riders+(vKey==="bus"?0:c.vehiclePermit*vehicles);
   rows.push(["रहना और खाना ("+(STAY_HI[stayStyle]||stayStyle)+")",inr(c.stayFoodPP*STAY_MULT[stayStyle])+
     "/व्यक्ति/दिन × "+riders+" लोग × "+days+" दिन",stayFood]);
   rows.push(["इनर लाइन परमिट और शुल्क","योजना का अनुमान — मौजूदा आधिकारिक शुल्क पक्का कर लें",permits]);
-  var subtotal=transport+stayFood+permits,buffer=subtotal*BUFFER,total=subtotal+buffer;
+  var subtotal=transport+approachTotal+stayFood+permits,buffer=subtotal*BUFFER,total=subtotal+buffer;
   rows.push(["आकस्मिक खर्च (8%)","सड़क बंद होना, अतिरिक्त रात, मरम्मत",buffer]);
   var dates=dateInfo(days);
 
   renderResult({
     ctx:{mode:"road",key:key,name:c.name,alt:c.alt,score:c.score,diff:c.diff,
          best:c.best,img:c.img,season:season,vehicle:vKey},
-    summary:c.name+" · "+v.label+" · "+days+" दिन · "+
+    summary:c.name+" · "+roadCity+" से · "+v.label+" · "+days+" दिन · "+
       (dates?dates.label:SEASON_LABEL[season]),
     total:total,perPerson:total/riders,people:riders,
     stats:[[c.distance.toLocaleString("en-IN")+" किमी","सर्किट की दूरी"],
@@ -1739,11 +1953,11 @@ function calcRoad(season){
            [dates?dates.shortEnd:c.ideal+" दिन",dates?"वापसी की तारीख़":"आदर्श अवधि"]],
     rows:rows,itinerary:roadItinerary(c,days),
     assumptions:"ईंधन "+inr(fuelPrice)+"/लीटर के हिसाब से"+(vKey==="bus"?"":", "+v.label+" पहाड़ों में "+v.mileage+
-      " किमी/लीटर")+"। खरीदारी, गतिविधियाँ और सर्किट की शुरुआत तक की यात्रा शामिल नहीं है।",
+      " किमी/लीटर")+"। "+roadCity+" से "+startGw.label+" तक की यात्रा ऊपर शामिल है (अनुमान)। खरीदारी और गतिविधियाँ शामिल नहीं हैं।",
     chips:[{text:"🛣 "+c.distance.toLocaleString("en-IN")+" किमी"},{text:"🏔 "+c.high},
            {text:"🌤 सबसे अच्छे महीने: "+c.best},{text:"🗓 आदर्श: "+c.ideal+" दिन"}],
     note:c.note,
-    shareLines:["*सर्किट:* "+c.name,"*वाहन:* "+v.label+" · रहना: "+(STAY_HI[stayStyle]||stayStyle),
+    shareLines:["*सर्किट:* "+c.name,"*कहाँ से:* "+roadCity+" · शुरुआत: "+startGw.label,"*वाहन:* "+v.label+" · रहना: "+(STAY_HI[stayStyle]||stayStyle),
       "*दिन:* "+days+" (आदर्श "+c.ideal+")"+(dates?" · "+dates.label:""),
       "*सबसे अच्छे महीने:* "+c.best,
       "*दूरी:* "+c.distance.toLocaleString("en-IN")+" किमी",
@@ -1765,11 +1979,12 @@ function setShareEnabled(on){
 function fillDefaults(){
   if(!$("season").value)$("season").value="autumn";
   if(mode==="trek"){
-    if(!$("hub").value)$("hub").value="Delhi";
+    if(!$("hub").value)$("hub").value="delhi";
     if(!validNum("trekGroup"))$("trekGroup").value=4;
     if(!$("trekStyle").value)$("trekStyle").value="guided";
     if(!$("fitness").value)$("fitness").value="regular";
   }else{
+    if(!$("roadHub").value)$("roadHub").value="delhi";
     if(!$("vehicle").value)$("vehicle").value="suv";
     if(!$("stayStyle").value)$("stayStyle").value="budget";
     if(!validNum("riders"))$("riders").value=4;
@@ -1788,6 +2003,7 @@ function missingFields(){
     if(!$("fitness").value)miss.push(EMPTY_TXT.fitness);
   }else{
     if(!CIRCUITS[$("circuit").value])miss.push(EMPTY_TXT.circuit);
+    if(!$("roadHub").value)miss.push(EMPTY_TXT.hub);
     if(!$("vehicle").value)miss.push(EMPTY_TXT.vehicle);
     if(!$("stayStyle").value)miss.push(EMPTY_TXT.stay);
     if(!validNum("riders"))miss.push(EMPTY_TXT.riders);
@@ -1837,7 +2053,7 @@ function calculate(){
 
 /* ---------- Shareable state ---------- */
 var FIELDS=["season","startDate","trek","hub","trekGroup","trekStyle","fitness",
-            "circuit","vehicle","stayStyle","riders","roadDays","fuelPrice"];
+            "circuit","roadHub","vehicle","stayStyle","riders","roadDays","fuelPrice"];
 function updateHash(){
   try{
     var p=new URLSearchParams();p.set("mode",mode);
@@ -1850,6 +2066,7 @@ function loadHash(){
     var p=new URLSearchParams(location.hash.replace(/^#/,""));
     FIELDS.forEach(function(id){
       var v=p.get(id);if(!v)return;
+      if((id==="hub"||id==="roadHub")&&OLD_HUB[v.toLowerCase()])v=OLD_HUB[v.toLowerCase()];
       var el=$(id),old=el.value;el.value=v;
       if(el.value!==v)el.value=old;
     });
@@ -1906,7 +2123,7 @@ function copyText(text){
 }
 
 /* ---------- Events ---------- */
-["season","trek","hub","trekGroup","trekStyle","fitness","vehicle","stayStyle",
+["season","trek","hub","trekGroup","trekStyle","fitness","roadHub","vehicle","stayStyle",
  "riders","roadDays","fuelPrice"].forEach(function(id){
   $(id).addEventListener("input",calculate);
   $(id).addEventListener("change",calculate);
