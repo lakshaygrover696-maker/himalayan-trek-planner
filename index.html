@@ -355,6 +355,34 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
   .trip-card:hover .card-banner img{transform:none}}
 @media print{.hero-nav,.btn,.tabs,.toast,.mobile-bar,.filters{display:none!important}
   main{margin-top:0}.card{box-shadow:none}body{padding-bottom:0}}
+
+/* Region toggle + search (v36) */
+.region-controls{margin:2px 0 6px}
+.region-btns{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.region-btns::-webkit-scrollbar{display:none}
+.region-btn{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--pine);
+  font-weight:750;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:46px;font-size:.94rem}
+.region-btn .rcount{font-weight:800;color:var(--accent2);font-size:.85em}
+.region-btn[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.region-btn[aria-pressed="true"] .rcount{color:#f2c48d}
+.region-btn:hover{border-color:var(--accent)}
+.region-btn:focus-visible,.region-search input:focus-visible,.region-clear:focus-visible{
+  outline:3px solid var(--accent);outline-offset:2px}
+.region-search{display:flex;gap:8px;align-items:stretch;margin:2px 0 4px}
+.region-search label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.region-search input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;
+  padding:12px 18px;font-size:1rem;min-height:48px;background:#fff;color:var(--ink)}
+.region-clear{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--accent2);
+  font-weight:750;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:48px}
+.region-result{color:var(--muted);font-size:.9rem;margin:6px 2px 2px}
+.region-empty{background:#f2f6ef;border:1px solid #d3e0cb;border-radius:12px;
+  padding:14px 16px;margin:8px 0 14px;color:var(--pine);font-size:.95rem}
+.region-empty a{color:var(--accent2);font-weight:750}
+.guide-list{display:flex;flex-wrap:wrap;gap:8px}
+.guide-list a{border:1.5px solid var(--line);background:#fff;color:var(--pine);text-decoration:none;
+  font-weight:650;padding:9px 14px;border-radius:999px;font-size:.92rem;min-height:42px;
+  display:inline-flex;align-items:center}
+.guide-list a:hover{border-color:var(--accent);color:var(--accent2)}
 </style>
 <link rel="icon" type="image/svg+xml" sizes="any" href="logo.svg"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -585,6 +613,21 @@ tr:nth-child(even) td{background:#fbf3df}
   <h2>Explore treks &amp; road trips</h2>
   <p class="sub">Swipe on mobile, tap any card to load it into the calculator.
     Real photos of each place via Wikimedia Commons — photographers credited on the guide pages.</p>
+  <div class="region-controls">
+    <div class="region-btns" role="group" aria-label="Filter by state / region">
+    <button class="region-btn" data-region="all" aria-pressed="true" type="button">All <span class="rcount">(30)</span></button>
+    <button class="region-btn" data-region="hp" aria-pressed="false" type="button">Himachal Pradesh <span class="rcount">(19)</span></button>
+    <button class="region-btn" data-region="ladakh" aria-pressed="false" type="button">Ladakh <span class="rcount">(2)</span></button>
+    <button class="region-btn" data-region="uk" aria-pressed="false" type="button">Uttarakhand <span class="rcount">(5)</span></button>
+    <button class="region-btn" data-region="jk" aria-pressed="false" type="button">Jammu &amp; Kashmir <span class="rcount">(4)</span></button>
+    </div>
+    <div class="region-search">
+      <label for="regionSearch">Search trek or place</label>
+      <input type="search" id="regionSearch" placeholder="Search trek or place — e.g. Triund, Kasol, Leh…" autocomplete="off">
+      <button class="region-clear" id="regionClear" type="button" hidden>Clear</button>
+    </div>
+    <p class="region-result" id="regionResult" aria-live="polite"></p>
+  </div>
   <div class="filters" role="group" aria-label="Filter trips">
     <button class="filter-btn" data-filter="all" aria-pressed="true" type="button">All trips</button>
     <button class="filter-btn" data-filter="short" aria-pressed="false" type="button">Short treks</button>
@@ -592,6 +635,7 @@ tr:nth-child(even) td{background:#fbf3df}
     <button class="filter-btn" data-filter="road" aria-pressed="false" type="button">Road trips</button>
   </div>
   <div class="cards" id="tripCards"></div>
+  <div class="region-empty" id="regionEmpty" hidden></div>
 </section>
 
 <div class="img-strip" aria-label="Budget planner">
@@ -874,33 +918,38 @@ tr:nth-child(even) td{background:#fbf3df}
   <p>Manali to Leh with Nubra and Pangong is about 1,150 km and 8 ideal days, crossing
     Khardung La at 5,359 m. Keep an acclimatisation day in Leh, carry cash beyond it, and
     verify current Inner Line Permit and environment fees before departure.</p>
-<h2>Popular trek &amp; road trip cost guides</h2>
-<p>
-<a href="triund-trek-cost.html">Triund trek cost</a> ·
-<a href="hampta-pass-cost.html">Hampta Pass cost</a> ·
-<a href="spiti-valley-budget.html">Spiti Valley budget</a> ·
-<a href="manali-leh-budget.html">Manali–Leh budget</a> ·
-<a href="prashar-lake-trek-cost.html">Prashar Lake trek cost</a> ·
-<a href="bijli-mahadev-trek-cost.html">Bijli Mahadev trek cost</a> ·
-<a href="kheerganga-trek-cost.html">Kheerganga trek cost</a> ·
-<a href="kareri-lake-trek-cost.html">Kareri Lake trek cost</a> ·
-<a href="hatu-peak-trek-cost.html">Hatu Peak trek cost</a> ·
-<a href="churdhar-peak-trek-cost.html">Churdhar Peak trek cost</a> ·
-<a href="bhrigu-lake-trek-cost.html">Bhrigu Lake trek cost</a> ·
-<a href="sar-pass-trek-cost.html">Sar Pass trek cost</a> ·
-<a href="beas-kund-trek-cost.html">Beas Kund trek cost</a> ·
-<a href="pin-bhaba-pass-cost.html">Pin Bhaba Pass cost</a> ·
-<a href="chandrakhani-pass-trek-cost.html">Chandrakhani Pass trek cost</a> ·
-<a href="kinnaur-valley-budget.html">Kinnaur Valley budget</a> ·
-<a href="jibhi-tirthan-budget.html">Jibhi–Tirthan budget</a> ·
-<a href="chandratal-lake-trip-cost.html">Chandratal Lake trip cost</a> ·
-<a href="jalori-pass-serolsar-lake-trek-cost.html">Jalori Pass–Serolsar Lake trek cost</a> ·
-<a href="malana-trek-cost.html">Malana trek cost</a> ·
-<a href="kedarkantha-trek-cost.html">Kedarkantha trek cost</a> ·
-<a href="brahmatal-trek-cost.html">Brahmatal trek cost</a> ·
-<a href="valley-of-flowers-trek-cost.html">Valley of Flowers trek cost</a> ·
-<a href="chopta-tungnath-trek-cost.html">Chopta–Tungnath trek cost</a> ·
-<a href="nag-tibba-trek-cost.html">Nag Tibba trek cost</a>
+<h2 id="popular-guides">Popular trek &amp; road trip cost guides</h2>
+<p class="guide-list">
+<a href="triund-trek-cost.html" data-region="hp" data-search="triund mcleodganj mcleod ganj dharamshala kangra weekend snow winter">Triund trek cost</a>
+<a href="hampta-pass-cost.html" data-region="hp" data-search="hampta pass manali sethan lahaul chhatru">Hampta Pass cost</a>
+<a href="spiti-valley-budget.html" data-region="hp" data-search="spiti valley kaza tabo pin kunzum chandratal road trip">Spiti Valley budget</a>
+<a href="manali-leh-budget.html" data-region="ladakh" data-search="manali leh ladakh nubra pangong khardung la road trip">Manali–Leh budget</a>
+<a href="ladakh-trip-cost.html" data-region="ladakh" data-search="ladakh leh nubra pangong khardung budget cost trip">Ladakh trip cost</a>
+<a href="prashar-lake-trek-cost.html" data-region="hp" data-search="prashar lake mandi weekend">Prashar Lake trek cost</a>
+<a href="bijli-mahadev-trek-cost.html" data-region="hp" data-search="bijli mahadev kullu naggar shiva temple weekend">Bijli Mahadev trek cost</a>
+<a href="kheerganga-trek-cost.html" data-region="hp" data-search="kheerganga kasol parvati valley barshaini hot spring tosh">Kheerganga trek cost</a>
+<a href="kareri-lake-trek-cost.html" data-region="hp" data-search="kareri lake dharamshala mcleodganj kangra">Kareri Lake trek cost</a>
+<a href="hatu-peak-trek-cost.html" data-region="hp" data-search="hatu peak narkanda shimla snow winter weekend">Hatu Peak trek cost</a>
+<a href="churdhar-peak-trek-cost.html" data-region="hp" data-search="churdhar sirmaur nohradhar chaupal shimla peak snow">Churdhar Peak trek cost</a>
+<a href="bhrigu-lake-trek-cost.html" data-region="hp" data-search="bhrigu lake manali gulaba snow">Bhrigu Lake trek cost</a>
+<a href="sar-pass-trek-cost.html" data-region="hp" data-search="sar pass kasol parvati grahan snow">Sar Pass trek cost</a>
+<a href="beas-kund-trek-cost.html" data-region="hp" data-search="beas kund manali solang dhundi snow">Beas Kund trek cost</a>
+<a href="pin-bhaba-pass-cost.html" data-region="hp" data-search="pin bhaba pass kafnu kinnaur spiti mudh snow">Pin Bhaba Pass cost</a>
+<a href="chandrakhani-pass-trek-cost.html" data-region="hp" data-search="chandrakhani pass naggar kullu malana">Chandrakhani Pass trek cost</a>
+<a href="kinnaur-valley-budget.html" data-region="hp" data-search="kinnaur valley chitkul shimla sangla kalpa road trip">Kinnaur Valley budget</a>
+<a href="jibhi-tirthan-budget.html" data-region="hp" data-search="jibhi tirthan jalori serolsar banjar road trip">Jibhi–Tirthan budget</a>
+<a href="chandratal-lake-trip-cost.html" data-region="hp" data-search="chandratal chandra taal lake spiti kunzum batal">Chandratal Lake trip cost</a>
+<a href="jalori-pass-serolsar-lake-trek-cost.html" data-region="hp" data-search="jalori pass serolsar lake jibhi tirthan banjar">Jalori Pass–Serolsar Lake trek cost</a>
+<a href="malana-trek-cost.html" data-region="hp" data-search="malana kasol parvati village">Malana trek cost</a>
+<a href="kedarkantha-trek-cost.html" data-region="uk" data-search="kedarkantha sankri uttarakhand snow winter summit govind">Kedarkantha trek cost</a>
+<a href="brahmatal-trek-cost.html" data-region="uk" data-search="brahmatal lohajung uttarakhand snow winter lake">Brahmatal trek cost</a>
+<a href="valley-of-flowers-trek-cost.html" data-region="uk" data-search="valley of flowers hemkund govindghat joshimath uttarakhand monsoon">Valley of Flowers trek cost</a>
+<a href="chopta-tungnath-trek-cost.html" data-region="uk" data-search="chopta tungnath chandrashila uttarakhand snow shiva temple">Chopta–Tungnath trek cost</a>
+<a href="nag-tibba-trek-cost.html" data-region="uk" data-search="nag tibba mussoorie pantwari uttarakhand weekend snow">Nag Tibba trek cost</a>
+<a href="kashmir-great-lakes-trek-cost.html" data-region="jk" data-search="kashmir great lakes kgl srinagar sonamarg vishansar kishansar gadsar satsar gangabal nundkol naranag lake lakes">Kashmir Great Lakes trek cost</a>
+<a href="tarsar-marsar-trek-cost.html" data-region="jk" data-search="tarsar marsar srinagar aru pahalgam lidderwat shekwas lake lakes kashmir">Tarsar Marsar trek cost</a>
+<a href="kolahoi-glacier-trek-cost.html" data-region="jk" data-search="kolahoi glacier srinagar aru pahalgam lidderwat satlanjan kashmir">Kolahoi Glacier trek cost</a>
+<a href="gangbal-lake-trek-cost.html" data-region="jk" data-search="gangbal gangabal lake nundkol naranag srinagar harmukh kashmir lake">Gangbal Lake trek cost</a>
 </p>
   <h2 id="faq">Frequently asked questions</h2>
   <details><summary>Which Himachal treks fit a weekend from Delhi?</summary>
@@ -1088,13 +1137,66 @@ function cardHTML(key,item,isRoad){
     "</span></button>"+
     "<a class='card-map-link' href='"+GUIDE_MAP[key]+"#trail-map' aria-label='"+(isRoad?"Road map":"Trail map")+" — "+item.name+"'>🗺 "+(isRoad?"Road map":"Trail map")+" →</a></span>";
 }
+
+/* ---------- Region toggle + search (v36) ---------- */
+var regionFilter="all",regionQuery="";
+var CARD_REGION={"triund": "hp", "prashar": "hp", "bijli": "hp", "kheerganga": "hp", "kareri": "hp", "hatu": "hp", "churdhar": "hp", "hampta": "hp", "bhrigu": "hp", "sar": "hp", "beas": "hp", "pinbhaba": "hp", "chandrakhani": "hp", "spiti": "hp", "leh": "ladakh", "kinnaur": "hp", "jibhi": "hp"};
+var CARD_SEARCH={"triund": "triund mcleodganj mcleod ganj dharamshala kangra weekend snow winter त्रिउंड मैक्लॉडगंज धर्मशाला बर्फ़", "prashar": "prashar lake mandi weekend पराशर झील मंडी", "bijli": "bijli mahadev kullu naggar shiva temple weekend बिजली महादेव कुल्लू नाग्गर", "kheerganga": "kheerganga kasol parvati valley barshaini hot spring tosh खीरगंगा कसोल पार्वती", "kareri": "kareri lake dharamshala mcleodganj kangra करेरी झील धर्मशाला", "hatu": "hatu peak narkanda shimla snow winter weekend हाटू नारकंडा शिमला बर्फ़", "churdhar": "churdhar sirmaur nohradhar chaupal shimla peak snow चूड़धार सिरमौर शिमला बर्फ़", "hampta": "hampta pass manali sethan lahaul chhatru हाम्पटा मनाली लाहौल", "bhrigu": "bhrigu lake manali gulaba snow भृगु झील मनाली बर्फ़", "sar": "sar pass kasol parvati grahan snow सार पास कसोल बर्फ़", "beas": "beas kund manali solang dhundi snow ब्यास कुंड मनाली सोलांग बर्फ़", "pinbhaba": "pin bhaba pass kafnu kinnaur spiti mudh snow पिन भाबा किन्नौर स्पीति बर्फ़", "chandrakhani": "chandrakhani pass naggar kullu malana चंद्रखणी नाग्गर कुल्लू मलाणा", "spiti": "spiti valley kaza tabo pin kunzum chandratal road trip स्पीति काज़ा ताबो", "leh": "manali leh ladakh nubra pangong khardung la road trip मनाली लेह लद्दाख नुब्रा पैंगोंग", "kinnaur": "kinnaur valley chitkul shimla sangla kalpa road trip किन्नौर चितकुल शिमला सांगला", "jibhi": "jibhi tirthan jalori serolsar banjar road trip जीभी तीर्थन जलोरी"};
+function regionNorm(s){return (s||"").toLowerCase().trim()}
+function regionMatch(region,hay){
+  if(regionFilter!=="all"&&region!==regionFilter)return false;
+  var q=regionNorm(regionQuery); if(!q)return true;
+  var h=regionNorm(hay);
+  return q.split(/\s+/).every(function(tok){return h.indexOf(tok)>-1});
+}
+function updateRegionUI(){
+  var cards=document.querySelectorAll("#tripCards .trip-card").length;
+  var guides=0;
+  document.querySelectorAll(".guide-list a[data-region]").forEach(function(a){
+    var show=regionMatch(a.dataset.region,(a.dataset.search||"")+" "+a.textContent);
+    a.style.display=show?"":"none"; if(show)guides++;
+  });
+  var res=document.getElementById("regionResult");
+  if(res)res.textContent="Showing {g} guides · {c} calculator cards".replace("{g}",guides).replace("{c}",cards);
+  var empty=document.getElementById("regionEmpty");
+  if(empty){
+    if(guides===0&&cards===0){
+      empty.innerHTML="No trek or place matches that search here. Try clearing the search, or tap <b>All</b> to search every region.";
+      empty.hidden=false;
+    }else if(cards===0&&guides>0){
+      empty.innerHTML="No calculator cards match here yet — but matching guides are listed below. <a href=\"#popular-guides\">See guides ↓</a>"; empty.hidden=false;
+    }else empty.hidden=true;
+  }
+  var clr=document.getElementById("regionClear");
+  if(clr)clr.hidden=!(regionFilter!=="all"||regionNorm(regionQuery));
+}
+document.querySelectorAll(".region-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    regionFilter=btn.dataset.region;
+    document.querySelectorAll(".region-btn").forEach(function(b){
+      b.setAttribute("aria-pressed",b===btn)});
+    renderCards();
+  });
+});
+var regionSearchEl=document.getElementById("regionSearch");
+if(regionSearchEl)regionSearchEl.addEventListener("input",function(){
+  regionQuery=regionSearchEl.value; renderCards();
+});
+var regionClearEl=document.getElementById("regionClear");
+if(regionClearEl)regionClearEl.addEventListener("click",function(){
+  regionFilter="all"; regionQuery="";
+  if(regionSearchEl)regionSearchEl.value="";
+  document.querySelectorAll(".region-btn").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.region==="all")});
+  renderCards();
+});
 function renderCards(){
   var html="";
   Object.keys(TREKS).forEach(function(k){
-    if(cardFilter==="all"||cardFilter===TREKS[k].cat)html+=cardHTML(k,TREKS[k],false);
+    if((cardFilter==="all"||cardFilter===TREKS[k].cat)&&regionMatch(CARD_REGION[k],TREKS[k].name+" "+(CARD_SEARCH[k]||"")))html+=cardHTML(k,TREKS[k],false);
   });
   Object.keys(CIRCUITS).forEach(function(k){
-    if(cardFilter==="all"||cardFilter==="road")html+=cardHTML(k,CIRCUITS[k],true);
+    if((cardFilter==="all"||cardFilter==="road")&&regionMatch(CARD_REGION[k],CIRCUITS[k].name+" "+(CARD_SEARCH[k]||"")))html+=cardHTML(k,CIRCUITS[k],true);
   });
   $("tripCards").innerHTML=html;
   document.querySelectorAll(".trip-card").forEach(function(card){
@@ -1107,6 +1209,7 @@ function renderCards(){
     });
   });
   syncActiveCard();
+  updateRegionUI();
 }
 function syncActiveCard(){
   var key=mode==="trek"?$("trek").value:$("circuit").value;
