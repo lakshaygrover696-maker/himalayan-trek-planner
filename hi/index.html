@@ -394,6 +394,19 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 .dd-empty{padding:14px 12px;color:var(--muted);min-height:52px;display:flex;align-items:center;box-sizing:border-box}
 @media(max-width:480px){.region-btn{flex:1 1 30%;padding:11px 8px;font-size:.9rem}
   .region-btn[data-region="jk"]{flex-basis:60%}}
+
+/* Plan-your-trip search + own vehicle (v41) */
+.plan-search{margin:14px 0 6px}
+.plan-search>label{display:block;font-weight:800;color:var(--pine);margin:0 0 6px}
+.plan-search-row{display:flex;gap:8px;align-items:stretch}
+.plan-search-row input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;
+  padding:12px 18px;font-size:1rem;min-height:52px;background:#fff;color:var(--ink);box-sizing:border-box}
+.plan-search-row input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.plan-clear{flex:none}
+.breakdown li.compare-row{background:#f2f6ef;border-radius:12px;padding-left:10px;padding-right:10px}
+.own-vehicle{margin-top:12px}
+.own-vehicle .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:560px){.own-vehicle .row3{grid-template-columns:1fr 1fr}}
 .guide-list{display:flex;flex-wrap:wrap;gap:8px}
 .guide-list a{border:1.5px solid var(--line);background:#fff;color:var(--pine);text-decoration:none;
   font-weight:650;padding:9px 14px;border-radius:999px;font-size:.92rem;min-height:42px;
@@ -663,12 +676,20 @@ tr:nth-child(even) td{background:#fbf3df}
     <h2>1. अपनी ट्रिप की योजना बनाएँ</h2>
     <p class="sub">शुरुआत की तारीख़ चुनें, मौसम खुद सेट हो जाएगा। तारीख़ और मौसम दोनों टैब पर लागू होते हैं।</p>
 
+    <div class="plan-search">
+      <label for="planSearch">ट्रेक या रोड ट्रिप खोजें</label>
+      <div class="plan-search-row">
+        <span class="region-search-wrap"><input type="search" id="planSearch" placeholder="ट्रेक या रोड ट्रिप खोजें — जैसे हाम्पटा, स्पीति, लेह…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="planDropdown" aria-autocomplete="list"><span class="region-dropdown" id="planDropdown" role="listbox" hidden></span></span>
+        <button class="region-clear plan-clear" id="planSearchClear" type="button" hidden>साफ़ करें</button>
+      </div>
+    </div>
+
     <div class="row2">
       <div><label for="startDate">शुरुआत की तारीख़ (वैकल्पिक)</label>
         <input type="date" id="startDate"></div>
       <div><label for="season">यात्रा का मौसम</label>
         <select id="season" required>
-          <option value="" selected>मौसम चुनें</option>
+          <option value="" disabled selected hidden>मौसम चुनें</option>
           <option value="spring">वसंत / गर्मी (मार्च – जून)</option>
           <option value="monsoon">मानसून (जुलाई – अगस्त)</option>
           <option value="autumn">शरद ऋतु (सितंबर – नवंबर)</option>
@@ -684,7 +705,7 @@ tr:nth-child(even) td{background:#fbf3df}
     <div class="panel" id="panelTrek" role="tabpanel" aria-labelledby="tabTrek">
       <label for="trek">ट्रेक चुनें</label>
       <select id="trek" required>
-        <option value="" selected>ट्रेक चुनें</option>
+        <option value="" disabled selected hidden>ट्रेक चुनें</option>
         <optgroup label="छोटे / वीकेंड ट्रेक">
           <option value="triund">त्रिउंड (धर्मशाला)</option>
           <option value="prashar">पराशर झील (मंडी)</option>
@@ -706,7 +727,7 @@ tr:nth-child(even) td{background:#fbf3df}
       <div class="row2">
         <div><label for="hub">शुरुआती शहर</label>
           <select id="hub" required>
-            <option value="" selected>शुरुआती शहर चुनें</option>
+            <option value="" disabled selected hidden>शुरुआती शहर चुनें</option>
             <optgroup label="हिमाचल प्रदेश">
               <option value="shimla">शिमला</option>
               <option value="manali">मनाली</option>
@@ -768,16 +789,33 @@ tr:nth-child(even) td{background:#fbf3df}
         <div><label for="trekGroup">ग्रुप में कितने लोग</label>
           <input type="number" id="trekGroup" min="1" max="30" placeholder="जैसे 4" inputmode="numeric"></div>
       </div>
+      <label for="trekTransport">बेस कस्बे तक कैसे पहुँचेंगे?</label>
+      <select id="trekTransport">
+        <option value="bus" selected>बस / शेयर कैब</option>
+        <option value="car">अपना वाहन — कार</option>
+        <option value="bike">अपना वाहन — बाइक</option>
+      </select>
+      <div class="own-vehicle" id="ownVehicleTrek" hidden>
+        <div class="row3">
+          <div><label for="trekFuelPrice">ईंधन की कीमत (₹/लीटर)</label>
+            <input type="number" id="trekFuelPrice" min="50" max="200" placeholder="जैसे 95" inputmode="numeric"></div>
+          <div><label for="trekMileage">माइलेज (किमी/लीटर)</label>
+            <input type="number" id="trekMileage" min="5" max="80" placeholder="जैसे 15" inputmode="numeric"></div>
+          <div><label for="trekTolls">कुल टोल ₹ (वैकल्पिक)</label>
+            <input type="number" id="trekTolls" min="0" placeholder="अपने आप अनुमान" inputmode="numeric"></div>
+        </div>
+        <p class="hint htp-callout htp-note-c">ईंधन, टोल और ट्रेलहेड पार्किंग वापसी की ड्राइव के लिए अनुमानित हैं और ग्रुप में बँटते हैं। अपने इलाके की ईंधन कीमत देख लें।</p>
+      </div>
       <div class="row2">
         <div><label for="trekStyle">यात्रा का तरीका</label>
           <select id="trekStyle" required>
-            <option value="" selected>यात्रा का तरीका चुनें</option>
+            <option value="" disabled selected hidden>यात्रा का तरीका चुनें</option>
             <option value="guided">गाइडेड ट्रेक पैकेज</option>
             <option value="diy">खुद (DIY) / लोकल बस</option>
           </select></div>
         <div><label for="fitness">आपकी फ़िटनेस / अनुभव</label>
           <select id="fitness" required>
-            <option value="" selected>फ़िटनेस / अनुभव चुनें</option>
+            <option value="" disabled selected hidden>फ़िटनेस / अनुभव चुनें</option>
             <option value="beginner">शुरुआती (पहला ट्रेक)</option>
             <option value="regular">नियमित (कुछ ट्रेक कर चुके हैं)</option>
             <option value="experienced">अनुभवी (ऊँचाई वाले ट्रेक कर चुके हैं)</option>
@@ -790,7 +828,7 @@ tr:nth-child(even) td{background:#fbf3df}
     <div class="panel" id="panelRoad" role="tabpanel" aria-labelledby="tabRoad" hidden>
       <label for="circuit">सर्किट चुनें</label>
       <select id="circuit" required>
-        <option value="" selected>सर्किट चुनें</option>
+        <option value="" disabled selected hidden>सर्किट चुनें</option>
         <option value="spiti">स्पीति वैली सर्किट (शिमला – काज़ा – मनाली)</option>
         <option value="leh">मनाली – लेह हाईवे (+ नुब्रा / पैंगोंग)</option>
         <option value="kinnaur">शिमला – किन्नौर – चितकुल</option>
@@ -798,7 +836,7 @@ tr:nth-child(even) td{background:#fbf3df}
       </select>
       <label for="roadHub">आपका शुरुआती शहर</label>
       <select id="roadHub" required>
-            <option value="" selected>शुरुआती शहर चुनें</option>
+            <option value="" disabled selected hidden>शुरुआती शहर चुनें</option>
             <optgroup label="हिमाचल प्रदेश">
               <option value="shimla">शिमला</option>
               <option value="manali">मनाली</option>
@@ -860,15 +898,17 @@ tr:nth-child(even) td{background:#fbf3df}
       <div class="row2">
         <div><label for="vehicle">वाहन का प्रकार</label>
           <select id="vehicle" required>
-            <option value="" selected>वाहन का प्रकार चुनें</option>
+            <option value="" disabled selected hidden>वाहन का प्रकार चुनें</option>
             <option value="hatch">हैचबैक / सेडान (~14 किमी/लीटर)</option>
             <option value="suv">SUV 4x4 (~10 किमी/लीटर)</option>
             <option value="bike">किराये की बाइक (~28 किमी/लीटर + किराया)</option>
+            <option value="owncar">अपना वाहन — कार (~15 किमी/लीटर)</option>
+            <option value="ownbike">अपना वाहन — बाइक (~40 किमी/लीटर)</option>
             <option value="bus">HRTC बस / शेयर कैब</option>
           </select></div>
         <div><label for="stayStyle">रहने और खाने का स्तर</label>
           <select id="stayStyle" required>
-            <option value="" selected>रहने और खाने का स्तर चुनें</option>
+            <option value="" disabled selected hidden>रहने और खाने का स्तर चुनें</option>
             <option value="budget">बजट (होमस्टे, ढाबे)</option>
             <option value="comfort">आरामदायक (अच्छे होटल, कैफ़े)</option>
             <option value="premium">प्रीमियम (रिज़ॉर्ट)</option>
@@ -881,8 +921,17 @@ tr:nth-child(even) td{background:#fbf3df}
           <input type="number" id="roadDays" min="1" max="30" placeholder="जैसे 8" inputmode="numeric"></div>
       </div>
       <label for="fuelPrice">ईंधन की कीमत (₹ प्रति लीटर)</label>
-      <input type="number" id="fuelPrice" min="50" max="200" placeholder="जैसे 106" inputmode="numeric">
+      <input type="number" id="fuelPrice" min="50" max="200" placeholder="जैसे 95" inputmode="numeric">
       <p class="hint htp-callout htp-note-c htp-note-hi">सही ईंधन खर्च के लिए अपने रूट के पंप रेट के हिसाब से इसे बदलें।</p>
+      <div class="own-vehicle" id="ownVehicleRoad" hidden>
+        <div class="row3">
+          <div><label for="roadMileage">आपका माइलेज (किमी/लीटर)</label>
+            <input type="number" id="roadMileage" min="5" max="80" placeholder="जैसे 15" inputmode="numeric"></div>
+          <div><label for="roadTolls">कुल टोल ₹ (वैकल्पिक)</label>
+            <input type="number" id="roadTolls" min="0" placeholder="अपने आप अनुमान" inputmode="numeric"></div>
+        </div>
+        <p class="hint htp-callout htp-note-c">अपना वाहन: ईंधन आपके माइलेज और ऊपर दी कीमत से गिना जाता है; टोल और पार्किंग अनुमानित हैं और लोगों में बँटते हैं।</p>
+      </div>
     </div>
 
     <div class="chips" id="factChips"></div>
@@ -1303,6 +1352,8 @@ var VEHICLES={
   hatch:{label:"हैचबैक / सेडान",mileage:14,seats:5,rent:0},
   suv:{label:"SUV 4x4",mileage:10,seats:6,rent:0},
   bike:{label:"किराये की बाइक",mileage:28,seats:2,rent:1600},
+  owncar:{label:"अपना वाहन — कार",mileage:15,seats:5,rent:0},
+  ownbike:{label:"अपना वाहन — बाइक",mileage:40,seats:2,rent:0},
   bus:{label:"HRTC बस / शेयर कैब",mileage:0,seats:0,rent:0}
 };
 
@@ -1555,6 +1606,187 @@ if(regionSearchEl&&ddEl){
   if(regionClearEl)regionClearEl.addEventListener("click",ddClose);
 }
 
+/* ---------- Plan-your-trip search + own vehicle (v41) ---------- */
+var OV_TXT=DD_HI?{trek:"ट्रेक",road:"रोड ट्रिप",days:"दिन",popular:"लोकप्रिय विकल्प",
+  none:"कोई ट्रेक या रोड ट्रिप नहीं मिला — हाम्पटा, स्पीति, लेह, कसोल आज़माएँ…",
+  load:"खोलें →",fuel:"ईंधन",tolls:"टोल (अनुमान)",parking:"पार्किंग",
+  ownCar:"अपनी कार",ownBike:"अपनी बाइक",compare:"तुलना: अपना वाहन बनाम बस/शेयर",
+  bikeTollFree:"बाइक पर आमतौर पर हाईवे टोल नहीं लगता",
+  tollEst:"हाईवे हिस्से पर अनुमान — असली टोल बदल सकता है, ऊपर अपना अनुमान डाल सकते हैं",
+  tollEstRoad:"शुरुआत तक की यात्रा + सर्किट एंट्री का अनुमान — असली टोल बदल सकता है",
+  vehTotal:"वाहन कुल",busTotal:"बस/शेयर कुल",perPerson:"प्रति व्यक्ति",
+  saves:"अपना वाहन बचाता है",extra:"अपना वाहन ज़्यादा पड़ता है",same:"लगभग बराबर"}
+ :{trek:"Trek",road:"Road trip",days:"days",popular:"Popular options",
+  none:"No trek or road trip found — try Hampta, Spiti, Leh, Kasol…",
+  load:"Load →",fuel:"Fuel",tolls:"Tolls (est.)",parking:"Parking",
+  ownCar:"Own car",ownBike:"Own bike",compare:"Compare: own vehicle vs bus/shared",
+  bikeTollFree:"Bikes are usually toll-free on highways",
+  tollEst:"Estimated on the highway portion — actual tolls vary, enter your own estimate above",
+  tollEstRoad:"Approach journey + circuit entry estimate — actual tolls vary",
+  vehTotal:"Vehicle total",busTotal:"Bus/shared total",perPerson:"per person",
+  saves:"Own vehicle saves",extra:"Own vehicle costs extra",same:"About the same"};
+function tollEstimate(returnKm,isBike){
+  if(isBike||returnKm<=0)return 0;
+  var rate=returnKm<=160?0.2:(returnKm<=600?0.7:1.1);
+  return Math.min(1200,Math.round(returnKm*rate/10)*10);
+}
+function ownVehicleCalc(returnKm,isBike,fuelPrice,mileage,tollOverride,parkingDays,vehicles){
+  var litres=returnKm*vehicles/mileage;
+  var fuel=litres*fuelPrice;
+  var tolls=(tollOverride!==""&&tollOverride!=null&&isFinite(parseFloat(tollOverride)))
+    ?Math.max(0,parseFloat(tollOverride)):tollEstimate(returnKm,isBike);
+  var parking=(isBike?50:150)*parkingDays*vehicles;
+  return {returnKm:returnKm,litres:litres,fuel:fuel,tolls:tolls,parking:parking,
+    total:fuel+tolls+parking,vehicles:vehicles,mileage:mileage,fuelPrice:fuelPrice};
+}
+function compareDetail(ownTotal,busTotal,people){
+  var diff=busTotal-ownTotal;
+  var verdict=Math.abs(diff)<100?OV_TXT.same
+    :(diff>0?OV_TXT.saves+" "+inr(diff):OV_TXT.extra+" "+inr(-diff));
+  return OV_TXT.vehTotal+" "+inr(ownTotal)+" ("+inr(ownTotal/people)+"/"+OV_TXT.perPerson+") · "+
+    OV_TXT.busTotal+" "+inr(busTotal)+" ("+inr(busTotal/people)+"/"+OV_TXT.perPerson+") · "+verdict;
+}
+function syncOwnVehicle(){
+  var tt=$("trekTransport"),box=$("ownVehicleTrek");
+  if(tt&&box){
+    box.hidden=!(tt.value==="car"||tt.value==="bike");
+    var tm=$("trekMileage");
+    if(tm){if(tt.value==="bike"&&String(tm.value)==="15")tm.value=40;
+           if(tt.value==="car"&&String(tm.value)==="40")tm.value=15;}
+  }
+  var v=$("vehicle"),rbox=$("ownVehicleRoad");
+  if(v&&rbox){
+    rbox.hidden=!(v.value==="owncar"||v.value==="ownbike");
+    var rm=$("roadMileage");
+    if(rm){if(v.value==="ownbike"&&(!rm.value||String(rm.value)==="15"))rm.value=40;
+           if(v.value==="owncar"&&(!rm.value||String(rm.value)==="40"))rm.value=15;}
+  }
+}
+var planSearchEl=document.getElementById("planSearch");
+var planDdEl=document.getElementById("planDropdown");
+var planClearEl=document.getElementById("planSearchClear");
+var planItems=[],planActive=-1;
+var PLAN_POPULAR=[["trek","hampta"],["trek","triund"],["road","spiti"],["road","leh"]];
+function planItem(modeKey,key){
+  var item=modeKey==="trek"?TREKS[key]:CIRCUITS[key];
+  return {mode:modeKey,key:key,name:item.name,region:CARD_REGION[key],
+    days:modeKey==="trek"?item.days:item.ideal,alt:item.alt,
+    hay:item.name+" "+(CARD_SEARCH[key]||"")+" "+(item.type||"road trip circuit")};
+}
+function planCompute(q){
+  var items=[];
+  [["trek",TREKS],["road",CIRCUITS]].forEach(function(pair){
+    Object.keys(pair[1]).forEach(function(k,idx){
+      var it=planItem(pair[0],k);
+      var s=ddScore(it.name,it.hay,q); if(s<0)return;
+      if((CARD_SEARCH[k]||"").indexOf(q)===0)s+=30;
+      it.score=s; it.order=(pair[0]==="trek"?0:100)+idx; items.push(it);
+    });
+  });
+  items.sort(function(a,b){return b.score-a.score||a.order-b.order});
+  return items.slice(0,8);
+}
+function planClose(){
+  if(planDdEl)planDdEl.hidden=true; planActive=-1;
+  if(planSearchEl){planSearchEl.setAttribute("aria-expanded","false");
+    planSearchEl.removeAttribute("aria-activedescendant")}
+}
+function planSetActive(i){
+  planActive=i; if(!planDdEl)return;
+  planDdEl.querySelectorAll(".dd-row").forEach(function(r,j){
+    r.classList.toggle("active",j===i);
+    r.setAttribute("aria-selected",j===i?"true":"false");
+    if(j===i)r.scrollIntoView({block:"nearest"});
+  });
+  if(planSearchEl){
+    if(i>=0)planSearchEl.setAttribute("aria-activedescendant","plan-dd-opt-"+i);
+    else planSearchEl.removeAttribute("aria-activedescendant");
+  }
+}
+function planRender(showPopular){
+  if(!planDdEl||!planSearchEl)return;
+  var q=regionNorm(planSearchEl.value),head="";
+  if(!q){
+    if(!showPopular){planClose();return}
+    planItems=PLAN_POPULAR.map(function(p){return planItem(p[0],p[1])});
+    head="<div class='dd-head'>"+ddEsc(OV_TXT.popular)+"</div>";
+  }else planItems=planCompute(q);
+  planDdEl.innerHTML=head+(planItems.length?planItems.map(function(it,i){
+    var meta=(it.mode==="trek"?OV_TXT.trek:OV_TXT.road)+" · "+
+      (DD_LABELS[it.region]||it.region)+" · "+it.days+" "+OV_TXT.days+" · "+
+      it.alt.toLocaleString("en-IN")+" m";
+    return "<button type='button' class='dd-row' id='plan-dd-opt-"+i+
+      "' role='option' aria-selected='false' data-plan-key='"+ddEsc(it.key)+
+      "' data-plan-mode='"+it.mode+"'><span class='dd-main'>"+
+      "<span class='dd-name'>"+ddEsc(it.name)+"</span>"+
+      "<span class='dd-region'>"+ddEsc(meta)+"</span></span>"+
+      "<span class='dd-go'>"+ddEsc(OV_TXT.load)+"</span></button>";
+  }).join(""):"<div class='dd-empty'>"+ddEsc(OV_TXT.none)+"</div>");
+  planDdEl.hidden=false; planActive=-1;
+  planSearchEl.setAttribute("aria-expanded","true");
+  planSearchEl.removeAttribute("aria-activedescendant");
+  if(planClearEl)planClearEl.hidden=!planSearchEl.value;
+  planDdEl.querySelectorAll("button.dd-row").forEach(function(b){
+    b.addEventListener("click",function(){
+      planPick({mode:b.dataset.planMode,key:b.dataset.planKey});
+    });
+  });
+}
+function planPick(it){
+  if(!it)return;
+  var item=it.mode==="trek"?TREKS[it.key]:CIRCUITS[it.key];
+  if(!item)return;
+  if(planSearchEl)planSearchEl.value=item.name;
+  if(planClearEl)planClearEl.hidden=false;
+  planClose();
+  lastFilledKey=null;
+  if(it.mode==="trek"){$("trek").value=it.key;setMode("trek")}
+  else{$("circuit").value=it.key;$("roadDays").value=CIRCUITS[it.key].ideal;setMode("road")}
+  syncActiveCard();
+  var summary=$("summaryLine");
+  var card=summary?summary.closest(".card"):null;
+  if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function planSyncFromSelection(){
+  if(!planSearchEl)return;
+  var key=mode==="trek"?$("trek").value:$("circuit").value;
+  var item=mode==="trek"?TREKS[key]:CIRCUITS[key];
+  if(item){planSearchEl.value=item.name;
+    if(planClearEl)planClearEl.hidden=false;}
+}
+if(planSearchEl&&planDdEl){
+  planSearchEl.addEventListener("input",function(){planRender(false)});
+  planSearchEl.addEventListener("focus",function(){
+    planRender(!regionNorm(planSearchEl.value))});
+  planSearchEl.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){planClose();return}
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+      e.preventDefault();
+      if(planDdEl.hidden){planRender(!regionNorm(planSearchEl.value));
+        if(planDdEl.hidden)return}
+      if(!planItems.length)return;
+      var n=planItems.length;
+      planSetActive(e.key==="ArrowDown"?(planActive+1)%n:(planActive-1+n)%n);
+    }else if(e.key==="Enter"){
+      if(!planDdEl.hidden&&planItems.length){
+        e.preventDefault(); planPick(planItems[planActive>=0?planActive:0]);
+      }
+    }
+  });
+  document.addEventListener("click",function(e){
+    if(!e.target.closest||!e.target.closest(".plan-search"))planClose();
+  });
+  var planBox=document.querySelector(".plan-search");
+  if(planBox)planBox.addEventListener("focusout",function(e){
+    if(!this.contains(e.relatedTarget))planClose();
+  });
+  if(planClearEl)planClearEl.addEventListener("click",function(){
+    planSearchEl.value=""; planClearEl.hidden=true; planClose(); planSearchEl.focus();
+  });
+  $("trek").addEventListener("change",planSyncFromSelection);
+  $("circuit").addEventListener("change",planSyncFromSelection);
+}
+
 function renderCards(){
   var html="";
   Object.keys(TREKS).forEach(function(k){
@@ -1652,10 +1884,10 @@ function buildChecklist(ctx){
     "छालों की देखभाल, घुटने का सहारा अगर आप इस्तेमाल करते हैं",
     ctx.style==="diy"?"अपना टेंट, स्लीपिंग बैग (-5°C या उससे नीचे) और स्टोव जाँचा हुआ"
                     :"ऑपरेटर से पक्का करें: टेंट, स्लीपिंग बैग की रेटिंग, खाना, गाइड का अनुपात"]});
-  if(ctx.mode==="road"&&ctx.vehicle==="bike")groups.push({title:"बाइक टूरिंग का सामान",items:[
+  if(ctx.mode==="road"&&(ctx.vehicle==="bike"||ctx.vehicle==="ownbike"))groups.push({title:"बाइक टूरिंग का सामान",items:[
     "चालक और पीछे बैठने वाले के लिए ISI/DOT हेलमेट","राइडिंग जैकेट, दस्ताने और घुटने के गार्ड",
     "पंक्चर किट, छोटा इन्फ़्लेटर और चेन ल्यूब","बंजी कॉर्ड और वॉटरप्रूफ़ सामान"]});
-  if(ctx.mode==="road"&&(ctx.vehicle==="hatch"||ctx.vehicle==="suv"))
+  if(ctx.mode==="road"&&(ctx.vehicle==="hatch"||ctx.vehicle==="suv"||ctx.vehicle==="owncar"))
     groups.push({title:"खुद कार चलाने का सामान",items:[
     "RC, बीमा, PUC और ड्राइविंग लाइसेंस (असली + प्रतियाँ)",
     "अतिरिक्त टायर, जैक, जम्पर केबल और टो रस्सी",
@@ -1823,8 +2055,8 @@ function renderResult(o){
   $("meterExplain").textContent=meterExplain(o.ctx.alt,o.ctx.score);
 
   $("breakdown").innerHTML=o.rows.map(function(r){
-    return "<li><span><span class='what'>"+r[0]+"</span><span class='detail'>"+r[1]+
-      "</span></span><span class='amt'>"+inr(r[2])+"</span></li>"}).join("");
+    return "<li"+(r[3]==="compare"?" class='compare-row'":"")+"><span><span class='what'>"+r[0]+"</span><span class='detail'>"+r[1]+
+      "</span></span><span class='amt'>"+(r[3]==="compare"?"—":inr(r[2]))+"</span></li>"}).join("");
   $("itineraryList").innerHTML=o.itinerary.map(function(d){
     return "<li>"+d+"</li>"}).join("");
   $("assumptions").textContent=o.assumptions;
@@ -1847,7 +2079,7 @@ function calcTrek(season){
   var travelDays=ap.travelDays;
   var totalDays=t.days+travelDays;
   var hubTravelPP=ap.transportPP;
-  var travelDetail=travelDetail+
+  var travelDetail=dist+" किमी एक तरफ़ · बस/शेयर कैब वापसी सहित अनुमान"+
     (ap.fly?" · दिल्ली तक फ़्लाइट/ट्रेन का अनुमान "+inr(ap.fly)+" वापसी सहित शामिल":"");
   var rows=[],perPerson=0;
   if(style==="guided"){
@@ -1868,6 +2100,30 @@ function calcTrek(season){
   }
   if(ap.transitPP){perPerson+=ap.transitPP;
     rows.splice(1,0,["रास्ते में रहना और खाना","1 रात का पड़ाव ("+hubHi+" से लंबी यात्रा)",ap.transitPP*group])}
+
+  var trekTransportMode=$("trekTransport")?$("trekTransport").value:"bus";
+  if(trekTransportMode==="car"||trekTransportMode==="bike"){
+    var isBikeT=trekTransportMode==="bike";
+    var vehT=Math.ceil(group/(isBikeT?2:5));
+    var ovT=ownVehicleCalc(ap.dist*2,isBikeT,
+      clamp(parseFloat($("trekFuelPrice").value)||95,50,200),
+      clamp(parseFloat($("trekMileage").value)||(isBikeT?40:15),5,80),
+      $("trekTolls").value,t.days,vehT);
+    var ownTravelPP=ovT.total/group+(ap.fly||0);
+    perPerson+=ownTravelPP-hubTravelPP;
+    var cityLblT=cityLabel($("hub").value);
+    rows.splice(0,1,
+      [OV_TXT.fuel+" — "+(isBikeT?OV_TXT.ownBike:OV_TXT.ownCar),
+       cityLblT+" → "+gw.label+" · "+ovT.returnKm+" km return ÷ "+ovT.mileage+
+       " km/L × "+inr(ovT.fuelPrice)+"/L · "+Math.round(ovT.litres)+" L"+
+       (vehT>1?" · "+vehT+" vehicles":"")+
+       (ap.fly?" · incl. flight/train to Delhi "+inr(ap.fly)+"/person":""),
+       ovT.fuel+(ap.fly||0)*group],
+      [OV_TXT.tolls,isBikeT?OV_TXT.bikeTollFree:OV_TXT.tollEst,ovT.tolls],
+      [OV_TXT.parking,inr(isBikeT?50:150)+"/day × "+t.days+" days"+
+       (vehT>1?" × "+vehT+" vehicles":""),ovT.parking],
+      [OV_TXT.compare,compareDetail(ovT.total+(ap.fly||0)*group,hubTravelPP*group,group),0,"compare"]);
+  }
   var bufferPP=perPerson*BUFFER;
   rows.push(["आकस्मिक खर्च (8%)","मौसम की देरी, अतिरिक्त रात, कीमतों में बदलाव",bufferPP*group]);
   perPerson+=bufferPP;
@@ -1904,7 +2160,7 @@ function calcRoad(season){
   var stayStyle=$("stayStyle").value;
   var riders=clamp(parseInt($("riders").value,10)||1,1,30);
   var days=clamp(parseInt($("roadDays").value,10)||1,1,30);
-  var fuelPrice=clamp(parseFloat($("fuelPrice").value)||106,50,200);
+  var fuelPrice=clamp(parseFloat($("fuelPrice").value)||95,50,200);
   var rows=[],transport=0,fuelCost=0,litres=0,vehicles=0;
   if(vKey==="bus"){
     transport=c.busFarePP*riders+350*riders*days;
@@ -1937,7 +2193,38 @@ function calcRoad(season){
   rows.push(["रहना और खाना ("+(STAY_HI[stayStyle]||stayStyle)+")",inr(c.stayFoodPP*STAY_MULT[stayStyle])+
     "/व्यक्ति/दिन × "+riders+" लोग × "+days+" दिन",stayFood]);
   rows.push(["इनर लाइन परमिट और शुल्क","योजना का अनुमान — मौजूदा आधिकारिक शुल्क पक्का कर लें",permits]);
-  var subtotal=transport+approachTotal+stayFood+permits,buffer=subtotal*BUFFER,total=subtotal+buffer;
+
+  var ownExtra=0;
+  if(vKey!=="bus"){
+    var isBikeR=(vKey==="bike"||vKey==="ownbike");
+    var isOwnR=(vKey==="owncar"||vKey==="ownbike");
+    var effMileage=isOwnR?clamp(parseFloat($("roadMileage").value)||v.mileage,5,80):v.mileage;
+    if(isOwnR){
+      var oldApproachTotal=approachTotal;
+      litres=c.distance*vehicles/effMileage;
+      fuelCost=litres*fuelPrice;
+      transport=fuelCost;
+      approachTotal=(ap.dist*2*vehicles/effMileage)*fuelPrice+
+        (ap.fly?ap.fly*riders:0)+ap.transitPP*riders;
+      rows[0]=[OV_TXT.fuel+" — "+v.label,
+        vehicles+" × "+v.label+" · "+c.distance.toLocaleString("en-IN")+" km ÷ "+
+        effMileage+" km/L × "+inr(fuelPrice)+"/L · "+Math.round(litres)+" L",transport];
+      rows.forEach(function(r){if(r[2]===oldApproachTotal&&r!==rows[0])r[2]=approachTotal});
+    }
+    var tollOverrideR=isOwnR?$("roadTolls").value:"";
+    var tollsR=(tollOverrideR!==""&&isFinite(parseFloat(tollOverrideR)))
+      ?Math.max(0,parseFloat(tollOverrideR))
+      :(tollEstimate(ap.dist*2,isBikeR)+(isBikeR?0:150));
+    var parkingR=(isBikeR?50:150)*days*vehicles;
+    ownExtra=tollsR+parkingR;
+    rows.push([OV_TXT.tolls,isBikeR?OV_TXT.bikeTollFree:OV_TXT.tollEstRoad,tollsR]);
+    rows.push([OV_TXT.parking,inr(isBikeR?50:150)+"/day × "+days+" days"+
+      (vehicles>1?" × "+vehicles+" vehicles":""),parkingR]);
+    var busAltR=c.busFarePP*riders+350*riders*days+(ap.transportPP+ap.transitPP)*riders;
+    rows.push([OV_TXT.compare,
+      compareDetail(transport+approachTotal+ownExtra,busAltR,riders),0,"compare"]);
+  }
+  var subtotal=transport+approachTotal+ownExtra+stayFood+permits,buffer=subtotal*BUFFER,total=subtotal+buffer;
   rows.push(["आकस्मिक खर्च (8%)","सड़क बंद होना, अतिरिक्त रात, मरम्मत",buffer]);
   var dates=dateInfo(days);
 
@@ -1983,13 +2270,16 @@ function fillDefaults(){
     if(!validNum("trekGroup"))$("trekGroup").value=4;
     if(!$("trekStyle").value)$("trekStyle").value="guided";
     if(!$("fitness").value)$("fitness").value="regular";
+    if(!$("trekTransport").value)$("trekTransport").value="bus";
+    if(!validNum("trekFuelPrice"))$("trekFuelPrice").value=95;
+    if(!validNum("trekMileage"))$("trekMileage").value=$("trekTransport").value==="bike"?40:15;
   }else{
     if(!$("roadHub").value)$("roadHub").value="delhi";
     if(!$("vehicle").value)$("vehicle").value="suv";
     if(!$("stayStyle").value)$("stayStyle").value="budget";
     if(!validNum("riders"))$("riders").value=4;
     if(!validNum("roadDays"))$("roadDays").value=CIRCUITS[$("circuit").value].ideal;
-    if(!validNum("fuelPrice"))$("fuelPrice").value=106;
+    if(!validNum("fuelPrice"))$("fuelPrice").value=95;
   }
 }
 function missingFields(){
@@ -2042,6 +2332,7 @@ function renderEmpty(miss){
 }
 
 function calculate(){
+  syncOwnVehicle();
   var key=mode==="trek"?$("trek").value:$("circuit").value;
   var validKey=mode==="trek"?!!TREKS[key]:!!CIRCUITS[key];
   if(validKey&&lastFilledKey!==mode+":"+key){fillDefaults();lastFilledKey=mode+":"+key}
@@ -2053,7 +2344,8 @@ function calculate(){
 
 /* ---------- Shareable state ---------- */
 var FIELDS=["season","startDate","trek","hub","trekGroup","trekStyle","fitness",
-            "circuit","roadHub","vehicle","stayStyle","riders","roadDays","fuelPrice"];
+            "circuit","roadHub","vehicle","stayStyle","riders","roadDays","fuelPrice",
+            "trekTransport","trekFuelPrice","trekMileage","trekTolls","roadMileage","roadTolls"];
 function updateHash(){
   try{
     var p=new URLSearchParams();p.set("mode",mode);
@@ -2095,7 +2387,7 @@ function buildSummary(){
     "🗓 *दिन-वार रूपरेखा*");
   last.itinerary.forEach(function(d,i){lines.push("दिन "+(i+1)+": "+d)});
   lines.push("","💰 *खर्च का बँटवारा*");
-  last.rows.forEach(function(r){lines.push("• "+r[0]+": "+inr(r[2]))});
+  last.rows.forEach(function(r){lines.push(r[3]==="compare"?"• "+r[0]+": "+r[1]:"• "+r[0]+": "+inr(r[2]))});
   lines.push("*कुल: "+inr(last.total)+"*","*प्रति व्यक्ति: "+inr(last.perPerson)+"*","");
   if(last.ctx.alt>3500)lines.push("⚠ *AMS चेतावनी:* 3,500 मीटर से ऊपर जाता है — ऊँचाई के अभ्यस्त हों, पानी पीते रहें, "+
     "शुरुआत में शराब नहीं, लक्षण बिगड़ें तो नीचे उतरें।","");
@@ -2124,7 +2416,8 @@ function copyText(text){
 
 /* ---------- Events ---------- */
 ["season","trek","hub","trekGroup","trekStyle","fitness","roadHub","vehicle","stayStyle",
- "riders","roadDays","fuelPrice"].forEach(function(id){
+ "riders","roadDays","fuelPrice","trekTransport","trekFuelPrice","trekMileage",
+ "trekTolls","roadMileage","roadTolls"].forEach(function(id){
   $(id).addEventListener("input",calculate);
   $(id).addEventListener("change",calculate);
 });
@@ -2173,6 +2466,7 @@ $("resetCheckBtn").addEventListener("click",function(){
 loadHash();
 renderCards();
 setMode(mode);
+planSyncFromSelection();
 })();
 </script>
 <style id="htp-sidebar-css">
