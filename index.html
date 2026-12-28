@@ -358,9 +358,8 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 
 /* Region toggle + search (v36) */
 .region-controls{margin:2px 0 6px}
-.region-btns{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
-.region-btns::-webkit-scrollbar{display:none}
-.region-btn{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--pine);
+.region-btns{display:flex;flex-wrap:wrap;gap:8px;padding:4px 2px 10px}
+.region-btn{flex:1 1 auto;max-width:100%;white-space:normal;text-align:center;border:1.5px solid var(--line);background:#fff;color:var(--pine);
   font-weight:750;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:46px;font-size:.94rem}
 .region-btn .rcount{font-weight:800;color:var(--accent2);font-size:.85em}
 .region-btn[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}
@@ -378,6 +377,26 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 .region-empty{background:#f2f6ef;border:1px solid #d3e0cb;border-radius:12px;
   padding:14px 16px;margin:8px 0 14px;color:var(--pine);font-size:.95rem}
 .region-empty a{color:var(--accent2);font-weight:750}
+/* Search autocomplete dropdown (v38) */
+.region-search-wrap{position:relative;flex:1;min-width:0;display:flex}
+.region-search-wrap input{width:100%}
+.region-dropdown{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:60;background:#fff;
+  border:1.5px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(20,52,47,.24);
+  max-height:min(420px,65vh);overflow-y:auto;padding:6px;box-sizing:border-box}
+.region-dropdown[hidden]{display:none}
+.dd-head{padding:8px 12px 4px;color:var(--muted);font-size:.78rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.05em}
+.dd-row{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 12px;border-radius:12px;
+  text-decoration:none;color:var(--pine);cursor:pointer;width:100%;box-sizing:border-box;
+  background:none;border:0;text-align:left;font:inherit}
+.dd-row:hover,.dd-row.active{background:#f2f6ef}
+.dd-main{flex:1;min-width:0}
+.dd-name{display:block;font-weight:800;line-height:1.3}
+.dd-region{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+.dd-go{flex:none;color:var(--accent2);font-weight:800;font-size:.9rem;white-space:nowrap}
+.dd-empty{padding:14px 12px;color:var(--muted);min-height:52px;display:flex;align-items:center;box-sizing:border-box}
+@media(max-width:480px){.region-btn{flex:1 1 30%;padding:11px 8px;font-size:.9rem}
+  .region-btn[data-region="jk"]{flex-basis:60%}}
 .guide-list{display:flex;flex-wrap:wrap;gap:8px}
 .guide-list a{border:1.5px solid var(--line);background:#fff;color:var(--pine);text-decoration:none;
   font-weight:650;padding:9px 14px;border-radius:999px;font-size:.92rem;min-height:42px;
@@ -623,7 +642,7 @@ tr:nth-child(even) td{background:#fbf3df}
     </div>
     <div class="region-search">
       <label for="regionSearch">Search trek or place</label>
-      <input type="search" id="regionSearch" placeholder="Search trek or place — e.g. Triund, Kasol, Leh…" autocomplete="off">
+      <span class="region-search-wrap"><input type="search" id="regionSearch" placeholder="Search trek or place — e.g. Triund, Kasol, Leh…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="regionDropdown" aria-autocomplete="list"><span class="region-dropdown" id="regionDropdown" role="listbox" hidden></span></span>
       <button class="region-clear" id="regionClear" type="button" hidden>Clear</button>
     </div>
     <p class="region-result" id="regionResult" aria-live="polite"></p>
@@ -1190,6 +1209,171 @@ if(regionClearEl)regionClearEl.addEventListener("click",function(){
     b.setAttribute("aria-pressed",b.dataset.region==="all")});
   renderCards();
 });
+
+/* ---------- Search autocomplete dropdown (v38) ---------- */
+var DD_HI=(document.documentElement.lang||"").indexOf("hi")===0;
+var DD_LABELS=DD_HI?{hp:"हिमाचल प्रदेश",ladakh:"लद्दाख",uk:"उत्तराखंड",jk:"जम्मू-कश्मीर",
+  guide:"गाइड →",calc:"कैलकुलेटर →",popular:"लोकप्रिय खोज",
+  none:"कोई ट्रेक नहीं मिला — कसोल, लेह, बर्फ़ आज़माएँ…"}
+ :{hp:"Himachal Pradesh",ladakh:"Ladakh",uk:"Uttarakhand",jk:"Jammu & Kashmir",
+  guide:"Guide →",calc:"Calculator →",popular:"Popular searches",
+  none:"No trek found — try Kasol, Leh, snow…"};
+var DD_POPULAR=["triund-trek-cost.html","kedarkantha-trek-cost.html",
+  "kashmir-great-lakes-trek-cost.html","spiti-valley-budget.html"];
+var ddEl=document.getElementById("regionDropdown"),ddItems=[],ddActive=-1;
+function ddEsc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function ddCleanName(t){return t.trim()
+  .replace(/\s+(trek cost|cost|budget)$/i,"")
+  .replace(/\s+(ट्रेक खर्च|खर्च|बजट)$/,"")}
+function ddScore(name,hay,q){
+  var generic={trip:1,cost:1,budget:1,trek:1};
+  var h=regionNorm(hay).split(/\s+/).filter(function(w){
+    return !generic[w]||q===w}).join(" "),n=regionNorm(name);
+  var toks=q.split(/\s+/).filter(Boolean);
+  if(!toks.every(function(t){return h.indexOf(t)>-1}))return -1;
+  if(n.indexOf(q)===0)return 100;
+  if(n.indexOf(q)>-1)return 80;
+  if(toks.some(function(t){return n.indexOf(t)===0}))return 70;
+  if(toks.some(function(t){return n.indexOf(t)>-1}))return 60;
+  return 40;
+}
+function ddGuides(){
+  var out=[];
+  document.querySelectorAll(".guide-list a[data-region]").forEach(function(a,i){
+    out.push({type:"guide",name:ddCleanName(a.textContent),region:a.dataset.region,
+      href:a.getAttribute("href"),order:i,
+      hay:(a.dataset.search||"")+" "+a.textContent});
+  });
+  return out;
+}
+function ddCompute(q){
+  var guides=ddGuides(),seen={},items=[];
+  guides.forEach(function(g){seen[g.href]=true});
+  guides.forEach(function(g){
+    if(regionFilter!=="all"&&g.region!==regionFilter)return;
+    var s=ddScore(g.name,g.hay,q); if(s<0)return;
+    g.score=s; items.push(g);
+  });
+  [["trek",TREKS],["road",CIRCUITS]].forEach(function(pair){
+    Object.keys(pair[1]).forEach(function(k,idx){
+      if(GUIDE_MAP[k]&&seen[GUIDE_MAP[k]])return;
+      var region=CARD_REGION[k];
+      if(regionFilter!=="all"&&region!==regionFilter)return;
+      var item=pair[1][k];
+      var s=ddScore(item.name,item.name+" "+(CARD_SEARCH[k]||""),q);
+      if(s<0)return;
+      items.push({type:"calc",name:item.name,region:region,key:k,mode:pair[0],
+        score:s,order:1000+idx});
+    });
+  });
+  items.sort(function(a,b){return b.score-a.score||a.order-b.order});
+  return items.slice(0,8);
+}
+function ddClose(){
+  if(ddEl)ddEl.hidden=true; ddActive=-1;
+  if(regionSearchEl){regionSearchEl.setAttribute("aria-expanded","false");
+    regionSearchEl.removeAttribute("aria-activedescendant")}
+}
+function ddSetActive(i){
+  ddActive=i;
+  if(!ddEl)return;
+  ddEl.querySelectorAll(".dd-row").forEach(function(r,j){
+    r.classList.toggle("active",j===i);
+    r.setAttribute("aria-selected",j===i?"true":"false");
+    if(j===i)r.scrollIntoView({block:"nearest"});
+  });
+  if(regionSearchEl){
+    if(i>=0)regionSearchEl.setAttribute("aria-activedescendant","dd-opt-"+i);
+    else regionSearchEl.removeAttribute("aria-activedescendant");
+  }
+}
+function ddRowHTML(it,i){
+  var go=it.type==="guide"?DD_LABELS.guide:DD_LABELS.calc;
+  var inner="<span class='dd-main'><span class='dd-name'>"+ddEsc(it.name)+"</span>"+
+    "<span class='dd-region'>"+ddEsc(DD_LABELS[it.region]||it.region)+"</span></span>"+
+    "<span class='dd-go'>"+ddEsc(go)+"</span>";
+  if(it.type==="guide")
+    return "<a class='dd-row' id='dd-opt-"+i+"' role='option' aria-selected='false' href='"+
+      ddEsc(it.href)+"'>"+inner+"</a>";
+  return "<button type='button' class='dd-row' id='dd-opt-"+i+"' role='option' "+
+    "aria-selected='false' data-dd-key='"+ddEsc(it.key)+"' data-dd-mode='"+it.mode+"'>"+inner+"</button>";
+}
+function ddRender(showPopular){
+  if(!ddEl||!regionSearchEl)return;
+  var q=regionNorm(regionSearchEl.value);
+  var head="";
+  if(!q){
+    if(!showPopular){ddClose();return}
+    var byHref={}; ddGuides().forEach(function(g){byHref[g.href]=g});
+    ddItems=DD_POPULAR.map(function(h){return byHref[h]}).filter(function(g){
+      return g&&(regionFilter==="all"||g.region===regionFilter)});
+    if(!ddItems.length){ddClose();return}
+    head="<div class='dd-head'>"+ddEsc(DD_LABELS.popular)+"</div>";
+  }else{
+    ddItems=ddCompute(q);
+  }
+  ddEl.innerHTML=head+(ddItems.length
+    ?ddItems.map(ddRowHTML).join("")
+    :"<div class='dd-empty'>"+ddEsc(DD_LABELS.none)+"</div>");
+  ddEl.hidden=false; ddActive=-1;
+  regionSearchEl.setAttribute("aria-expanded","true");
+  regionSearchEl.removeAttribute("aria-activedescendant");
+  ddEl.querySelectorAll("button.dd-row").forEach(function(b){
+    b.addEventListener("click",function(){ddPickCalc(b.dataset.ddKey,b.dataset.ddMode)});
+  });
+}
+function ddPickCalc(key,modeKey){
+  ddClose();
+  cardFilter="all";
+  document.querySelectorAll(".filter-btn").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.filter==="all")});
+  lastFilledKey=null;
+  if(modeKey==="trek"){$("trek").value=key;setMode("trek")}
+  else{$("circuit").value=key;$("roadDays").value=CIRCUITS[key].ideal;setMode("road")}
+  renderCards();
+  var card=document.querySelector(".trip-card[data-key='"+key+"']");
+  if(card){card.scrollIntoView({behavior:"smooth",block:"center"});
+    card.style.outline="3px solid var(--accent)";card.style.outlineOffset="3px";
+    setTimeout(function(){card.style.outline="";card.style.outlineOffset=""},2200);}
+}
+function ddPick(i){
+  var it=ddItems[i]; if(!it)return;
+  if(it.type==="guide"){ddClose();window.location.href=it.href}
+  else ddPickCalc(it.key,it.mode);
+}
+if(regionSearchEl&&ddEl){
+  regionSearchEl.addEventListener("input",function(){ddRender(false)});
+  regionSearchEl.addEventListener("focus",function(){
+    ddRender(!regionNorm(regionSearchEl.value))});
+  regionSearchEl.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){ddClose();return}
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+      e.preventDefault();
+      if(ddEl.hidden){ddRender(!regionNorm(regionSearchEl.value));if(ddEl.hidden)return}
+      if(!ddItems.length)return;
+      var n=ddItems.length;
+      ddSetActive(e.key==="ArrowDown"?(ddActive+1)%n:(ddActive-1+n)%n);
+    }else if(e.key==="Enter"){
+      if(!ddEl.hidden&&ddItems.length){
+        e.preventDefault(); ddPick(ddActive>=0?ddActive:0);
+      }
+    }
+  });
+  document.addEventListener("click",function(e){
+    if(!e.target.closest||!e.target.closest(".region-search"))ddClose();
+  });
+  document.querySelector(".region-search").addEventListener("focusout",function(e){
+    if(!this.contains(e.relatedTarget))ddClose();
+  });
+  document.querySelectorAll(".region-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(regionNorm(regionSearchEl.value))ddRender(false);else ddClose();
+    });
+  });
+  if(regionClearEl)regionClearEl.addEventListener("click",ddClose);
+}
+
 function renderCards(){
   var html="";
   Object.keys(TREKS).forEach(function(k){
