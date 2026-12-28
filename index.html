@@ -1230,7 +1230,10 @@ var CITIES={
 };
 var GATEWAY_COORDS={dharamshala:[32.22,76.32],mandi:[31.71,76.93],kullu:[31.96,77.11],
   kasol:[32.01,77.31],narkanda:[31.26,77.45],chaupal:[30.95,77.57],manali:[32.24,77.19],
-  naggar:[32.11,77.16],kafnu:[31.55,78.05],shimla:[31.10,77.17],leh:[34.15,77.58]};
+  naggar:[32.11,77.16],kafnu:[31.55,78.05],shimla:[31.10,77.17],leh:[34.15,77.58],
+  sankri:[31.07,78.19],lohajung:[30.05,79.57],govindghat:[30.62,79.56],
+  chopta:[30.49,79.16],pantwari:[30.62,78.17],raithal:[30.77,78.55],tugasi:[30.53,79.53],
+  sari:[30.52,79.08],sonamarg:[34.30,75.29],aru:[34.09,75.26],naranag:[34.35,74.94]};
 var OLD_HUB={delhi:"delhi",chandigarh:"chandigarh",shimla:"shimla",manali:"manali"};
 function cityLabel(k){var c=CITIES[k];return c?(CITY_LANG==="hi"?c.hi:c.en):k}
 function havKm(a,b,c,d){var R=6371,p=Math.PI/180;
@@ -1257,7 +1260,12 @@ function approachCalc(cityKey,gwKey,gw){
 }
 var DIST_OVERRIDES={"kaza->shimla":430,"kaza->manali":200,"leh->manali":430,"kargil->manali":650,
   "srinagar->manali":700,"srinagar->kasol":680,"srinagar->dharamshala":450,"jammu->manali":550,
-  "delhi->shimla":340,"chandigarh->shimla":115,"manali->shimla":250,"dehradun->manali":570,"dehradun->dharamshala":560,"rishikesh->manali":560,"haridwar->manali":540};
+  "delhi->shimla":340,"chandigarh->shimla":115,"manali->shimla":250,"dehradun->manali":570,"dehradun->dharamshala":560,"rishikesh->manali":560,"haridwar->manali":540,"srinagar->sonamarg":80,"srinagar->aru":100,"srinagar->naranag":70,
+  "dehradun->sankri":190,"dehradun->pantwari":90,"dehradun->raithal":210,
+  "rishikesh->lohajung":250,"rishikesh->govindghat":270,"rishikesh->chopta":190,
+  "rishikesh->tugasi":255,"rishikesh->sari":200,"uttarkashi->raithal":35,
+  "joshimath->tugasi":10,"joshimath->govindghat":20,"delhi->sonamarg":930,
+  "delhi->aru":900,"delhi->naranag":900};
 var CIRCUIT_START={spiti:"shimla",leh:"manali",kinnaur:"shimla",jibhi:"mandi"};
 
 var GATEWAYS={
@@ -1269,7 +1277,18 @@ var GATEWAYS={
   chaupal:{label:"Chaupal / Nohradhar",Delhi:380,Chandigarh:190,Shimla:100,Manali:260},
   manali:{label:"Manali",Delhi:540,Chandigarh:310,Shimla:250,Manali:0},
   naggar:{label:"Naggar, Kullu",Delhi:515,Chandigarh:285,Shimla:235,Manali:25},
-  kafnu:{label:"Kafnu, Kinnaur",Delhi:560,Chandigarh:330,Shimla:210,Manali:330}
+  kafnu:{label:"Kafnu, Kinnaur",Delhi:560,Chandigarh:330,Shimla:210,Manali:330},
+  sankri:{label:"Sankri",Delhi:440,Chandigarh:360,Shimla:290,Manali:480},
+  lohajung:{label:"Lohajung",Delhi:430,Chandigarh:460,Shimla:560,Manali:650},
+  govindghat:{label:"Govindghat",Delhi:500,Chandigarh:530,Shimla:620,Manali:700},
+  chopta:{label:"Chopta",Delhi:430,Chandigarh:460,Shimla:480,Manali:560},
+  pantwari:{label:"Pantwari",Delhi:340,Chandigarh:260,Shimla:280,Manali:500},
+  raithal:{label:"Raithal / Barsu",Delhi:460,Chandigarh:380,Shimla:330,Manali:520},
+  tugasi:{label:"Joshimath / Tugasi",Delhi:490,Chandigarh:520,Shimla:610,Manali:690},
+  sari:{label:"Sari village",Delhi:440,Chandigarh:470,Shimla:490,Manali:570},
+  sonamarg:{label:"Sonamarg",Delhi:930,Chandigarh:700,Shimla:780,Manali:780},
+  aru:{label:"Aru, Pahalgam",Delhi:900,Chandigarh:670,Shimla:750,Manali:750},
+  naranag:{label:"Naranag",Delhi:900,Chandigarh:670,Shimla:750,Manali:750}
 };
 
 /* score 1 easy … 4 hard. img = real photo URL via Wikimedia Commons (credited on guide pages) */
@@ -1325,7 +1344,68 @@ var TREKS={
   chandrakhani:{name:"Chandrakhani Pass Trek",type:"Big / Multi-Day",cat:"big",days:3,alt:3660,diff:"Moderate",score:2,dist:"≈22 km",
     gateway:"naggar",permit:300,diy:1500,pkg:8500,best:"Apr–Jun, Sep–Nov",
     img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Chandrakhani_pass_1%2C_himachal_pradesh.jpg/1280px-Chandrakhani_pass_1%2C_himachal_pradesh.jpg",highlights:"Old Kullu–Malana trade route",
-    note:"Meadows and Pir Panjal views on the old trade route. A gentle first pass trek."}
+    note:"Meadows and Pir Panjal views on the old trade route. A gentle first pass trek."},
+  kedarkantha:{name:"Kedarkantha Trek",type:"Big / Multi-Day",cat:"big",days:4,alt:3810,diff:"Easy–Moderate",score:2,dist:"≈20 km",
+    gateway:"sankri",permit:300,diy:1500,pkg:6000,best:"Dec–Feb (best snow)",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Himalayas_from_Kedarkantha_Summit.jpg/1280px-Himalayas_from_Kedarkantha_Summit.jpg",highlights:"Frozen Juda ka Talab, 360° summit views",
+    note:"Uttarakhand's classic winter summit from Sankri, past the frozen Juda ka Talab. Short and beginner-friendly, but properly cold — proper layers and microspikes matter.",
+    seasonWarn:{"winter": ["❄ Winter snow trek — in season", "This is a winter snow trek: expect deep snow, sub-zero nights and icy sections. Microspikes, insulated boots and a guided team matter; keep a buffer day for snowfall."]}},
+  brahmatal:{name:"Brahmatal Trek",type:"Big / Multi-Day",cat:"big",days:5,alt:3734,diff:"Easy–Moderate",score:2,dist:"≈28 km",
+    gateway:"lohajung",permit:300,diy:1500,pkg:9500,best:"Dec–Feb (best snow)",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Brahmatal.jpg/1280px-Brahmatal.jpg",highlights:"Frozen lakes, Trishul–Nanda Ghunti ridge",
+    note:"Winter ridge walk above Lohajung facing Trishul and Nanda Ghunti, past the frozen Brahmatal and Bekaltal lakes.",
+    seasonWarn:{"winter": ["❄ Winter snow trek — in season", "This is a winter snow trek: expect deep snow, sub-zero nights and icy sections. Microspikes, insulated boots and a guided team matter; keep a buffer day for snowfall."]}},
+  valleyofflowers:{name:"Valley of Flowers Trek",type:"Big / Multi-Day",cat:"big",days:4,alt:3658,diff:"Moderate",score:2,dist:"≈17 km + valley walk",
+    gateway:"govindghat",permit:200,diy:1400,pkg:8000,best:"Mid-Jul–Aug (peak bloom)",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%22A_panoramic_view_of_valley_of_flowers_Chamoli%2C_India%22.jpg_24.jpg/1280px-%22A_panoramic_view_of_valley_of_flowers_Chamoli%2C_India%22.jpg_24.jpg",highlights:"UNESCO flower valley, Hemkund Sahib option",
+    note:"Alpine UNESCO valley that blooms only in the monsoon. You sleep at Ghangaria and walk in for the day; Hemkund Sahib is the usual extra day.",
+    seasonWarn:{"spring": ["🌸 Valley not in bloom yet", "The Valley of Flowers opens around 1 June but the famous bloom is mid-July to August. In spring/early summer you will see a green valley, not the flower carpet — shift to Jul–Aug for the real show."], "autumn": ["🍂 Bloom over — park closing", "By September the bloom fades and the park closes around early October. For flowers, come mid-July to August; autumn here is a quiet valley walk only, if the park is still open."], "winter": ["⛔ Valley closed in winter", "The Valley of Flowers is snowbound and closed in winter. It opens around 1 June and blooms mid-July to August — plan only for that window."], "monsoon": ["🌸 Peak bloom season", "Mid-July to August is peak bloom — and peak monsoon. Expect rain, slippery trails and possible road blocks on the Govindghat approach; keep a buffer day."]}},
+  chopta:{name:"Chopta–Tungnath Trek",type:"Short / Weekend",cat:"short",days:2,alt:3680,diff:"Easy–Moderate",score:2,dist:"≈10 km return",
+    gateway:"chopta",permit:200,diy:1300,pkg:4000,best:"Mar–Jun, Sep–Nov",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Chandrashila_peak_from_Tungnath_Temple.jpg/1280px-Chandrashila_peak_from_Tungnath_Temple.jpg",highlights:"World's highest Shiva temple, Chandrashila summit",
+    note:"Stone-paved climb from Chopta to Tungnath temple, then Chandrashila summit for a Nanda Devi to Chaukhamba panorama. Classic Delhi weekend."},
+  nagtibba:{name:"Nag Tibba Trek",type:"Short / Weekend",cat:"short",days:2,alt:3022,diff:"Easy",score:1,dist:"≈16 km",
+    gateway:"pantwari",permit:100,diy:1200,pkg:3000,best:"Oct–Jun, snow Dec–Feb",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Clear_blue_skies_and_Himalayas_%2816229212281%29.jpg/1280px-Clear_blue_skies_and_Himalayas_%2816229212281%29.jpg",highlights:"Easiest real summit weekend from Delhi",
+    note:"Oak and rhododendron forest past the Nag Devta temple to Bandarpoonch–Swargarohini views. The easiest real summit weekend from Delhi."},
+  dayara:{name:"Dayara Bugyal Trek",type:"Big / Multi-Day",cat:"big",days:4,alt:3658,diff:"Easy–Moderate",score:2,dist:"≈20 km",
+    gateway:"raithal",permit:300,diy:1400,pkg:9000,best:"Dec–Mar (snow)",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Dayara_Bugyal.jpg/1280px-Dayara_Bugyal.jpg",highlights:"Vast alpine meadow, gentle first snow trek",
+    note:"Gentle gradients from Raithal/Barsu onto a vast bugyal meadow. A favourite first winter snow trek and a quieter alternative to Kedarkantha.",
+    seasonWarn:{"winter": ["❄ Winter snow trek — in season", "This is a winter snow trek: expect deep snow, sub-zero nights and icy sections. Microspikes, insulated boots and a guided team matter; keep a buffer day for snowfall."]}},
+  kuari:{name:"Kuari Pass Trek",type:"Big / Multi-Day",cat:"big",days:5,alt:3815,diff:"Easy–Moderate",score:2,dist:"≈31 km",
+    gateway:"tugasi",permit:300,diy:1500,pkg:10000,best:"Dec–Mar (snow), Apr–Jun, Sep–Nov",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Kuari_Pass_Bugyal.jpg/1280px-Kuari_Pass_Bugyal.jpg",highlights:"Lord Curzon trail, Nanda Devi views",
+    note:"Oak and rhododendron forest and meadow camps on the old Lord Curzon trail from Tugasi, with Nanda Devi, Dronagiri and Trishul views.",
+    seasonWarn:{"winter": ["❄ Winter snow trek — in season", "This is a winter snow trek: expect deep snow, sub-zero nights and icy sections. Microspikes, insulated boots and a guided team matter; keep a buffer day for snowfall."]}},
+  harkidun:{name:"Har Ki Dun Trek",type:"Big / Multi-Day",cat:"big",days:6,alt:3566,diff:"Moderate",score:2,dist:"≈47 km",
+    gateway:"sankri",permit:300,diy:1500,pkg:11000,best:"Apr–Jun, Sep–Dec",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Entering_Har_Ki_Dun.JPG/1280px-Entering_Har_Ki_Dun.JPG",highlights:"Valley of the Gods, Osla village, Swargarohini",
+    note:"No summit push — the valley itself is the reward. Slow walking past Osla village into the Har Ki Dun meadow under Swargarohini."},
+  deoriatal:{name:"Deoriatal–Chandrashila Trek",type:"Big / Multi-Day",cat:"big",days:4,alt:3700,diff:"Moderate",score:2,dist:"≈30 km",
+    gateway:"sari",permit:350,diy:1400,pkg:9000,best:"Mar–Jun, Sep–Nov",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/The_serene_Deoria_Tal_Uttarakhand_India.jpg/1280px-The_serene_Deoria_Tal_Uttarakhand_India.jpg",highlights:"Chaukhamba reflection lake, Tungnath temple",
+    note:"Three walks stitched into one Garhwal trek: Deoria Tal's dawn Chaukhamba reflection, Rohini Bugyal, and Tungnath–Chandrashila."},
+  kgl:{name:"Kashmir Great Lakes Trek",type:"Big / Multi-Day",cat:"big",days:7,alt:4190,diff:"Moderate–Difficult",score:3,dist:"≈70 km",
+    gateway:"sonamarg",permit:500,diy:1800,pkg:21000,best:"Jul–Sep",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Vishansar_Lake.jpg/1280px-Vishansar_Lake.jpg",highlights:"Seven alpine lakes, three high passes",
+    note:"Seven alpine lakes linked by flower meadows and three high passes between Sonamarg and Naranag. Remote, sustained, no resupply — book a registered Kashmir operator and confirm route status in writing before paying.",
+    seasonWarn:{"winter": ["⛔ Route closed in this season", "Kashmir high-lake routes run roughly July–September. Outside that window the passes are snowbound and operators do not run this trek — plan for Jul–Sep and confirm open status in writing before paying."], "spring": ["⛔ Route closed in this season", "Kashmir high-lake routes run roughly July–September. Outside that window the passes are snowbound and operators do not run this trek — plan for Jul–Sep and confirm open status in writing before paying."], "monsoon": ["🌤 Kashmir lake season", "July–September is the Kashmir high-lake window: meadows in bloom and passes open, with afternoon rain possible. Keep a buffer day in Srinagar and confirm route status with your operator."]}},
+  tarsar:{name:"Tarsar Marsar Trek",type:"Big / Multi-Day",cat:"big",days:7,alt:4020,diff:"Moderate",score:2,dist:"≈48 km",
+    gateway:"aru",permit:500,diy:1700,pkg:17000,best:"Jul–Sep",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Tarsar_lake-Kashmir.jpg/1280px-Tarsar_lake-Kashmir.jpg",highlights:"Twin lakes, Gujjar meadows, Lidder valley",
+    note:"Meadows, pine forest and Gujjar shepherd camps from Aru to the twin Tarsar and Marsar lakes. Mid-July to mid-September is the sweet spot; confirm route status with a registered operator.",
+    seasonWarn:{"winter": ["⛔ Route closed in this season", "Kashmir high-lake routes run roughly July–September. Outside that window the passes are snowbound and operators do not run this trek — plan for Jul–Sep and confirm open status in writing before paying."], "spring": ["⛔ Route closed in this season", "Kashmir high-lake routes run roughly July–September. Outside that window the passes are snowbound and operators do not run this trek — plan for Jul–Sep and confirm open status in writing before paying."], "monsoon": ["🌤 Kashmir lake season", "July–September is the Kashmir high-lake window: meadows in bloom and passes open, with afternoon rain possible. Keep a buffer day in Srinagar and confirm route status with your operator."]}},
+  kolahoi:{name:"Kolahoi Glacier Trek",type:"Big / Multi-Day",cat:"big",days:5,alt:3850,diff:"Moderate",score:2,dist:"≈37 km",
+    gateway:"aru",permit:500,diy:1600,pkg:15500,best:"Jul–Sep",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Kolahoi_Glacier_andMt.Kolahoi%285425m%29_North_view_-the_highest_mountain_in_Kashmir_valley.JPG/1280px-Kolahoi_Glacier_andMt.Kolahoi%285425m%29_North_view_-the_highest_mountain_in_Kashmir_valley.JPG",highlights:"Glacier viewpoint under Kashmir's highest peak",
+    note:"From Aru through Lidderwat to the Kolahoi glacier viewpoint below Kashmir valley's highest peak (the peak itself is a technical climb). Confirm current open status before booking.",
+    seasonWarn:{"winter": ["⛔ Route closed in this season", "Kashmir high-lake routes run roughly July–September. Outside that window the passes are snowbound and operators do not run this trek — plan for Jul–Sep and confirm open status in writing before paying."], "spring": ["⛔ Route closed in this season", "Kashmir high-lake routes run roughly July–September. Outside that window the passes are snowbound and operators do not run this trek — plan for Jul–Sep and confirm open status in writing before paying."], "monsoon": ["🌤 Kashmir lake season", "July–September is the Kashmir high-lake window: meadows in bloom and passes open, with afternoon rain possible. Keep a buffer day in Srinagar and confirm route status with your operator."]}},
+  gangbal:{name:"Gangbal Lake Trek",type:"Big / Multi-Day",cat:"big",days:4,alt:3576,diff:"Moderate",score:2,dist:"≈30 km",
+    gateway:"naranag",permit:500,diy:1500,pkg:12500,best:"Jul–Sep",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Gangabal_Lake.jpg/1280px-Gangabal_Lake.jpg",highlights:"Twin lakes under Mount Harmukh",
+    note:"Steep climb from Naranag to Trunkhol meadow and the twin Gangabal–Nundkol lakes under Harmukh. Take the 4-day version with a night by the lakes; confirm route status first.",
+    seasonWarn:{"winter": ["⛔ Route closed in this season", "Kashmir high-lake routes run roughly July–September. Outside that window the passes are snowbound and operators do not run this trek — plan for Jul–Sep and confirm open status in writing before paying."], "spring": ["⛔ Route closed in this season", "Kashmir high-lake routes run roughly July–September. Outside that window the passes are snowbound and operators do not run this trek — plan for Jul–Sep and confirm open status in writing before paying."], "monsoon": ["🌤 Kashmir lake season", "July–September is the Kashmir high-lake window: meadows in bloom and passes open, with afternoon rain possible. Keep a buffer day in Srinagar and confirm route status with your operator."]}}
 };
 
 var CIRCUITS={
@@ -1369,7 +1449,7 @@ function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3200)}
 
 /* ---------- Visual cards ---------- */
-var GUIDE_MAP={triund:"triund-trek-cost.html",prashar:"prashar-lake-trek-cost.html",bijli:"bijli-mahadev-trek-cost.html",kheerganga:"kheerganga-trek-cost.html",kareri:"kareri-lake-trek-cost.html",hatu:"hatu-peak-trek-cost.html",churdhar:"churdhar-peak-trek-cost.html",hampta:"hampta-pass-cost.html",bhrigu:"bhrigu-lake-trek-cost.html",sar:"sar-pass-trek-cost.html",beas:"beas-kund-trek-cost.html",pinbhaba:"pin-bhaba-pass-cost.html",chandrakhani:"chandrakhani-pass-trek-cost.html",spiti:"spiti-valley-budget.html",leh:"manali-leh-budget.html",kinnaur:"kinnaur-valley-budget.html",jibhi:"jibhi-tirthan-budget.html"};
+var GUIDE_MAP={triund:"triund-trek-cost.html",prashar:"prashar-lake-trek-cost.html",bijli:"bijli-mahadev-trek-cost.html",kheerganga:"kheerganga-trek-cost.html",kareri:"kareri-lake-trek-cost.html",hatu:"hatu-peak-trek-cost.html",churdhar:"churdhar-peak-trek-cost.html",hampta:"hampta-pass-cost.html",bhrigu:"bhrigu-lake-trek-cost.html",sar:"sar-pass-trek-cost.html",beas:"beas-kund-trek-cost.html",pinbhaba:"pin-bhaba-pass-cost.html",chandrakhani:"chandrakhani-pass-trek-cost.html",spiti:"spiti-valley-budget.html",leh:"manali-leh-budget.html",kinnaur:"kinnaur-valley-budget.html",jibhi:"jibhi-tirthan-budget.html",kedarkantha:"kedarkantha-trek-cost.html",brahmatal:"brahmatal-trek-cost.html",valleyofflowers:"valley-of-flowers-trek-cost.html",chopta:"chopta-tungnath-trek-cost.html",nagtibba:"nag-tibba-trek-cost.html",dayara:"dayara-bugyal-trek-cost.html",kuari:"kuari-pass-trek-cost.html",harkidun:"har-ki-dun-trek-cost.html",deoriatal:"deoriatal-chandrashila-trek-cost.html",kgl:"kashmir-great-lakes-trek-cost.html",tarsar:"tarsar-marsar-trek-cost.html",kolahoi:"kolahoi-glacier-trek-cost.html",gangbal:"gangbal-lake-trek-cost.html"};
 function cardHTML(key,item,isRoad){
   var days=isRoad?item.ideal+" days":item.days+" trek days";
   var price=isRoad?item.fromPP:item.pkg;
@@ -1395,8 +1475,8 @@ function cardHTML(key,item,isRoad){
 
 /* ---------- Region toggle + search (v36) ---------- */
 var regionFilter="all",regionQuery="";
-var CARD_REGION={"triund": "hp", "prashar": "hp", "bijli": "hp", "kheerganga": "hp", "kareri": "hp", "hatu": "hp", "churdhar": "hp", "hampta": "hp", "bhrigu": "hp", "sar": "hp", "beas": "hp", "pinbhaba": "hp", "chandrakhani": "hp", "spiti": "hp", "leh": "ladakh", "kinnaur": "hp", "jibhi": "hp"};
-var CARD_SEARCH={"triund": "triund mcleodganj mcleod ganj dharamshala kangra weekend snow winter त्रिउंड मैक्लॉडगंज धर्मशाला बर्फ़", "prashar": "prashar lake mandi weekend पराशर झील मंडी", "bijli": "bijli mahadev kullu naggar shiva temple weekend बिजली महादेव कुल्लू नाग्गर", "kheerganga": "kheerganga kasol parvati valley barshaini hot spring tosh खीरगंगा कसोल पार्वती", "kareri": "kareri lake dharamshala mcleodganj kangra करेरी झील धर्मशाला", "hatu": "hatu peak narkanda shimla snow winter weekend हाटू नारकंडा शिमला बर्फ़", "churdhar": "churdhar sirmaur nohradhar chaupal shimla peak snow चूड़धार सिरमौर शिमला बर्फ़", "hampta": "hampta pass manali sethan lahaul chhatru हाम्पटा मनाली लाहौल", "bhrigu": "bhrigu lake manali gulaba snow भृगु झील मनाली बर्फ़", "sar": "sar pass kasol parvati grahan snow सार पास कसोल बर्फ़", "beas": "beas kund manali solang dhundi snow ब्यास कुंड मनाली सोलांग बर्फ़", "pinbhaba": "pin bhaba pass kafnu kinnaur spiti mudh snow पिन भाबा किन्नौर स्पीति बर्फ़", "chandrakhani": "chandrakhani pass naggar kullu malana चंद्रखणी नाग्गर कुल्लू मलाणा", "spiti": "spiti valley kaza tabo pin kunzum chandratal road trip स्पीति काज़ा ताबो", "leh": "manali leh ladakh nubra pangong khardung la road trip मनाली लेह लद्दाख नुब्रा पैंगोंग", "kinnaur": "kinnaur valley chitkul shimla sangla kalpa road trip किन्नौर चितकुल शिमला सांगला", "jibhi": "jibhi tirthan jalori serolsar banjar road trip जीभी तीर्थन जलोरी"};
+var CARD_REGION={"triund": "hp", "prashar": "hp", "bijli": "hp", "kheerganga": "hp", "kareri": "hp", "hatu": "hp", "churdhar": "hp", "hampta": "hp", "bhrigu": "hp", "sar": "hp", "beas": "hp", "pinbhaba": "hp", "chandrakhani": "hp", "spiti": "hp", "leh": "ladakh", "kinnaur": "hp", "jibhi": "hp", "kedarkantha": "uk","brahmatal": "uk","valleyofflowers": "uk","chopta": "uk","nagtibba": "uk","dayara": "uk","kuari": "uk","harkidun": "uk","deoriatal": "uk","kgl": "jk","tarsar": "jk","kolahoi": "jk","gangbal": "jk"};
+var CARD_SEARCH={"triund": "triund mcleodganj mcleod ganj dharamshala kangra weekend snow winter त्रिउंड मैक्लॉडगंज धर्मशाला बर्फ़", "prashar": "prashar lake mandi weekend पराशर झील मंडी", "bijli": "bijli mahadev kullu naggar shiva temple weekend बिजली महादेव कुल्लू नाग्गर", "kheerganga": "kheerganga kasol parvati valley barshaini hot spring tosh खीरगंगा कसोल पार्वती", "kareri": "kareri lake dharamshala mcleodganj kangra करेरी झील धर्मशाला", "hatu": "hatu peak narkanda shimla snow winter weekend हाटू नारकंडा शिमला बर्फ़", "churdhar": "churdhar sirmaur nohradhar chaupal shimla peak snow चूड़धार सिरमौर शिमला बर्फ़", "hampta": "hampta pass manali sethan lahaul chhatru हाम्पटा मनाली लाहौल", "bhrigu": "bhrigu lake manali gulaba snow भृगु झील मनाली बर्फ़", "sar": "sar pass kasol parvati grahan snow सार पास कसोल बर्फ़", "beas": "beas kund manali solang dhundi snow ब्यास कुंड मनाली सोलांग बर्फ़", "pinbhaba": "pin bhaba pass kafnu kinnaur spiti mudh snow पिन भाबा किन्नौर स्पीति बर्फ़", "chandrakhani": "chandrakhani pass naggar kullu malana चंद्रखणी नाग्गर कुल्लू मलाणा", "spiti": "spiti valley kaza tabo pin kunzum chandratal road trip स्पीति काज़ा ताबो", "leh": "manali leh ladakh nubra pangong khardung la road trip मनाली लेह लद्दाख नुब्रा पैंगोंग", "kinnaur": "kinnaur valley chitkul shimla sangla kalpa road trip किन्नौर चितकुल शिमला सांगला", "jibhi": "jibhi tirthan jalori serolsar banjar road trip जीभी तीर्थन जलोरी", "kedarkantha": "kedarkantha sankri uttarakhand snow winter summit govind","brahmatal": "brahmatal lohajung uttarakhand snow winter lake","valleyofflowers": "valley of flowers hemkund govindghat joshimath uttarakhand monsoon","chopta": "chopta tungnath chandrashila uttarakhand snow shiva temple","nagtibba": "nag tibba mussoorie pantwari uttarakhand weekend snow","dayara": "dayara bugyal barsu raithal uttarkashi uttarakhand snow winter beginner meadow","kuari": "kuari pass joshimath auli tugasi khullara uttarakhand snow winter nanda devi","harkidun": "har ki dun sankri taluka osla govind uttarakhand valley swargarohini","deoriatal": "deoriatal deoria tal chandrashila chopta tungnath sari ukhimath rohini bugyal uttarakhand snow","kgl": "kashmir great lakes kgl srinagar sonamarg vishansar kishansar gadsar satsar gangabal nundkol naranag lake lakes","tarsar": "tarsar marsar srinagar aru pahalgam lidderwat shekwas lake lakes kashmir","kolahoi": "kolahoi glacier srinagar aru pahalgam lidderwat satlanjan kashmir","gangbal": "gangbal gangabal lake nundkol naranag srinagar harmukh kashmir lake"};
 function regionNorm(s){return (s||"").toLowerCase().trim()}
 function regionMatch(region,hay){
   if(regionFilter!=="all"&&region!==regionFilter)return false;
@@ -1684,10 +1764,10 @@ var planSearchEl=document.getElementById("planSearch");
 var planDdEl=document.getElementById("planDropdown");
 var planClearEl=document.getElementById("planSearchClear");
 var planItems=[],planActive=-1;
-var PLAN_POPULAR=[["trek","hampta"],["trek","triund"],["road","spiti"],["road","leh"]];
+var PLAN_POPULAR=[["trek","hampta"],["trek","kedarkantha"],["trek","kgl"],["trek","triund"],["road","spiti"],["road","leh"]];
 function planItem(modeKey,key){
   var item=modeKey==="trek"?TREKS[key]:CIRCUITS[key];
-  return {mode:modeKey,key:key,name:item.name,region:CARD_REGION[key],
+  return {mode:modeKey,key:key,name:item.name,region:CARD_REGION[key],best:item.best||"",
     days:modeKey==="trek"?item.days:item.ideal,alt:item.alt,
     hay:item.name+" "+(CARD_SEARCH[key]||"")+" "+(item.type||"road trip circuit")};
 }
@@ -1698,6 +1778,7 @@ function planCompute(q){
       var it=planItem(pair[0],k);
       var s=ddScore(it.name,it.hay,q); if(s<0)return;
       if((CARD_SEARCH[k]||"").indexOf(q)===0)s+=30;
+      if(/^(snow|winter|बर्फ़|बर्फ)$/.test(q)&&/Dec–|दिसंबर–/.test(it.best))s+=60;
       it.score=s; it.order=(pair[0]==="trek"?0:100)+idx; items.push(it);
     });
   });
@@ -1959,7 +2040,8 @@ function renderWarnings(ctx){
       "Discuss preventive medication with your doctor before the trip.";
   }else ams.hidden=true;
   var box=$("seasonAlert"),msg,head;
-  if(ctx.season==="winter"&&ctx.alt>=3600){
+  if(ctx.seasonWarn&&ctx.seasonWarn[ctx.season]){head=ctx.seasonWarn[ctx.season][0];msg=ctx.seasonWarn[ctx.season][1];}
+  else   if(ctx.season==="winter"&&ctx.alt>=3600){
     head="⛔ Winter: high route likely closed";
     msg="Passes and trails above roughly 3,600 m are normally closed or expedition-grade in "+
         "winter snow. Do not attempt without current official status and an expert local team.";
@@ -2185,7 +2267,7 @@ function calcTrek(season){
 
   renderResult({
     ctx:{mode:"trek",key:key,name:t.name,alt:t.alt,score:t.score,diff:t.diff,
-         best:t.best,img:t.img,season:season,style:style},
+         best:t.best,img:t.img,season:season,style:style,seasonWarn:t.seasonWarn},
     summary:t.name+" · from "+hub+" · "+(style==="guided"?"Guided trek package":"DIY — self-planned (no package)")+
       " · "+(dates?dates.label:SEASON_LABEL[season]),
     total:perPerson*group,perPerson:perPerson,people:group,

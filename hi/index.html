@@ -1210,7 +1210,10 @@ var CITIES={
 };
 var GATEWAY_COORDS={dharamshala:[32.22,76.32],mandi:[31.71,76.93],kullu:[31.96,77.11],
   kasol:[32.01,77.31],narkanda:[31.26,77.45],chaupal:[30.95,77.57],manali:[32.24,77.19],
-  naggar:[32.11,77.16],kafnu:[31.55,78.05],shimla:[31.10,77.17],leh:[34.15,77.58]};
+  naggar:[32.11,77.16],kafnu:[31.55,78.05],shimla:[31.10,77.17],leh:[34.15,77.58],
+  sankri:[31.07,78.19],lohajung:[30.05,79.57],govindghat:[30.62,79.56],
+  chopta:[30.49,79.16],pantwari:[30.62,78.17],raithal:[30.77,78.55],tugasi:[30.53,79.53],
+  sari:[30.52,79.08],sonamarg:[34.30,75.29],aru:[34.09,75.26],naranag:[34.35,74.94]};
 var OLD_HUB={delhi:"delhi",chandigarh:"chandigarh",shimla:"shimla",manali:"manali"};
 function cityLabel(k){var c=CITIES[k];return c?(CITY_LANG==="hi"?c.hi:c.en):k}
 function havKm(a,b,c,d){var R=6371,p=Math.PI/180;
@@ -1237,7 +1240,12 @@ function approachCalc(cityKey,gwKey,gw){
 }
 var DIST_OVERRIDES={"kaza->shimla":430,"kaza->manali":200,"leh->manali":430,"kargil->manali":650,
   "srinagar->manali":700,"srinagar->kasol":680,"srinagar->dharamshala":450,"jammu->manali":550,
-  "delhi->shimla":340,"chandigarh->shimla":115,"manali->shimla":250,"dehradun->manali":570,"dehradun->dharamshala":560,"rishikesh->manali":560,"haridwar->manali":540};
+  "delhi->shimla":340,"chandigarh->shimla":115,"manali->shimla":250,"dehradun->manali":570,"dehradun->dharamshala":560,"rishikesh->manali":560,"haridwar->manali":540,"srinagar->sonamarg":80,"srinagar->aru":100,"srinagar->naranag":70,
+  "dehradun->sankri":190,"dehradun->pantwari":90,"dehradun->raithal":210,
+  "rishikesh->lohajung":250,"rishikesh->govindghat":270,"rishikesh->chopta":190,
+  "rishikesh->tugasi":255,"rishikesh->sari":200,"uttarkashi->raithal":35,
+  "joshimath->tugasi":10,"joshimath->govindghat":20,"delhi->sonamarg":930,
+  "delhi->aru":900,"delhi->naranag":900};
 var CIRCUIT_START={spiti:"shimla",leh:"manali",kinnaur:"shimla",jibhi:"mandi"};
 
 var GATEWAYS={
@@ -1249,7 +1257,18 @@ var GATEWAYS={
   chaupal:{label:"चौपाल / नोहराधार",Delhi:380,Chandigarh:190,Shimla:100,Manali:260},
   manali:{label:"मनाली",Delhi:540,Chandigarh:310,Shimla:250,Manali:0},
   naggar:{label:"नग्गर, कुल्लू",Delhi:515,Chandigarh:285,Shimla:235,Manali:25},
-  kafnu:{label:"काफ़नू, किन्नौर",Delhi:560,Chandigarh:330,Shimla:210,Manali:330}
+  kafnu:{label:"काफ़नू, किन्नौर",Delhi:560,Chandigarh:330,Shimla:210,Manali:330},
+  sankri:{label:"सांकरी",Delhi:440,Chandigarh:360,Shimla:290,Manali:480},
+  lohajung:{label:"लोहाजंग",Delhi:430,Chandigarh:460,Shimla:560,Manali:650},
+  govindghat:{label:"गोविंदघाट",Delhi:500,Chandigarh:530,Shimla:620,Manali:700},
+  chopta:{label:"चोपता",Delhi:430,Chandigarh:460,Shimla:480,Manali:560},
+  pantwari:{label:"पंतवारी",Delhi:340,Chandigarh:260,Shimla:280,Manali:500},
+  raithal:{label:"रैथल / बारसू",Delhi:460,Chandigarh:380,Shimla:330,Manali:520},
+  tugasi:{label:"जोशीमठ / तुगासी",Delhi:490,Chandigarh:520,Shimla:610,Manali:690},
+  sari:{label:"सारी गाँव",Delhi:440,Chandigarh:470,Shimla:490,Manali:570},
+  sonamarg:{label:"सोनमर्ग",Delhi:930,Chandigarh:700,Shimla:780,Manali:780},
+  aru:{label:"आरू, पहलगाम",Delhi:900,Chandigarh:670,Shimla:750,Manali:750},
+  naranag:{label:"नारानाग",Delhi:900,Chandigarh:670,Shimla:750,Manali:750}
 };
 
 /* score 1 easy … 4 hard. img = real photo URL via Wikimedia Commons (credited on guide pages) */
@@ -1305,7 +1324,68 @@ var TREKS={
   chandrakhani:{name:"चंद्रखणी पास ट्रेक",type:"बड़ा / कई दिन का",cat:"big",days:3,alt:3660,diff:"मध्यम",score:2,dist:"≈22 किमी",
     gateway:"naggar",permit:300,diy:1500,pkg:8500,best:"अप्रैल–जून, सितंबर–नवंबर",
     img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Chandrakhani_pass_1%2C_himachal_pradesh.jpg/1280px-Chandrakhani_pass_1%2C_himachal_pradesh.jpg",highlights:"पुराना कुल्लू–मलाणा व्यापार मार्ग",
-    note:"पुराने व्यापार मार्ग पर घास के मैदान और पीर पंजाल के नज़ारे। पहला दर्रा ट्रेक करने के लिए नरम विकल्प।"}
+    note:"पुराने व्यापार मार्ग पर घास के मैदान और पीर पंजाल के नज़ारे। पहला दर्रा ट्रेक करने के लिए नरम विकल्प।"},
+  kedarkantha:{name:"केदारकांठा ट्रेक",type:"बड़ा / कई दिन का",cat:"big",days:4,alt:3810,diff:"आसान–मध्यम",score:2,dist:"≈20 किमी",
+    gateway:"sankri",permit:300,diy:1500,pkg:6000,best:"दिसंबर–फ़रवरी (सबसे अच्छी बर्फ़)",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Himalayas_from_Kedarkantha_Summit.jpg/1280px-Himalayas_from_Kedarkantha_Summit.jpg",highlights:"जमी हुई जूड़ा का तालाब, 360° शिखर नज़ारे",
+    note:"सांकरी से उत्तराखंड की क्लासिक सर्दियों की चोटी, जमी हुई जूड़ा का तालाब के पास से। छोटी और शुरुआती लोगों के लिए ठीक, लेकिन सच में बहुत ठंडी — सही परतें और माइक्रोस्पाइक्स ज़रूरी हैं।",
+    seasonWarn:{"winter": ["❄ सर्दियों की स्नो ट्रेक — मौसम में है", "यह सर्दियों की स्नो ट्रेक है: गहरी बर्फ़, शून्य से नीचे रातें और बर्फ़ीले हिस्से मिलेंगे। माइक्रोस्पाइक्स, इंसुलेटेड बूट और गाइडेड टीम ज़रूरी है; बर्फ़बारी के लिए एक अतिरिक्त दिन रखें।"]}},
+  brahmatal:{name:"ब्रह्मताल ट्रेक",type:"बड़ा / कई दिन का",cat:"big",days:5,alt:3734,diff:"आसान–मध्यम",score:2,dist:"≈28 किमी",
+    gateway:"lohajung",permit:300,diy:1500,pkg:9500,best:"दिसंबर–फ़रवरी (सबसे अच्छी बर्फ़)",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Brahmatal.jpg/1280px-Brahmatal.jpg",highlights:"जमी झीलें, त्रिशूल–नंदा घुंटी रिज",
+    note:"लोहाजंग के ऊपर सर्दियों की रिज वॉक, त्रिशूल और नंदा घुंटी के सामने, जमी ब्रह्मताल और बेकालताल झीलों के पास से।",
+    seasonWarn:{"winter": ["❄ सर्दियों की स्नो ट्रेक — मौसम में है", "यह सर्दियों की स्नो ट्रेक है: गहरी बर्फ़, शून्य से नीचे रातें और बर्फ़ीले हिस्से मिलेंगे। माइक्रोस्पाइक्स, इंसुलेटेड बूट और गाइडेड टीम ज़रूरी है; बर्फ़बारी के लिए एक अतिरिक्त दिन रखें।"]}},
+  valleyofflowers:{name:"फूलों की घाटी ट्रेक",type:"बड़ा / कई दिन का",cat:"big",days:4,alt:3658,diff:"मध्यम",score:2,dist:"≈17 किमी + घाटी वॉक",
+    gateway:"govindghat",permit:200,diy:1400,pkg:8000,best:"मध्य जुलाई–अगस्त (सबसे ज़्यादा फूल)",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%22A_panoramic_view_of_valley_of_flowers_Chamoli%2C_India%22.jpg_24.jpg/1280px-%22A_panoramic_view_of_valley_of_flowers_Chamoli%2C_India%22.jpg_24.jpg",highlights:"UNESCO फूलों की घाटी, हेमकुंड साहिब विकल्प",
+    note:"ऊँची UNESCO घाटी जो सिर्फ़ मानसून में खिलती है। रात घांघरिया में रुकते हैं और दिन में घाटी में जाते हैं; हेमकुंड साहिब आमतौर पर अतिरिक्त दिन होता है।",
+    seasonWarn:{"spring": ["🌸 घाटी में अभी फूल नहीं खिले", "फूलों की घाटी लगभग 1 जून को खुलती है लेकिन मशहूर फूल मध्य जुलाई से अगस्त में खिलते हैं। वसंत/गर्मी की शुरुआत में हरी घाटी दिखेगी, फूलों की चादर नहीं — असली नज़ारे के लिए जुलाई–अगस्त आएँ।"], "autumn": ["🍂 फूल खत्म — पार्क बंद होने वाला है", "सितंबर तक फूल मुरझा जाते हैं और पार्क लगभग अक्टूबर की शुरुआत में बंद हो जाता है। फूलों के लिए मध्य जुलाई से अगस्त आएँ; शरद ऋतु में यहाँ सिर्फ़ शांत घाटी वॉक है, वह भी पार्क खुला हो तो।"], "winter": ["⛔ सर्दियों में घाटी बंद है", "फूलों की घाटी सर्दियों में बर्फ़ से ढकी और बंद रहती है। यह लगभग 1 जून को खुलती है और मध्य जुलाई से अगस्त में खिलती है — सिर्फ़ उसी समय की योजना बनाएँ।"], "monsoon": ["🌸 सबसे ज़्यादा फूलों का मौसम", "मध्य जुलाई से अगस्त सबसे ज़्यादा फूलों का समय है — और सबसे ज़्यादा मानसून का भी। बारिश, फिसलन भरी ट्रेल और गोविंदघाट पहुँच सड़क पर रुकावट संभव है; एक अतिरिक्त दिन रखें।"]}},
+  chopta:{name:"चोपता–तुंगनाथ ट्रेक",type:"छोटा / वीकेंड",cat:"short",days:2,alt:3680,diff:"आसान–मध्यम",score:2,dist:"≈10 किमी वापसी सहित",
+    gateway:"chopta",permit:200,diy:1300,pkg:4000,best:"मार्च–जून, सितंबर–नवंबर",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Chandrashila_peak_from_Tungnath_Temple.jpg/1280px-Chandrashila_peak_from_Tungnath_Temple.jpg",highlights:"दुनिया का सबसे ऊँचा शिव मंदिर, चंद्रशिला शिखर",
+    note:"चोपता से पत्थर के रास्ते तुंगनाथ मंदिर, फिर चंद्रशिला शिखर से नंदा देवी से चौखंभा तक का नज़ारा। क्लासिक दिल्ली वीकेंड ट्रेक।"},
+  nagtibba:{name:"नाग टिब्बा ट्रेक",type:"छोटा / वीकेंड",cat:"short",days:2,alt:3022,diff:"आसान",score:1,dist:"≈16 किमी",
+    gateway:"pantwari",permit:100,diy:1200,pkg:3000,best:"अक्टूबर–जून, बर्फ़ दिसंबर–फ़रवरी",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Clear_blue_skies_and_Himalayas_%2816229212281%29.jpg/1280px-Clear_blue_skies_and_Himalayas_%2816229212281%29.jpg",highlights:"दिल्ली से सबसे आसान असली शिखर वीकेंड",
+    note:"बांज और बुरांश के जंगल से नाग देवता मंदिर के पास होते हुए बंदरपूंछ–स्वर्गारोहिणी के नज़ारे। दिल्ली से सबसे आसान असली शिखर वीकेंड।"},
+  dayara:{name:"दयारा बुग्याल ट्रेक",type:"बड़ा / कई दिन का",cat:"big",days:4,alt:3658,diff:"आसान–मध्यम",score:2,dist:"≈20 किमी",
+    gateway:"raithal",permit:300,diy:1400,pkg:9000,best:"दिसंबर–मार्च (बर्फ़)",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Dayara_Bugyal.jpg/1280px-Dayara_Bugyal.jpg",highlights:"विशाल ऊँचा मैदान, आसान पहली स्नो ट्रेक",
+    note:"रैथल/बारसू से हल्की चढ़ाई के साथ विशाल बुग्याल मैदान। पहली सर्दियों की स्नो ट्रेक के लिए पसंदीदा और केदारकांठा का शांत विकल्प।",
+    seasonWarn:{"winter": ["❄ सर्दियों की स्नो ट्रेक — मौसम में है", "यह सर्दियों की स्नो ट्रेक है: गहरी बर्फ़, शून्य से नीचे रातें और बर्फ़ीले हिस्से मिलेंगे। माइक्रोस्पाइक्स, इंसुलेटेड बूट और गाइडेड टीम ज़रूरी है; बर्फ़बारी के लिए एक अतिरिक्त दिन रखें।"]}},
+  kuari:{name:"कुआरी पास ट्रेक",type:"बड़ा / कई दिन का",cat:"big",days:5,alt:3815,diff:"आसान–मध्यम",score:2,dist:"≈31 किमी",
+    gateway:"tugasi",permit:300,diy:1500,pkg:10000,best:"दिसंबर–मार्च (बर्फ़), अप्रैल–जून, सितंबर–नवंबर",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Kuari_Pass_Bugyal.jpg/1280px-Kuari_Pass_Bugyal.jpg",highlights:"लॉर्ड कर्ज़न ट्रेल, नंदा देवी के नज़ारे",
+    note:"तुगासी से पुराने लॉर्ड कर्ज़न ट्रेल पर बांज-बुरांश जंगल और मैदानी कैंप, नंदा देवी, द्रोणागिरी और त्रिशूल के नज़ारों के साथ।",
+    seasonWarn:{"winter": ["❄ सर्दियों की स्नो ट्रेक — मौसम में है", "यह सर्दियों की स्नो ट्रेक है: गहरी बर्फ़, शून्य से नीचे रातें और बर्फ़ीले हिस्से मिलेंगे। माइक्रोस्पाइक्स, इंसुलेटेड बूट और गाइडेड टीम ज़रूरी है; बर्फ़बारी के लिए एक अतिरिक्त दिन रखें।"]}},
+  harkidun:{name:"हर की दून ट्रेक",type:"बड़ा / कई दिन का",cat:"big",days:6,alt:3566,diff:"मध्यम",score:2,dist:"≈47 किमी",
+    gateway:"sankri",permit:300,diy:1500,pkg:11000,best:"अप्रैल–जून, सितंबर–दिसंबर",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Entering_Har_Ki_Dun.JPG/1280px-Entering_Har_Ki_Dun.JPG",highlights:"देवताओं की घाटी, ओसला गाँव, स्वर्गारोहिणी",
+    note:"कोई शिखर चढ़ाई नहीं — घाटी ही इनाम है। ओसला गाँव के पास से धीरे-धीरे चलते हुए स्वर्गारोहिणी के नीचे हर की दून मैदान तक।"},
+  deoriatal:{name:"देवरियाताल–चंद्रशिला ट्रेक",type:"बड़ा / कई दिन का",cat:"big",days:4,alt:3700,diff:"मध्यम",score:2,dist:"≈30 किमी",
+    gateway:"sari",permit:350,diy:1400,pkg:9000,best:"मार्च–जून, सितंबर–नवंबर",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/The_serene_Deoria_Tal_Uttarakhand_India.jpg/1280px-The_serene_Deoria_Tal_Uttarakhand_India.jpg",highlights:"चौखंभा परछाई वाली झील, तुंगनाथ मंदिर",
+    note:"तीन वॉक मिलकर एक गढ़वाल ट्रेक: देवरिया ताल में सुबह चौखंभा की परछाई, रोहिणी बुग्याल, और तुंगनाथ–चंद्रशिला।"},
+  kgl:{name:"कश्मीर ग्रेट लेक्स ट्रेक",type:"बड़ा / कई दिन का",cat:"big",days:7,alt:4190,diff:"मध्यम–कठिन",score:3,dist:"≈70 किमी",
+    gateway:"sonamarg",permit:500,diy:1800,pkg:21000,best:"जुलाई–सितंबर",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Vishansar_Lake.jpg/1280px-Vishansar_Lake.jpg",highlights:"सात ऊँची झीलें, तीन ऊँचे दर्रे",
+    note:"सोनमर्ग से नारानाग के बीच फूलों के मैदानों और तीन ऊँचे दर्रों से जुड़ी सात ऊँची झीलें। दूर-दराज़, लंबी, रास्ते में कोई सामान नहीं मिलता — पंजीकृत कश्मीर ऑपरेटर बुक करें और पैसे देने से पहले रूट की स्थिति लिखित में पक्की करें।",
+    seasonWarn:{"winter": ["⛔ इस मौसम में रूट बंद है", "कश्मीर की ऊँची झीलों के रूट लगभग जुलाई–सितंबर चलते हैं। उसके बाहर दर्रे बर्फ़ से बंद रहते हैं और ऑपरेटर यह ट्रेक नहीं चलाते — जुलाई–सितंबर की योजना बनाएँ और पैसे देने से पहले खुली स्थिति लिखित में पक्की करें।"], "spring": ["⛔ इस मौसम में रूट बंद है", "कश्मीर की ऊँची झीलों के रूट लगभग जुलाई–सितंबर चलते हैं। उसके बाहर दर्रे बर्फ़ से बंद रहते हैं और ऑपरेटर यह ट्रेक नहीं चलाते — जुलाई–सितंबर की योजना बनाएँ और पैसे देने से पहले खुली स्थिति लिखित में पक्की करें।"], "monsoon": ["🌤 कश्मीर झीलों का मौसम", "जुलाई–सितंबर कश्मीर की ऊँची झीलों का समय है: मैदानों में फूल और दर्रे खुले, दोपहर बाद बारिश संभव है। श्रीनगर में एक अतिरिक्त दिन रखें और ऑपरेटर से रूट की स्थिति पक्की करें।"]}},
+  tarsar:{name:"तरसर मरसर ट्रेक",type:"बड़ा / कई दिन का",cat:"big",days:7,alt:4020,diff:"मध्यम",score:2,dist:"≈48 किमी",
+    gateway:"aru",permit:500,diy:1700,pkg:17000,best:"जुलाई–सितंबर",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Tarsar_lake-Kashmir.jpg/1280px-Tarsar_lake-Kashmir.jpg",highlights:"जुड़वां झीलें, गुज्जर मैदान, लिद्दर घाटी",
+    note:"आरू से मैदानों, चीड़ के जंगल और गुज्जर चरवाहा कैंपों के बीच होते हुए जुड़वां तरसर और मरसर झीलों तक। मध्य जुलाई से मध्य सितंबर सबसे अच्छा समय है; पंजीकृत ऑपरेटर से रूट की स्थिति पक्की करें।",
+    seasonWarn:{"winter": ["⛔ इस मौसम में रूट बंद है", "कश्मीर की ऊँची झीलों के रूट लगभग जुलाई–सितंबर चलते हैं। उसके बाहर दर्रे बर्फ़ से बंद रहते हैं और ऑपरेटर यह ट्रेक नहीं चलाते — जुलाई–सितंबर की योजना बनाएँ और पैसे देने से पहले खुली स्थिति लिखित में पक्की करें।"], "spring": ["⛔ इस मौसम में रूट बंद है", "कश्मीर की ऊँची झीलों के रूट लगभग जुलाई–सितंबर चलते हैं। उसके बाहर दर्रे बर्फ़ से बंद रहते हैं और ऑपरेटर यह ट्रेक नहीं चलाते — जुलाई–सितंबर की योजना बनाएँ और पैसे देने से पहले खुली स्थिति लिखित में पक्की करें।"], "monsoon": ["🌤 कश्मीर झीलों का मौसम", "जुलाई–सितंबर कश्मीर की ऊँची झीलों का समय है: मैदानों में फूल और दर्रे खुले, दोपहर बाद बारिश संभव है। श्रीनगर में एक अतिरिक्त दिन रखें और ऑपरेटर से रूट की स्थिति पक्की करें।"]}},
+  kolahoi:{name:"कोलाहोई ग्लेशियर ट्रेक",type:"बड़ा / कई दिन का",cat:"big",days:5,alt:3850,diff:"मध्यम",score:2,dist:"≈37 किमी",
+    gateway:"aru",permit:500,diy:1600,pkg:15500,best:"जुलाई–सितंबर",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Kolahoi_Glacier_andMt.Kolahoi%285425m%29_North_view_-the_highest_mountain_in_Kashmir_valley.JPG/1280px-Kolahoi_Glacier_andMt.Kolahoi%285425m%29_North_view_-the_highest_mountain_in_Kashmir_valley.JPG",highlights:"कश्मीर की सबसे ऊँची चोटी के नीचे ग्लेशियर व्यूपॉइंट",
+    note:"आरू से लिद्दरवत होते हुए कोलाहोई ग्लेशियर व्यूपॉइंट तक, कश्मीर घाटी की सबसे ऊँची चोटी के नीचे (चोटी खुद तकनीकी चढ़ाई है)। बुकिंग से पहले मौजूदा खुली स्थिति पक्की करें।",
+    seasonWarn:{"winter": ["⛔ इस मौसम में रूट बंद है", "कश्मीर की ऊँची झीलों के रूट लगभग जुलाई–सितंबर चलते हैं। उसके बाहर दर्रे बर्फ़ से बंद रहते हैं और ऑपरेटर यह ट्रेक नहीं चलाते — जुलाई–सितंबर की योजना बनाएँ और पैसे देने से पहले खुली स्थिति लिखित में पक्की करें।"], "spring": ["⛔ इस मौसम में रूट बंद है", "कश्मीर की ऊँची झीलों के रूट लगभग जुलाई–सितंबर चलते हैं। उसके बाहर दर्रे बर्फ़ से बंद रहते हैं और ऑपरेटर यह ट्रेक नहीं चलाते — जुलाई–सितंबर की योजना बनाएँ और पैसे देने से पहले खुली स्थिति लिखित में पक्की करें।"], "monsoon": ["🌤 कश्मीर झीलों का मौसम", "जुलाई–सितंबर कश्मीर की ऊँची झीलों का समय है: मैदानों में फूल और दर्रे खुले, दोपहर बाद बारिश संभव है। श्रीनगर में एक अतिरिक्त दिन रखें और ऑपरेटर से रूट की स्थिति पक्की करें।"]}},
+  gangbal:{name:"गंगाबल झील ट्रेक",type:"बड़ा / कई दिन का",cat:"big",days:4,alt:3576,diff:"मध्यम",score:2,dist:"≈30 किमी",
+    gateway:"naranag",permit:500,diy:1500,pkg:12500,best:"जुलाई–सितंबर",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Gangabal_Lake.jpg/1280px-Gangabal_Lake.jpg",highlights:"हरमुख पर्वत के नीचे जुड़वां झीलें",
+    note:"नारानाग से खड़ी चढ़ाई करके ट्रंकहोल मैदान और हरमुख के नीचे जुड़वां गंगाबल–नुंदकोल झीलों तक। झीलों के पास एक रात वाला 4-दिन का संस्करण लें; पहले रूट की स्थिति पक्की करें।",
+    seasonWarn:{"winter": ["⛔ इस मौसम में रूट बंद है", "कश्मीर की ऊँची झीलों के रूट लगभग जुलाई–सितंबर चलते हैं। उसके बाहर दर्रे बर्फ़ से बंद रहते हैं और ऑपरेटर यह ट्रेक नहीं चलाते — जुलाई–सितंबर की योजना बनाएँ और पैसे देने से पहले खुली स्थिति लिखित में पक्की करें।"], "spring": ["⛔ इस मौसम में रूट बंद है", "कश्मीर की ऊँची झीलों के रूट लगभग जुलाई–सितंबर चलते हैं। उसके बाहर दर्रे बर्फ़ से बंद रहते हैं और ऑपरेटर यह ट्रेक नहीं चलाते — जुलाई–सितंबर की योजना बनाएँ और पैसे देने से पहले खुली स्थिति लिखित में पक्की करें।"], "monsoon": ["🌤 कश्मीर झीलों का मौसम", "जुलाई–सितंबर कश्मीर की ऊँची झीलों का समय है: मैदानों में फूल और दर्रे खुले, दोपहर बाद बारिश संभव है। श्रीनगर में एक अतिरिक्त दिन रखें और ऑपरेटर से रूट की स्थिति पक्की करें।"]}}
 };
 
 var CIRCUITS={
@@ -1349,7 +1429,7 @@ function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3200)}
 
 /* ---------- Visual cards ---------- */
-var GUIDE_MAP={triund:"triund-trek-cost.html",prashar:"prashar-lake-trek-cost.html",bijli:"bijli-mahadev-trek-cost.html",kheerganga:"kheerganga-trek-cost.html",kareri:"kareri-lake-trek-cost.html",hatu:"hatu-peak-trek-cost.html",churdhar:"churdhar-peak-trek-cost.html",hampta:"hampta-pass-cost.html",bhrigu:"bhrigu-lake-trek-cost.html",sar:"sar-pass-trek-cost.html",beas:"beas-kund-trek-cost.html",pinbhaba:"pin-bhaba-pass-cost.html",chandrakhani:"chandrakhani-pass-trek-cost.html",spiti:"spiti-valley-budget.html",leh:"manali-leh-budget.html",kinnaur:"kinnaur-valley-budget.html",jibhi:"jibhi-tirthan-budget.html"};
+var GUIDE_MAP={triund:"triund-trek-cost.html",prashar:"prashar-lake-trek-cost.html",bijli:"bijli-mahadev-trek-cost.html",kheerganga:"kheerganga-trek-cost.html",kareri:"kareri-lake-trek-cost.html",hatu:"hatu-peak-trek-cost.html",churdhar:"churdhar-peak-trek-cost.html",hampta:"hampta-pass-cost.html",bhrigu:"bhrigu-lake-trek-cost.html",sar:"sar-pass-trek-cost.html",beas:"beas-kund-trek-cost.html",pinbhaba:"pin-bhaba-pass-cost.html",chandrakhani:"chandrakhani-pass-trek-cost.html",spiti:"spiti-valley-budget.html",leh:"manali-leh-budget.html",kinnaur:"kinnaur-valley-budget.html",jibhi:"jibhi-tirthan-budget.html",kedarkantha:"kedarkantha-trek-cost.html",brahmatal:"brahmatal-trek-cost.html",valleyofflowers:"valley-of-flowers-trek-cost.html",chopta:"chopta-tungnath-trek-cost.html",nagtibba:"nag-tibba-trek-cost.html",dayara:"dayara-bugyal-trek-cost.html",kuari:"kuari-pass-trek-cost.html",harkidun:"har-ki-dun-trek-cost.html",deoriatal:"deoriatal-chandrashila-trek-cost.html",kgl:"kashmir-great-lakes-trek-cost.html",tarsar:"tarsar-marsar-trek-cost.html",kolahoi:"kolahoi-glacier-trek-cost.html",gangbal:"gangbal-lake-trek-cost.html"};
 function cardHTML(key,item,isRoad){
   var days=isRoad?item.ideal+" दिन":item.days+" ट्रेक दिन";
   var price=isRoad?item.fromPP:item.pkg;
@@ -1375,8 +1455,8 @@ function cardHTML(key,item,isRoad){
 
 /* ---------- Region toggle + search (v36) ---------- */
 var regionFilter="all",regionQuery="";
-var CARD_REGION={"triund": "hp", "prashar": "hp", "bijli": "hp", "kheerganga": "hp", "kareri": "hp", "hatu": "hp", "churdhar": "hp", "hampta": "hp", "bhrigu": "hp", "sar": "hp", "beas": "hp", "pinbhaba": "hp", "chandrakhani": "hp", "spiti": "hp", "leh": "ladakh", "kinnaur": "hp", "jibhi": "hp"};
-var CARD_SEARCH={"triund": "triund mcleodganj mcleod ganj dharamshala kangra weekend snow winter त्रिउंड मैक्लॉडगंज धर्मशाला बर्फ़", "prashar": "prashar lake mandi weekend पराशर झील मंडी", "bijli": "bijli mahadev kullu naggar shiva temple weekend बिजली महादेव कुल्लू नाग्गर", "kheerganga": "kheerganga kasol parvati valley barshaini hot spring tosh खीरगंगा कसोल पार्वती", "kareri": "kareri lake dharamshala mcleodganj kangra करेरी झील धर्मशाला", "hatu": "hatu peak narkanda shimla snow winter weekend हाटू नारकंडा शिमला बर्फ़", "churdhar": "churdhar sirmaur nohradhar chaupal shimla peak snow चूड़धार सिरमौर शिमला बर्फ़", "hampta": "hampta pass manali sethan lahaul chhatru हाम्पटा मनाली लाहौल", "bhrigu": "bhrigu lake manali gulaba snow भृगु झील मनाली बर्फ़", "sar": "sar pass kasol parvati grahan snow सार पास कसोल बर्फ़", "beas": "beas kund manali solang dhundi snow ब्यास कुंड मनाली सोलांग बर्फ़", "pinbhaba": "pin bhaba pass kafnu kinnaur spiti mudh snow पिन भाबा किन्नौर स्पीति बर्फ़", "chandrakhani": "chandrakhani pass naggar kullu malana चंद्रखणी नाग्गर कुल्लू मलाणा", "spiti": "spiti valley kaza tabo pin kunzum chandratal road trip स्पीति काज़ा ताबो", "leh": "manali leh ladakh nubra pangong khardung la road trip मनाली लेह लद्दाख नुब्रा पैंगोंग", "kinnaur": "kinnaur valley chitkul shimla sangla kalpa road trip किन्नौर चितकुल शिमला सांगला", "jibhi": "jibhi tirthan jalori serolsar banjar road trip जीभी तीर्थन जलोरी"};
+var CARD_REGION={"triund": "hp", "prashar": "hp", "bijli": "hp", "kheerganga": "hp", "kareri": "hp", "hatu": "hp", "churdhar": "hp", "hampta": "hp", "bhrigu": "hp", "sar": "hp", "beas": "hp", "pinbhaba": "hp", "chandrakhani": "hp", "spiti": "hp", "leh": "ladakh", "kinnaur": "hp", "jibhi": "hp", "kedarkantha": "uk","brahmatal": "uk","valleyofflowers": "uk","chopta": "uk","nagtibba": "uk","dayara": "uk","kuari": "uk","harkidun": "uk","deoriatal": "uk","kgl": "jk","tarsar": "jk","kolahoi": "jk","gangbal": "jk"};
+var CARD_SEARCH={"triund": "triund mcleodganj mcleod ganj dharamshala kangra weekend snow winter त्रिउंड मैक्लॉडगंज धर्मशाला बर्फ़", "prashar": "prashar lake mandi weekend पराशर झील मंडी", "bijli": "bijli mahadev kullu naggar shiva temple weekend बिजली महादेव कुल्लू नाग्गर", "kheerganga": "kheerganga kasol parvati valley barshaini hot spring tosh खीरगंगा कसोल पार्वती", "kareri": "kareri lake dharamshala mcleodganj kangra करेरी झील धर्मशाला", "hatu": "hatu peak narkanda shimla snow winter weekend हाटू नारकंडा शिमला बर्फ़", "churdhar": "churdhar sirmaur nohradhar chaupal shimla peak snow चूड़धार सिरमौर शिमला बर्फ़", "hampta": "hampta pass manali sethan lahaul chhatru हाम्पटा मनाली लाहौल", "bhrigu": "bhrigu lake manali gulaba snow भृगु झील मनाली बर्फ़", "sar": "sar pass kasol parvati grahan snow सार पास कसोल बर्फ़", "beas": "beas kund manali solang dhundi snow ब्यास कुंड मनाली सोलांग बर्फ़", "pinbhaba": "pin bhaba pass kafnu kinnaur spiti mudh snow पिन भाबा किन्नौर स्पीति बर्फ़", "chandrakhani": "chandrakhani pass naggar kullu malana चंद्रखणी नाग्गर कुल्लू मलाणा", "spiti": "spiti valley kaza tabo pin kunzum chandratal road trip स्पीति काज़ा ताबो", "leh": "manali leh ladakh nubra pangong khardung la road trip मनाली लेह लद्दाख नुब्रा पैंगोंग", "kinnaur": "kinnaur valley chitkul shimla sangla kalpa road trip किन्नौर चितकुल शिमला सांगला", "jibhi": "jibhi tirthan jalori serolsar banjar road trip जीभी तीर्थन जलोरी", "kedarkantha": "kedarkantha sankri uttarakhand snow winter summit govind केदारकांठा सांकरी उत्तराखंड बर्फ़","brahmatal": "brahmatal lohajung uttarakhand snow winter lake ब्रह्मताल उत्तराखंड बर्फ़","valleyofflowers": "valley of flowers hemkund govindghat joshimath uttarakhand monsoon फूलों की घाटी हेमकुंड उत्तराखंड","chopta": "chopta tungnath chandrashila uttarakhand snow shiva temple चोपता तुंगनाथ चंद्रशिला उत्तराखंड बर्फ़","nagtibba": "nag tibba mussoorie pantwari uttarakhand weekend snow नाग टिब्बा मसूरी उत्तराखंड बर्फ़","dayara": "dayara bugyal barsu raithal uttarkashi uttarakhand snow winter beginner meadow दयारा बुग्याल बारसू रैथल उत्तरकाशी उत्तराखंड बर्फ़","kuari": "kuari pass joshimath auli tugasi khullara uttarakhand snow winter nanda devi कुआरी पास जोशीमठ औली उत्तराखंड बर्फ़","harkidun": "har ki dun sankri taluka osla govind uttarakhand valley swargarohini हर की दून सांकरी तालुका ओसला उत्तराखंड","deoriatal": "deoriatal deoria tal chandrashila chopta tungnath sari ukhimath rohini bugyal uttarakhand snow देवरियाताल चंद्रशिला चोपता तुंगनाथ सारी उखीमठ उत्तराखंड बर्फ़","kgl": "kashmir great lakes kgl srinagar sonamarg vishansar gangabal naranag lake कश्मीर ग्रेट लेक्स श्रीनगर सोनमर्ग विशनसर गंगाबल नारानाग झील","tarsar": "tarsar marsar srinagar aru pahalgam lidderwat lake तरसर मरसर श्रीनगर आरू पहलगाम झील कश्मीर","kolahoi": "kolahoi glacier srinagar aru pahalgam lidderwat कोलाहोई ग्लेशियर श्रीनगर आरू पहलगाम कश्मीर","gangbal": "gangbal gangabal lake nundkol naranag srinagar harmukh गंगाबल झील नुंदकोल नारानाग श्रीनगर हरमुख कश्मीर"};
 function regionNorm(s){return (s||"").toLowerCase().trim()}
 function regionMatch(region,hay){
   if(regionFilter!=="all"&&region!==regionFilter)return false;
@@ -1664,10 +1744,10 @@ var planSearchEl=document.getElementById("planSearch");
 var planDdEl=document.getElementById("planDropdown");
 var planClearEl=document.getElementById("planSearchClear");
 var planItems=[],planActive=-1;
-var PLAN_POPULAR=[["trek","hampta"],["trek","triund"],["road","spiti"],["road","leh"]];
+var PLAN_POPULAR=[["trek","hampta"],["trek","kedarkantha"],["trek","kgl"],["trek","triund"],["road","spiti"],["road","leh"]];
 function planItem(modeKey,key){
   var item=modeKey==="trek"?TREKS[key]:CIRCUITS[key];
-  return {mode:modeKey,key:key,name:item.name,region:CARD_REGION[key],
+  return {mode:modeKey,key:key,name:item.name,region:CARD_REGION[key],best:item.best||"",
     days:modeKey==="trek"?item.days:item.ideal,alt:item.alt,
     hay:item.name+" "+(CARD_SEARCH[key]||"")+" "+(item.type||"road trip circuit")};
 }
@@ -1678,6 +1758,7 @@ function planCompute(q){
       var it=planItem(pair[0],k);
       var s=ddScore(it.name,it.hay,q); if(s<0)return;
       if((CARD_SEARCH[k]||"").indexOf(q)===0)s+=30;
+      if(/^(snow|winter|बर्फ़|बर्फ)$/.test(q)&&/Dec–|दिसंबर–/.test(it.best))s+=60;
       it.score=s; it.order=(pair[0]==="trek"?0:100)+idx; items.push(it);
     });
   });
@@ -1939,7 +2020,8 @@ function renderWarnings(ctx){
       "ट्रिप से पहले बचाव की दवा के बारे में अपने डॉक्टर से बात करें।";
   }else ams.hidden=true;
   var box=$("seasonAlert"),msg,head;
-  if(ctx.season==="winter"&&ctx.alt>=3600){
+  if(ctx.seasonWarn&&ctx.seasonWarn[ctx.season]){head=ctx.seasonWarn[ctx.season][0];msg=ctx.seasonWarn[ctx.season][1];}
+  else   if(ctx.season==="winter"&&ctx.alt>=3600){
     head="⛔ सर्दियाँ: ऊँचा रूट संभवतः बंद है";
     msg="लगभग 3,600 मीटर से ऊँचे दर्रे और ट्रेल सर्दियों की बर्फ़ में आमतौर पर बंद या अभियान-स्तर के होते हैं। "+
         "मौजूदा आधिकारिक स्थिति और विशेषज्ञ स्थानीय टीम के बिना कोशिश न करें।";
@@ -2165,7 +2247,7 @@ function calcTrek(season){
 
   renderResult({
     ctx:{mode:"trek",key:key,name:t.name,alt:t.alt,score:t.score,diff:t.diff,
-         best:t.best,img:t.img,season:season,style:style},
+         best:t.best,img:t.img,season:season,style:style,seasonWarn:t.seasonWarn},
     summary:t.name+" · "+hubHi+" से · "+(style==="guided"?"गाइडेड ट्रेक पैकेज":"खुद (DIY) — बिना पैकेज")+
       " · "+(dates?dates.label:SEASON_LABEL[season]),
     total:perPerson*group,perPerson:perPerson,people:group,
