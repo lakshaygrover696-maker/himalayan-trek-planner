@@ -417,6 +417,8 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 .gear-toggles label{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;font-weight:650;color:var(--ink)}
 .gear-toggles input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--pine)}
 .gear-toggles label small{display:block;color:var(--muted);font-weight:500}
+.gear-toggles[disabled]{opacity:.55}
+.gear-toggles[disabled] label{cursor:not-allowed}
 .guide-list{display:flex;flex-wrap:wrap;gap:8px}
 .guide-list a{border:1.5px solid var(--line);background:#fff;color:var(--pine);text-decoration:none;
   font-weight:650;padding:9px 14px;border-radius:999px;font-size:.92rem;min-height:42px;
@@ -746,6 +748,13 @@ tr:nth-child(even) td{background:#fbf3df}
           <option value="chandrakhani">Chandrakhani Pass (Naggar, Kullu)</option>
         </optgroup>
       </select>
+      <label for="trekStyle">Travel style</label>
+          <select id="trekStyle" required>
+            <option value="" disabled selected hidden>Select travel style</option>
+            <option value="guided">Guided trek package</option>
+            <option value="diy">DIY — self-planned (no package)</option>
+          </select>
+      <p class="hint htp-callout htp-note-c" id="styleHelp">DIY = you arrange stay, food &amp; gear yourself. Guided = operator package with guide, tent, trek meals &amp; permits <b>from basecamp</b> — reaching basecamp is extra and counted separately below.</p>
       <div class="row2">
         <div><label for="hub">Your starting city</label>
           <select id="hub" required>
@@ -811,12 +820,13 @@ tr:nth-child(even) td{background:#fbf3df}
         <div><label for="trekGroup">Group size</label>
           <input type="number" id="trekGroup" min="1" max="30" placeholder="e.g. 4" inputmode="numeric"></div>
       </div>
-      <label for="trekTransport">How will you reach the base town?</label>
+      <label for="trekTransport">How will you reach the basecamp / trailhead?</label>
       <select id="trekTransport">
         <option value="bus" selected>Bus / Shared cab</option>
         <option value="car">Own vehicle — Car</option>
         <option value="bike">Own vehicle — Bike</option>
       </select>
+      <p class="hint" id="transportNote">Transport to basecamp is counted separately from travel style — bus/shared cab or your own vehicle works with both DIY and guided.</p>
       <div class="own-vehicle" id="ownVehicleTrek" hidden>
         <div class="row3">
           <div><label for="trekFuelPrice">Fuel price (₹/litre)</label>
@@ -828,31 +838,20 @@ tr:nth-child(even) td{background:#fbf3df}
         </div>
         <p class="hint htp-callout htp-note-c">Fuel, tolls and trailhead parking are estimated for the return drive and split by group size. Check your local fuel price.</p>
       </div>
-      <fieldset class="gear-toggles">
-        <legend>Your own gear (locals / DIY)</legend>
+      <fieldset class="gear-toggles" id="gearToggles">
+        <legend>Your own gear (DIY only)</legend>
         <label><input type="checkbox" id="ownTent"><span>Own tent + sleeping bag/mat<small>Pay only campsite/ground fee, no camp rental</small></span></label>
         <label><input type="checkbox" id="ownStove"><span>Own stove + kitchen utilities<small>Self-cooking: raw ration cost instead of dhaba food</small></span></label>
         <label><input type="checkbox" id="ownGear"><span>Own basic trekking gear<small>Shoes, jacket, poles — no gear rental</small></span></label>
+      <p class="hint" id="gearGuidedNote" hidden>Included in guided package — tent, food &amp; gear are already in the package price, so these are off in guided style. Switch to DIY to use them.</p>
       </fieldset>
-      <div class="row2">
-        <div><label for="trekStyle">Travel style</label>
-          <select id="trekStyle" required>
-            <option value="" disabled selected hidden>Select travel style</option>
-            <option value="guided">Guided Trek Package</option>
-            <option value="diy">DIY / Local Bus</option>
-          </select></div>
-        <div><label for="fitness">Your fitness / experience</label>
+      <label for="fitness">Your fitness / experience</label>
           <select id="fitness" required>
             <option value="" disabled selected hidden>Select fitness / experience</option>
             <option value="beginner">Beginner (first trek)</option>
             <option value="regular">Regular (few treks done)</option>
             <option value="experienced">Experienced (high altitude done)</option>
-          </select></div>
-      </div>
-      <p class="hint htp-callout htp-note-c">Guided includes guide, camping, trek meals and permits from the base town.
-        DIY assumes your own gear and experience.</p>
-    </div>
-
+          </select>
     <div class="panel" id="panelRoad" role="tabpanel" aria-labelledby="tabRoad" hidden>
       <label for="circuit">Select circuit</label>
       <select id="circuit" required>
@@ -924,7 +923,7 @@ tr:nth-child(even) td{background:#fbf3df}
             </optgroup>
       </select>
       <div class="row2">
-        <div><label for="vehicle">Vehicle type</label>
+        <div><label for="vehicle">Vehicle for the whole trip</label>
           <select id="vehicle" required>
             <option value="" disabled selected hidden>Select vehicle type</option>
             <option value="hatch">Hatchback / Sedan (~14 km/L)</option>
@@ -934,7 +933,7 @@ tr:nth-child(even) td{background:#fbf3df}
             <option value="ownbike">Own vehicle — Bike (~40 km/L)</option>
             <option value="bus">HRTC Bus / Shared Cab</option>
           </select></div>
-        <div><label for="stayStyle">Stay &amp; food style</label>
+        <div><label for="stayStyle">Stay &amp; food (separate from vehicle)</label>
           <select id="stayStyle" required>
             <option value="" disabled selected hidden>Select stay &amp; food style</option>
             <option value="budget">Budget (homestays, dhabas)</option>
@@ -1642,7 +1641,7 @@ if(regionSearchEl&&ddEl){
 /* ---------- Plan-your-trip search + own vehicle (v41) ---------- */
 var OV_TXT=DD_HI?{trek:"ट्रेक",road:"रोड ट्रिप",days:"दिन",popular:"लोकप्रिय विकल्प",
   none:"कोई ट्रेक या रोड ट्रिप नहीं मिला — हाम्पटा, स्पीति, लेह, कसोल आज़माएँ…",
-  load:"खोलें →",fuel:"ईंधन",tolls:"टोल (अनुमान)",parking:"पार्किंग",
+  load:"खोलें →",fuel:"बेसकैंप तक — ईंधन",tolls:"बेसकैंप तक — टोल (अनुमान)",parking:"बेसकैंप तक — पार्किंग",
   ownCar:"अपनी कार",ownBike:"अपनी बाइक",compare:"तुलना: अपना वाहन बनाम बस/शेयर",
   bikeTollFree:"बाइक पर आमतौर पर हाईवे टोल नहीं लगता",
   tollEst:"हाईवे हिस्से पर अनुमान — असली टोल बदल सकता है, ऊपर अपना अनुमान डाल सकते हैं",
@@ -1651,7 +1650,7 @@ var OV_TXT=DD_HI?{trek:"ट्रेक",road:"रोड ट्रिप",days:"
   saves:"अपना वाहन बचाता है",extra:"अपना वाहन ज़्यादा पड़ता है",same:"लगभग बराबर"}
  :{trek:"Trek",road:"Road trip",days:"days",popular:"Popular options",
   none:"No trek or road trip found — try Hampta, Spiti, Leh, Kasol…",
-  load:"Load →",fuel:"Fuel",tolls:"Tolls (est.)",parking:"Parking",
+  load:"Load →",fuel:"Reach basecamp — fuel",tolls:"Reach basecamp — tolls (est.)",parking:"Reach basecamp — parking",
   ownCar:"Own car",ownBike:"Own bike",compare:"Compare: own vehicle vs bus/shared",
   bikeTollFree:"Bikes are usually toll-free on highways",
   tollEst:"Estimated on the highway portion — actual tolls vary, enter your own estimate above",
@@ -1660,10 +1659,10 @@ var OV_TXT=DD_HI?{trek:"ट्रेक",road:"रोड ट्रिप",days:"
   saves:"Own vehicle saves",extra:"Own vehicle costs extra",same:"About the same"};
 OV_TXT.ownGearNote="Own gear note";
 OV_TXT.guidedGearNote="Guided package already includes tent, food & gear — no discount applied. Own gear saves mainly on DIY style.";
-OV_TXT.ownTentSave="Own tent saving";OV_TXT.campsiteOnly="Campsite/ground fee only:";
-OV_TXT.tentNight="tent/night";OV_TXT.selfCookSave="Self-cooking saving";
+OV_TXT.ownTentSave="Trek cost — own tent saving";OV_TXT.campsiteOnly="Campsite/ground fee only:";
+OV_TXT.tentNight="tent/night";OV_TXT.selfCookSave="Trek cost — self-cooking saving";
 OV_TXT.foodFrom="Food";OV_TXT.day="day";OV_TXT.ration="raw ration + fuel";
-OV_TXT.ownGearSave="Own gear saving";OV_TXT.noRental="No gear rental needed";
+OV_TXT.ownGearSave="Trek cost — own gear saving";OV_TXT.noRental="No gear rental needed";
 function tollEstimate(returnKm,isBike){
   if(isBike||returnKm<=0)return 0;
   var rate=returnKm<=160?0.2:(returnKm<=600?0.7:1.1);
@@ -1701,6 +1700,14 @@ function syncOwnVehicle(){
            if(v.value==="owncar"&&(!rm.value||String(rm.value)==="40"))rm.value=15;}
   }
 }
+function syncFlow(){
+  var st=$("trekStyle"),style=st?st.value:"";
+  var gear=$("gearToggles"),gn=$("gearGuidedNote"),tn=$("transportNote");
+  if(gear){gear.disabled=(style==="guided");}
+  if(gn){gn.hidden=!(style==="guided");}
+  if(tn){tn.textContent=style==="guided"?FLOW_TXT.noteGuided:(style==="diy"?FLOW_TXT.noteDiy:FLOW_TXT.noteEmpty);}
+}
+var FLOW_TXT={noteEmpty:"Transport to basecamp is counted separately from travel style — bus/shared cab or your own vehicle works with both DIY and guided.",noteGuided:"Guided package starts at basecamp, so reaching there is extra — counted separately below, not double-charged.",noteDiy:"DIY: reaching basecamp is counted separately from stay, food and gear — choose bus/shared cab or your own vehicle."};
 var planSearchEl=document.getElementById("planSearch");
 var planDdEl=document.getElementById("planDropdown");
 var planClearEl=document.getElementById("planSearchClear");
@@ -2125,20 +2132,20 @@ function calcTrek(season){
     var discount=group>=10?0.85:(group>=6?0.9:1);
     var pkg=t.pkg*SEASON_MULT[season]*discount;
     perPerson=hubTravelPP+pkg;
-    rows=[["Travel from "+hub,travelDetail,hubTravelPP*group],
-          ["Guided trek package","Guide, camp, trek meals & permits from base town"+
+    rows=[["Reach basecamp — travel from "+hub,travelDetail,hubTravelPP*group],
+          ["Trek cost — guided package","Guide, camp, trek meals & permits from basecamp (reaching basecamp counted separately above)"+
             (discount<1?" · group discount applied":""),pkg*group]];
   }else{
     var stayFood=t.diy*t.days*SEASON_MULT[season];
     var sharedFixed=(t.type.indexOf("Big")===0?9000:2500)/group;
     perPerson=hubTravelPP+stayFood+t.permit+sharedFixed;
-    rows=[["Travel from "+hub,travelDetail,hubTravelPP*group],
-          ["Stay & food (DIY)",inr(t.diy)+"/person/day × "+t.days+" trek days",stayFood*group],
-          ["Permits & entry","Forest/camping planning estimate",t.permit*group],
-          ["Shared local costs","Local taxi / guide / gear rental split "+group+" ways",sharedFixed*group]];
+    rows=[["Reach basecamp — travel from "+hub,travelDetail,hubTravelPP*group],
+          ["Trek cost — stay & food (DIY)",inr(t.diy)+"/person/day × "+t.days+" trek days",stayFood*group],
+          ["Trek cost — permits & entry","Forest/camping planning estimate",t.permit*group],
+          ["Trek cost — shared local costs","Local taxi / guide / gear rental split "+group+" ways",sharedFixed*group]];
   }
   if(ap.transitPP){perPerson+=ap.transitPP;
-    rows.splice(1,0,["Transit stay & food","1 transit night en route (long approach from "+hub+")",ap.transitPP*group])}
+    rows.splice(1,0,["Reach basecamp — transit stay & food","1 transit night en route (long approach from "+hub+")",ap.transitPP*group])}
 
   var trekTransportMode=$("trekTransport")?$("trekTransport").value:"bus";
   if(trekTransportMode==="car"||trekTransportMode==="bike"){
@@ -2206,7 +2213,7 @@ function calcTrek(season){
   renderResult({
     ctx:{mode:"trek",key:key,name:t.name,alt:t.alt,score:t.score,diff:t.diff,
          best:t.best,img:t.img,season:season,style:style},
-    summary:t.name+" · from "+hub+" · "+(style==="guided"?"Guided package":"DIY / local bus")+
+    summary:t.name+" · from "+hub+" · "+(style==="guided"?"Guided trek package":"DIY — self-planned (no package)")+
       " · "+(dates?dates.label:SEASON_LABEL[season]),
     total:perPerson*group,perPerson:perPerson,people:group,
     stats:[[totalDays+" days","Total from "+hub],
@@ -2221,7 +2228,7 @@ function calcTrek(season){
            {text:verdict.text,cls:verdict.cls}],
     note:t.note+" Highlights: "+t.highlights+".",
     shareLines:["*Trek:* "+t.name+" ("+t.type+")","*From:* "+hub+" · Base: "+gw.label,
-      "*Style:* "+(style==="guided"?"Guided package":"DIY / local bus"),
+      "*Style:* "+(style==="guided"?"Guided trek package":"DIY — self-planned (no package)"),
       "*Days:* "+totalDays+" total ("+t.days+" trek days)"+(dates?" · "+dates.label:""),
       "*Best months:* "+t.best,
       "*Max altitude:* "+t.alt.toLocaleString("en-IN")+" m · *Difficulty:* "+t.diff,
@@ -2406,7 +2413,7 @@ function renderEmpty(miss){
 }
 
 function calculate(){
-  syncOwnVehicle();
+  syncOwnVehicle();syncFlow();
   var key=mode==="trek"?$("trek").value:$("circuit").value;
   var validKey=mode==="trek"?!!TREKS[key]:!!CIRCUITS[key];
   if(validKey&&lastFilledKey!==mode+":"+key){fillDefaults();lastFilledKey=mode+":"+key}

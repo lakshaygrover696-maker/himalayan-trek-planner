@@ -414,6 +414,8 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
 .gear-toggles label{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;font-weight:650;color:var(--ink)}
 .gear-toggles input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--pine)}
 .gear-toggles label small{display:block;color:var(--muted);font-weight:500}
+.gear-toggles[disabled]{opacity:.55}
+.gear-toggles[disabled] label{cursor:not-allowed}
 .guide-list{display:flex;flex-wrap:wrap;gap:8px}
 .guide-list a{border:1.5px solid var(--line);background:#fff;color:var(--pine);text-decoration:none;
   font-weight:650;padding:9px 14px;border-radius:999px;font-size:.92rem;min-height:42px;
@@ -731,6 +733,13 @@ tr:nth-child(even) td{background:#fbf3df}
           <option value="chandrakhani">चंद्रखणी पास (नग्गर, कुल्लू)</option>
         </optgroup>
       </select>
+      <label for="trekStyle">यात्रा का तरीका</label>
+          <select id="trekStyle" required>
+            <option value="" disabled selected hidden>यात्रा का तरीका चुनें</option>
+            <option value="guided">गाइडेड ट्रेक पैकेज</option>
+            <option value="diy">खुद (DIY) — बिना पैकेज, खुद की योजना</option>
+          </select>
+      <p class="hint htp-callout htp-note-c" id="styleHelp">DIY = रहने, खाने और गियर की व्यवस्था आप खुद करते हैं। गाइडेड = ऑपरेटर पैकेज जिसमें <b>बेसकैंप से</b> गाइड, टेंट, ट्रेक का खाना और परमिट शामिल हैं — बेसकैंप तक पहुँचना अलग है और नीचे अलग से जुड़ता है।</p>
       <div class="row2">
         <div><label for="hub">शुरुआती शहर</label>
           <select id="hub" required>
@@ -796,12 +805,13 @@ tr:nth-child(even) td{background:#fbf3df}
         <div><label for="trekGroup">ग्रुप में कितने लोग</label>
           <input type="number" id="trekGroup" min="1" max="30" placeholder="जैसे 4" inputmode="numeric"></div>
       </div>
-      <label for="trekTransport">बेस कस्बे तक कैसे पहुँचेंगे?</label>
+      <label for="trekTransport">बेसकैंप / ट्रेलहेड तक कैसे पहुँचेंगे?</label>
       <select id="trekTransport">
         <option value="bus" selected>बस / शेयर कैब</option>
         <option value="car">अपना वाहन — कार</option>
         <option value="bike">अपना वाहन — बाइक</option>
       </select>
+      <p class="hint" id="transportNote">बेसकैंप तक का परिवहन यात्रा के तरीके से अलग जुड़ता है — बस/शेयर कैब या अपना वाहन, DIY और गाइडेड दोनों में चलता है।</p>
       <div class="own-vehicle" id="ownVehicleTrek" hidden>
         <div class="row3">
           <div><label for="trekFuelPrice">ईंधन की कीमत (₹/लीटर)</label>
@@ -813,31 +823,20 @@ tr:nth-child(even) td{background:#fbf3df}
         </div>
         <p class="hint htp-callout htp-note-c">ईंधन, टोल और ट्रेलहेड पार्किंग वापसी की ड्राइव के लिए अनुमानित हैं और ग्रुप में बँटते हैं। अपने इलाके की ईंधन कीमत देख लें।</p>
       </div>
-      <fieldset class="gear-toggles">
-        <legend>आपका अपना सामान (स्थानीय / DIY)</legend>
+      <fieldset class="gear-toggles" id="gearToggles">
+        <legend>आपका अपना सामान (सिर्फ़ DIY में)</legend>
         <label><input type="checkbox" id="ownTent"><span>अपना टेंट + स्लीपिंग बैग/मैट<small>सिर्फ़ कैंपसाइट/जगह की फीस, कैंप किराया नहीं</small></span></label>
         <label><input type="checkbox" id="ownStove"><span>अपना स्टोव + रसोई का सामान<small>खुद खाना बनाना: ढाबे की जगह कच्चा राशन खर्च</small></span></label>
         <label><input type="checkbox" id="ownGear"><span>अपना बुनियादी ट्रेकिंग सामान<small>जूते, जैकेट, पोल — गियर किराया नहीं</small></span></label>
+      <p class="hint" id="gearGuidedNote" hidden>गाइडेड पैकेज में शामिल है — टेंट, खाना और गियर पैकेज कीमत में पहले से हैं, इसलिए गाइडेड में ये विकल्प बंद हैं। DIY चुनने पर चालू होंगे।</p>
       </fieldset>
-      <div class="row2">
-        <div><label for="trekStyle">यात्रा का तरीका</label>
-          <select id="trekStyle" required>
-            <option value="" disabled selected hidden>यात्रा का तरीका चुनें</option>
-            <option value="guided">गाइडेड ट्रेक पैकेज</option>
-            <option value="diy">खुद (DIY) / लोकल बस</option>
-          </select></div>
-        <div><label for="fitness">आपकी फ़िटनेस / अनुभव</label>
+      <label for="fitness">आपकी फ़िटनेस / अनुभव</label>
           <select id="fitness" required>
             <option value="" disabled selected hidden>फ़िटनेस / अनुभव चुनें</option>
             <option value="beginner">शुरुआती (पहला ट्रेक)</option>
             <option value="regular">नियमित (कुछ ट्रेक कर चुके हैं)</option>
             <option value="experienced">अनुभवी (ऊँचाई वाले ट्रेक कर चुके हैं)</option>
-          </select></div>
-      </div>
-      <p class="hint htp-callout htp-note-c htp-note-hi">गाइडेड में बेस कस्बे से गाइड, कैंपिंग, ट्रेक का खाना और परमिट शामिल हैं।
-        खुद (DIY) में आपका अपना गियर और अनुभव माना गया है।</p>
-    </div>
-
+          </select>
     <div class="panel" id="panelRoad" role="tabpanel" aria-labelledby="tabRoad" hidden>
       <label for="circuit">सर्किट चुनें</label>
       <select id="circuit" required>
@@ -909,7 +908,7 @@ tr:nth-child(even) td{background:#fbf3df}
             </optgroup>
       </select>
       <div class="row2">
-        <div><label for="vehicle">वाहन का प्रकार</label>
+        <div><label for="vehicle">पूरी यात्रा के लिए वाहन</label>
           <select id="vehicle" required>
             <option value="" disabled selected hidden>वाहन का प्रकार चुनें</option>
             <option value="hatch">हैचबैक / सेडान (~14 किमी/लीटर)</option>
@@ -919,7 +918,7 @@ tr:nth-child(even) td{background:#fbf3df}
             <option value="ownbike">अपना वाहन — बाइक (~40 किमी/लीटर)</option>
             <option value="bus">HRTC बस / शेयर कैब</option>
           </select></div>
-        <div><label for="stayStyle">रहने और खाने का स्तर</label>
+        <div><label for="stayStyle">रहना और खाना (वाहन से अलग)</label>
           <select id="stayStyle" required>
             <option value="" disabled selected hidden>रहने और खाने का स्तर चुनें</option>
             <option value="budget">बजट (होमस्टे, ढाबे)</option>
@@ -1622,7 +1621,7 @@ if(regionSearchEl&&ddEl){
 /* ---------- Plan-your-trip search + own vehicle (v41) ---------- */
 var OV_TXT=DD_HI?{trek:"ट्रेक",road:"रोड ट्रिप",days:"दिन",popular:"लोकप्रिय विकल्प",
   none:"कोई ट्रेक या रोड ट्रिप नहीं मिला — हाम्पटा, स्पीति, लेह, कसोल आज़माएँ…",
-  load:"खोलें →",fuel:"ईंधन",tolls:"टोल (अनुमान)",parking:"पार्किंग",
+  load:"खोलें →",fuel:"बेसकैंप तक — ईंधन",tolls:"बेसकैंप तक — टोल (अनुमान)",parking:"बेसकैंप तक — पार्किंग",
   ownCar:"अपनी कार",ownBike:"अपनी बाइक",compare:"तुलना: अपना वाहन बनाम बस/शेयर",
   bikeTollFree:"बाइक पर आमतौर पर हाईवे टोल नहीं लगता",
   tollEst:"हाईवे हिस्से पर अनुमान — असली टोल बदल सकता है, ऊपर अपना अनुमान डाल सकते हैं",
@@ -1631,7 +1630,7 @@ var OV_TXT=DD_HI?{trek:"ट्रेक",road:"रोड ट्रिप",days:"
   saves:"अपना वाहन बचाता है",extra:"अपना वाहन ज़्यादा पड़ता है",same:"लगभग बराबर"}
  :{trek:"Trek",road:"Road trip",days:"days",popular:"Popular options",
   none:"No trek or road trip found — try Hampta, Spiti, Leh, Kasol…",
-  load:"Load →",fuel:"Fuel",tolls:"Tolls (est.)",parking:"Parking",
+  load:"Load →",fuel:"Reach basecamp — fuel",tolls:"Reach basecamp — tolls (est.)",parking:"Reach basecamp — parking",
   ownCar:"Own car",ownBike:"Own bike",compare:"Compare: own vehicle vs bus/shared",
   bikeTollFree:"Bikes are usually toll-free on highways",
   tollEst:"Estimated on the highway portion — actual tolls vary, enter your own estimate above",
@@ -1640,10 +1639,10 @@ var OV_TXT=DD_HI?{trek:"ट्रेक",road:"रोड ट्रिप",days:"
   saves:"Own vehicle saves",extra:"Own vehicle costs extra",same:"About the same"};
 OV_TXT.ownGearNote="अपने सामान पर नोट";
 OV_TXT.guidedGearNote="गाइडेड पैकेज में टेंट, खाना और गियर पहले से शामिल है — कोई छूट नहीं दी गई। अपना सामान मुख्यतः DIY तरीके में बचाता है।";
-OV_TXT.ownTentSave="अपने टेंट की बचत";OV_TXT.campsiteOnly="सिर्फ़ कैंपसाइट/जगह की फीस:";
-OV_TXT.tentNight="टेंट/रात";OV_TXT.selfCookSave="खुद खाना बनाने की बचत";
+OV_TXT.ownTentSave="ट्रेक खर्च — अपने टेंट की बचत";OV_TXT.campsiteOnly="सिर्फ़ कैंपसाइट/जगह की फीस:";
+OV_TXT.tentNight="टेंट/रात";OV_TXT.selfCookSave="ट्रेक खर्च — खुद खाना बनाने की बचत";
 OV_TXT.foodFrom="खाना";OV_TXT.day="दिन";OV_TXT.ration="कच्चा राशन + ईंधन";
-OV_TXT.ownGearSave="अपने गियर की बचत";OV_TXT.noRental="गियर किराया नहीं चाहिए";
+OV_TXT.ownGearSave="ट्रेक खर्च — अपने गियर की बचत";OV_TXT.noRental="गियर किराया नहीं चाहिए";
 function tollEstimate(returnKm,isBike){
   if(isBike||returnKm<=0)return 0;
   var rate=returnKm<=160?0.2:(returnKm<=600?0.7:1.1);
@@ -1681,6 +1680,14 @@ function syncOwnVehicle(){
            if(v.value==="owncar"&&(!rm.value||String(rm.value)==="40"))rm.value=15;}
   }
 }
+function syncFlow(){
+  var st=$("trekStyle"),style=st?st.value:"";
+  var gear=$("gearToggles"),gn=$("gearGuidedNote"),tn=$("transportNote");
+  if(gear){gear.disabled=(style==="guided");}
+  if(gn){gn.hidden=!(style==="guided");}
+  if(tn){tn.textContent=style==="guided"?FLOW_TXT.noteGuided:(style==="diy"?FLOW_TXT.noteDiy:FLOW_TXT.noteEmpty);}
+}
+var FLOW_TXT={noteEmpty:"बेसकैंप तक का परिवहन यात्रा के तरीके से अलग जुड़ता है — बस/शेयर कैब या अपना वाहन, DIY और गाइडेड दोनों में चलता है।",noteGuided:"गाइडेड पैकेज बेसकैंप से शुरू होता है, इसलिए वहाँ तक पहुँचना अलग खर्च है — नीचे अलग से जुड़ता है, दो बार नहीं लगता।",noteDiy:"DIY: बेसकैंप तक पहुँचना रहने, खाने और गियर से अलग जुड़ता है — बस/शेयर कैब या अपना वाहन चुनें।"};
 var planSearchEl=document.getElementById("planSearch");
 var planDdEl=document.getElementById("planDropdown");
 var planClearEl=document.getElementById("planSearchClear");
@@ -2105,20 +2112,20 @@ function calcTrek(season){
     var discount=group>=10?0.85:(group>=6?0.9:1);
     var pkg=t.pkg*SEASON_MULT[season]*discount;
     perPerson=hubTravelPP+pkg;
-    rows=[["यात्रा "+hubHi+" से",travelDetail,hubTravelPP*group],
-          ["गाइडेड ट्रेक पैकेज","बेस कस्बे से गाइड, कैंप, ट्रेक का खाना और परमिट"+
+    rows=[["बेसकैंप तक — यात्रा "+hubHi+" से",travelDetail,hubTravelPP*group],
+          ["ट्रेक खर्च — गाइडेड पैकेज","बेसकैंप से गाइड, कैंप, ट्रेक का खाना और परमिट"+
             (discount<1?" · ग्रुप छूट लागू":""),pkg*group]];
   }else{
     var stayFood=t.diy*t.days*SEASON_MULT[season];
     var sharedFixed=(t.cat==="big"?9000:2500)/group;
     perPerson=hubTravelPP+stayFood+t.permit+sharedFixed;
-    rows=[["यात्रा "+hubHi+" से",travelDetail,hubTravelPP*group],
-          ["रहना और खाना (खुद/DIY)",inr(t.diy)+"/व्यक्ति/दिन × "+t.days+" ट्रेक दिन",stayFood*group],
-          ["परमिट और प्रवेश","वन/कैंपिंग योजना का अनुमान",t.permit*group],
-          ["साझा स्थानीय खर्च","लोकल टैक्सी / गाइड / गियर किराया "+group+" लोगों में बँटा",sharedFixed*group]];
+    rows=[["बेसकैंप तक — यात्रा "+hubHi+" से",travelDetail,hubTravelPP*group],
+          ["ट्रेक खर्च — रहना और खाना (DIY)",inr(t.diy)+"/व्यक्ति/दिन × "+t.days+" ट्रेक दिन",stayFood*group],
+          ["ट्रेक खर्च — परमिट और प्रवेश","वन/कैंपिंग योजना का अनुमान",t.permit*group],
+          ["ट्रेक खर्च — साझा स्थानीय खर्च","लोकल टैक्सी / गाइड / गियर किराया "+group+" लोगों में बँटा",sharedFixed*group]];
   }
   if(ap.transitPP){perPerson+=ap.transitPP;
-    rows.splice(1,0,["रास्ते में रहना और खाना","1 रात का पड़ाव ("+hubHi+" से लंबी यात्रा)",ap.transitPP*group])}
+    rows.splice(1,0,["बेसकैंप तक — रास्ते में रहना और खाना","1 रात का पड़ाव ("+hubHi+" से लंबी यात्रा)",ap.transitPP*group])}
 
   var trekTransportMode=$("trekTransport")?$("trekTransport").value:"bus";
   if(trekTransportMode==="car"||trekTransportMode==="bike"){
@@ -2186,7 +2193,7 @@ function calcTrek(season){
   renderResult({
     ctx:{mode:"trek",key:key,name:t.name,alt:t.alt,score:t.score,diff:t.diff,
          best:t.best,img:t.img,season:season,style:style},
-    summary:t.name+" · "+hubHi+" से · "+(style==="guided"?"गाइडेड पैकेज":"खुद (DIY) / लोकल बस")+
+    summary:t.name+" · "+hubHi+" से · "+(style==="guided"?"गाइडेड ट्रेक पैकेज":"खुद (DIY) — बिना पैकेज")+
       " · "+(dates?dates.label:SEASON_LABEL[season]),
     total:perPerson*group,perPerson:perPerson,people:group,
     stats:[[totalDays+" दिन",hubHi+" से कुल"],
@@ -2201,7 +2208,7 @@ function calcTrek(season){
            {text:verdict.text,cls:verdict.cls}],
     note:t.note+" मुख्य आकर्षण: "+t.highlights+"।",
     shareLines:["*ट्रेक:* "+t.name+" ("+t.type+")","*कहाँ से:* "+hubHi+" · बेस: "+gw.label,
-      "*तरीका:* "+(style==="guided"?"गाइडेड पैकेज":"खुद (DIY) / लोकल बस"),
+      "*तरीका:* "+(style==="guided"?"गाइडेड ट्रेक पैकेज":"खुद (DIY) — बिना पैकेज"),
       "*दिन:* कुल "+totalDays+" ("+t.days+" ट्रेक दिन)"+(dates?" · "+dates.label:""),
       "*सबसे अच्छे महीने:* "+t.best,
       "*अधिकतम ऊँचाई:* "+t.alt.toLocaleString("en-IN")+" मीटर · *कठिनाई:* "+t.diff,
@@ -2386,7 +2393,7 @@ function renderEmpty(miss){
 }
 
 function calculate(){
-  syncOwnVehicle();
+  syncOwnVehicle();syncFlow();
   var key=mode==="trek"?$("trek").value:$("circuit").value;
   var validKey=mode==="trek"?!!TREKS[key]:!!CIRCUITS[key];
   if(validKey&&lastFilledKey!==mode+":"+key){fillDefaults();lastFilledKey=mode+":"+key}
