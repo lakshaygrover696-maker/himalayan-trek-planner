@@ -192,6 +192,12 @@ function init(){
  /* sidebar */
  var sideFoot=document.querySelector(".htp-sidebar-foot");
  if(sideFoot)sideFoot.insertBefore(btn("htp-enq-side"),sideFoot.firstChild);
+ /* emergency contacts link in sidebar + footer (site-wide) */
+ var emHref="emergency-contacts.html", emLabel=hi?"\u0906\u092a\u093e\u0924\u0915\u093e\u0932\u0940\u0928 \u0938\u0902\u092a\u0930\u094d\u0915":"Emergency contacts";
+ if(!document.querySelector('a[href$="'+emHref+'"]')){
+   if(sideFoot){var emSide=el("a","htp-enq-emergency","\u26a0 "+emLabel);emSide.href=emHref;emSide.style.cssText="display:block;margin:0 0 12px;font-weight:800;color:#b3261e";sideFoot.insertBefore(emSide,sideFoot.firstChild);}
+   if(footer){var emP=el("p");var emA=el("a",null,"\u26a0 "+emLabel+" \u2014 112");emA.href=emHref;emP.appendChild(emA);footer.appendChild(emP);}
+ }
  /* sticky mobile bar */
  var mobileBar=document.querySelector(".mobile-bar");
  if(mobileBar){
