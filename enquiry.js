@@ -2,6 +2,23 @@
 (function(){
 "use strict";
 var WA="918219412043", EMAIL="himalayantrekplanner@gmail.com";
+/* Google Analytics — Google tag container GTM-WHFH3W6G (installed exactly as shown in GA setup) */
+window.dataLayer=window.dataLayer||[];
+function gtag(){window.dataLayer.push(arguments);}
+if(!window.__htpGoogleTag){
+ window.__htpGoogleTag="GTM-WHFH3W6G";
+ var gs=document.createElement("script");gs.async=true;
+ gs.src="https://www.googletagmanager.com/gtm.js?id=GTM-WHFH3W6G";
+ (document.head||document.documentElement).appendChild(gs);
+ gtag('js',new Date());
+}
+function track(name,params){
+ try{
+  var ev={event:name};if(params)for(var k in params)ev[k]=params[k];
+  window.dataLayer.push(ev);
+  gtag('event',name,params||{});
+ }catch(e){}
+}
 var hi=/\/hi\//.test(location.pathname)||document.documentElement.lang==="hi";
 var T=hi?{
  btn:"मेरा फ्री ट्रेक प्लान बनाएं →",short:"फ्री ट्रेक प्लान →",
@@ -146,6 +163,7 @@ function message(v){
 function submit(kind,btn){
  var v=validate();if(!v)return;
  var m=message(v);
+ track("generate_lead",{method:kind,trek:v.trek,page_path:location.pathname});
  if(kind==="wa")window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank","noopener");
  else if(kind==="email")location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent((hi?"फ्री ट्रेक प्लान एनक्वायरी — ":"Free trek plan enquiry — ")+v.trek)+"&body="+encodeURIComponent(m);
  else if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -165,7 +183,7 @@ function show(ctx){
  (fields.name.value?fields.phone:fields.name).focus();
 }
 function hide(){overlay.classList.remove("open");document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-function btn(cls,label){var b=el("button","htp-enq-btn "+(cls||""),label||T.btn);b.type="button";b.onclick=function(){show()};return b}
+function btn(cls,label){var b=el("button","htp-enq-btn "+(cls||""),label||T.btn);b.type="button";b.onclick=function(){track("enquiry_click",{enquiry_location:cls||"sticky_or_block",page_path:location.pathname});show()};return b}
 function block(){
  var d=el("div","htp-enq-block");d.appendChild(btn());d.appendChild(el("p",null,T.sub));return d;
 }
@@ -197,6 +215,12 @@ function init(){
  if(!document.querySelector('a[href$="'+emHref+'"]')){
    if(sideFoot){var emSide=el("a","htp-enq-emergency","\u26a0 "+emLabel);emSide.href=emHref;emSide.style.cssText="display:block;margin:0 0 12px;font-weight:800;color:#b3261e";sideFoot.insertBefore(emSide,sideFoot.firstChild);}
    if(footer){var emP=el("p");var emA=el("a",null,"\u26a0 "+emLabel+" \u2014 112");emA.href=emHref;emP.appendChild(emA);footer.appendChild(emP);}
+ }
+ /* analytics privacy line in footer */
+ if(footer&&!footer.querySelector(".htp-privacy-note")){
+  var pv=el("p","htp-privacy-note",hi?"हम विज़िटर गिनने और गाइड बेहतर बनाने के लिए Google Analytics (कुकीज़) इस्तेमाल करते हैं। एनक्वायरी की जानकारी सिर्फ हमारे WhatsApp/ईमेल पर जाती है।":"We use Google Analytics (cookies) to count visitors and improve our guides. Enquiry details go only to our WhatsApp/email.");
+  pv.style.cssText="font-size:.8rem;opacity:.75;margin-top:8px";
+  footer.appendChild(pv);
  }
  /* sticky mobile bar */
  var mobileBar=document.querySelector(".mobile-bar");
