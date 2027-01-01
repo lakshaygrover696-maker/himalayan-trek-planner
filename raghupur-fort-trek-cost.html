@@ -172,20 +172,22 @@ tr:nth-child(even) td{background:#fbf3df}
 .rtm-fallback{padding:20px;text-align:center;color:var(--muted)}
 </style>
 <p>Markers only: Jibhi and Shoja on the drive up, Jalori Pass trailhead, and Raghupur Fort about 3 km west of the pass. No verified OpenStreetMap trail line is drawn here — we do not fake a route; follow the westward forest path from the pass and ask at the tea stalls.</p>
+<figure style="margin:14px 0"><img src="images/raghupur/jalori-trail-map-board.svg" alt="Jalori Pass trail map board — Jalori Pass 3,140 m, Serolsar Lake 3,200 m, Raghupur Fort 3,290 m" loading="lazy" decoding="async" style="width:100%;border-radius:14px;display:block" onerror="this.style.display='none'"><figcaption style="font-size:.85rem;color:#5b6b66;margin-top:6px">The trail-map board at Jalori Pass (3,140 m): Serolsar Lake 3,200 m one way, Raghupur Fort 3,290 m the other — both treks start from this pass. Photo: Umesh Thakur (Sep 2025)</figcaption></figure>
 <div id="rtm-map-raghupur" class="rtm-map" role="img" aria-label="Map showing the hub, trailhead, key points and destination for this trek"></div>
 <ul class="rtm-list">
 <li><b>Jibhi</b> — Starting hub (31.59228, 77.35262)</li>
 <li><b>Shoja</b> — On the drive up (31.56448, 77.37124)</li>
 <li><b>Jalori Pass</b> — Trailhead (31.53725, 77.37176)</li>
 <li><b>Raghupur Fort</b> — Destination, approx. (31.53592, 77.35110)</li>
+<li><b>Serolsar Lake</b> — Opposite-direction trek from Jalori, approx. (31.53750, 77.41667)</li>
 </ul>
-<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&origin=31.59228,77.35262&destination=31.53725,77.37176" target="_blank" rel="noopener">Open driving directions in Google Maps &rarr;</a>
+<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&origin=31.53725,77.37176&destination=31.53592,77.35110&travelmode=walking" target="_blank" rel="noopener">Open Jalori Pass to Raghupur Fort walking directions in Google Maps &rarr;</a>
 <p class="rtm-note">Markers-only map (no verified trail line). Always confirm road and snow conditions locally. Map data &copy; OpenStreetMap contributors.</p>
 <script>
 (function(){
 var el=document.getElementById('rtm-map-raghupur');
 if(!el)return;
-var pts=[[31.59228, 77.35262, "Jibhi", "Starting hub", "#14342f"], [31.56448, 77.37124, "Shoja", "On the drive up", "#1f5a4d"], [31.53725, 77.37176, "Jalori Pass", "Trailhead", "#1f5a4d"], [31.53592, 77.35110, "Raghupur Fort", "Destination (approx.)", "#df7326"]];
+var pts=[[31.59228, 77.35262, "Jibhi", "Starting hub", "#14342f"], [31.56448, 77.37124, "Shoja", "On the drive up", "#1f5a4d"], [31.53725, 77.37176, "Jalori Pass", "Trailhead", "#1f5a4d"], [31.53592, 77.35110, "Raghupur Fort", "Destination (approx.)", "#df7326"], [31.53750, 77.41667, "Serolsar Lake", "Opposite-direction trek (approx.)", "#1f5a4d"]];
 var trail=[];
 function pin(c){return L.divIcon({className:'rtm-pinwrap',html:'<span class="rtm-pin" style="background:'+c+'"></span>',iconSize:[18,18],iconAnchor:[9,16],popupAnchor:[0,-16]});}
 function init(){

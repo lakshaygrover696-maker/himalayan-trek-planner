@@ -172,20 +172,22 @@ tr:nth-child(even) td{background:#fbf3df}
 .rtm-note{font-size:.9rem;color:var(--muted)}
 .rtm-fallback{padding:20px;text-align:center;color:var(--muted)}
 </style>
-<p>केवल मार्कर: चढ़ाई पर जीभी और शोजा, जलोरी पास ट्रेलहेड, और पास से करीब 3 किमी पश्चिम में रघुपुर किला। यहां कोई सत्यापित OpenStreetMap ट्रेल लाइन नहीं बनाई गई — हम नकली रूट नहीं दिखाते; पास से पश्चिम वाले जंगल के रास्ते पर चलें और चाय की दुकानों पर पूछ लें।</p><div id="rtm-map-raghupur" class="rtm-map" role="img" aria-label="इस ट्रेक के हब, ट्रेलहेड, मुख्य बिंदु और मंज़िल दिखाता मैप"></div>
+<p>केवल मार्कर: चढ़ाई पर जीभी और शोजा, जलोरी पास ट्रेलहेड, और पास से करीब 3 किमी पश्चिम में रघुपुर किला। यहां कोई सत्यापित OpenStreetMap ट्रेल लाइन नहीं बनाई गई — हम नकली रूट नहीं दिखाते; पास से पश्चिम वाले जंगल के रास्ते पर चलें और चाय की दुकानों पर पूछ लें।</p><figure style="margin:14px 0"><img src="../images/raghupur/jalori-trail-map-board.svg" alt="जलोरी पास ट्रेल मैप बोर्ड — जलोरी पास 3,140 m, सेरोलसर झील 3,200 m, रघुपुर किला 3,290 m" loading="lazy" decoding="async" style="width:100%;border-radius:14px;display:block" onerror="this.style.display='none'"><figcaption style="font-size:.85rem;color:#5b6b66;margin-top:6px">जलोरी पास (3,140 m) पर ट्रेल-मैप बोर्ड: एक तरफ सेरोलसर झील 3,200 m, दूसरी तरफ रघुपुर किला 3,290 m — दोनों ट्रेक इसी पास से शुरू होते हैं। फोटो: उमेश ठाकुर (सितंबर 2025)</figcaption></figure>
+<div id="rtm-map-raghupur" class="rtm-map" role="img" aria-label="इस ट्रेक के हब, ट्रेलहेड, मुख्य बिंदु और मंज़िल दिखाता मैप"></div>
 <ul class="rtm-list">
 <li><b>जीभी</b> — शुरुआत का हब (31.59228, 77.35262)</li>
 <li><b>शोजा</b> — गाड़ी यात्रा पर ऊपर (31.56448, 77.37124)</li>
 <li><b>जालोरी पास</b> — ट्रेलहेड (31.53725, 77.37176)</li>
 <li><b>रघुपुर किला</b> — गंतव्य, अनुमानित (31.53592, 77.35110)</li>
+<li><b>सेरोलसर झील</b> — जलोरी से उलटी दिशा का ट्रेक, अनुमानित (31.53750, 77.41667)</li>
 </ul>
-<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&origin=31.59228,77.35262&destination=31.53725,77.37176" target="_blank" rel="noopener">Google Maps में ड्राइविंग डायरेक्शन खोलें &rarr;</a>
+<a class="rtm-btn" href="https://www.google.com/maps/dir/?api=1&origin=31.53725,77.37176&destination=31.53592,77.35110&travelmode=walking" target="_blank" rel="noopener">Google Maps में जलोरी पास से रघुपुर किला पैदल डायरेक्शन खोलें &rarr;</a>
 <p class="rtm-note">केवल-मार्कर मैप (कोई सत्यापित ट्रेल लाइन नहीं)। सड़क और बर्फ की स्थिति हमेशा स्थानीय रूप से पुष्टि करें। मैप डेटा &copy; OpenStreetMap contributors.</p>
 <script>
 (function(){
 var el=document.getElementById('rtm-map-raghupur');
 if(!el)return;
-var pts=[[31.59228, 77.35262, "Jibhi", "Starting hub", "#14342f"], [31.56448, 77.37124, "Shoja", "On the drive up", "#1f5a4d"], [31.53725, 77.37176, "Jalori Pass", "Trailhead", "#1f5a4d"], [31.53592, 77.35110, "Raghupur Fort", "Destination (approx.)", "#df7326"]];
+var pts=[[31.59228, 77.35262, "Jibhi", "Starting hub", "#14342f"], [31.56448, 77.37124, "Shoja", "On the drive up", "#1f5a4d"], [31.53725, 77.37176, "Jalori Pass", "Trailhead", "#1f5a4d"], [31.53592, 77.35110, "Raghupur Fort", "Destination (approx.)", "#df7326"], [31.53750, 77.41667, "Serolsar Lake", "Opposite-direction trek (approx.)", "#1f5a4d"]];
 var trail=[];
 function pin(c){return L.divIcon({className:'rtm-pinwrap',html:'<span class="rtm-pin" style="background:'+c+'"></span>',iconSize:[18,18],iconAnchor:[9,16],popupAnchor:[0,-16]});}
 function init(){
