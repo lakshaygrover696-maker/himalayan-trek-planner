@@ -628,4 +628,52 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://himalyantrekplanner.in/kasol-trip-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalyantrekplanner.in/kasol-trip-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalyantrekplanner.in/hi/kasol-trip-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalyantrekplanner.in/kasol-trip-cost.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalyantrekplanner.in/hi/kasol-trip-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalyantrekplanner.in/kasol-trip-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalyantrekplanner.in/hi/kasol-trip-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalyantrekplanner.in/kasol-trip-cost.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalyantrekplanner.in/indrahar-pass-trek-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalyantrekplanner.in/indrahar-pass-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalyantrekplanner.in/hi/indrahar-pass-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalyantrekplanner.in/indrahar-pass-trek-cost.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalyantrekplanner.in/hi/indrahar-pass-trek-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalyantrekplanner.in/indrahar-pass-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalyantrekplanner.in/hi/indrahar-pass-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalyantrekplanner.in/indrahar-pass-trek-cost.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalyantrekplanner.in/patalsu-peak-trek-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalyantrekplanner.in/patalsu-peak-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalyantrekplanner.in/hi/patalsu-peak-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalyantrekplanner.in/patalsu-peak-trek-cost.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://himalyantrekplanner.in/hi/patalsu-peak-trek-cost.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://himalyantrekplanner.in/patalsu-peak-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://himalyantrekplanner.in/hi/patalsu-peak-trek-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://himalyantrekplanner.in/patalsu-peak-trek-cost.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
