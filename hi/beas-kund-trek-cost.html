@@ -2,6 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ब्यास कुंड ट्रेक खर्च, दिन और सबसे अच्छा समय (2026) | हिमालयन ट्रेक प्लानर</title>
 <meta name="description" content="दिल्ली और मनाली से ब्यास कुंड ट्रेक का प्रति व्यक्ति खर्च, 4 दिन का कार्यक्रम, कठिनाई, ऊंचाई और सबसे अच्छे महीने। मुफ़्त कैलकुलेटर से अपना सही बजट बनाएं।">
@@ -206,8 +207,8 @@ if(bounds.length)map.fitBounds(bounds,{padding:[28,28]});
 function load(){
 if(started)return;started=true;
 try{
-var css=document.createElement("link");css.rel="stylesheet";css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(css);
-var js=document.createElement("script");js.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";js.onload=init;document.body.appendChild(js);
+var css=document.createElement("link");css.rel="stylesheet";css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";css.integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";css.crossOrigin="";document.head.appendChild(css);
+var js=document.createElement("script");js.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";js.integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";js.crossOrigin="";js.onload=init;document.body.appendChild(js);
 }catch(e){}
 }
 if("IntersectionObserver" in window){
