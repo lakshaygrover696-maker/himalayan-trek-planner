@@ -465,6 +465,12 @@ details:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(20,52,47,.10
   padding:10px 14px;border-radius:12px;background:var(--pine);color:#fff;font-weight:700;
   font-size:.95rem;text-decoration:none}
 .card-map-link:active{background:var(--pine2)}
+/* Card name overlay fix v61: banner is a span, must be block or title is lost on mobile */
+.card-banner{display:block}
+.card-banner::after{background:linear-gradient(180deg,transparent 34%,rgba(6,24,20,.55) 62%,rgba(6,24,20,.92));z-index:1}
+.card-tag{display:block;z-index:3}
+.card-title{display:block;z-index:3;font-weight:850;color:#fff;letter-spacing:.01em}
+@media(max-width:640px){.card-banner{height:210px}.card-title{font-size:1.18rem;left:12px;right:12px;bottom:12px}}
 </style>
 
 <style id="htp-interior-polish">
