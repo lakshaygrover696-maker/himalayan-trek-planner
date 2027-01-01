@@ -2,15 +2,16 @@
 (function(){
 "use strict";
 var WA="918219412043", EMAIL="himalayantrekplanner@gmail.com";
-/* Google Analytics — Google tag container GTM-WHFH3W6G (installed exactly as shown in GA setup) */
+/* Google Analytics 4 — Measurement ID G-CCNG3RRVK8 (direct gtag; GTM container alone sent no data) */
 window.dataLayer=window.dataLayer||[];
 function gtag(){window.dataLayer.push(arguments);}
 if(!window.__htpGoogleTag){
- window.__htpGoogleTag="GTM-WHFH3W6G";
+ window.__htpGoogleTag="G-CCNG3RRVK8";
  var gs=document.createElement("script");gs.async=true;
- gs.src="https://www.googletagmanager.com/gtm.js?id=GTM-WHFH3W6G";
+ gs.src="https://www.googletagmanager.com/gtag/js?id=G-CCNG3RRVK8";
  (document.head||document.documentElement).appendChild(gs);
  gtag('js',new Date());
+ gtag('config','G-CCNG3RRVK8');
 }
 function track(name,params){
  try{
